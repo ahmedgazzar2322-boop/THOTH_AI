@@ -231,7 +231,18 @@
       "sell_date": "2026-08-08 18:43:42",
       "profit_loss": 100.0,
       "pnl_percent": 10.0
+    },
+    {
+      "symbol": "TEST_STOCK",
+      "shares": 10.0,
+      "buy_price": 100.0,
+      "sell_price": 110.0,
+      "currency": "EGP",
+      "buy_date": "2026-08-08 18:50:07",
+      "sell_date": "2026-08-08 18:50:07",
+      "profit_loss": 100.0,
+      "pnl_percent": 10.0
     }
   ],
-  "total_profit": 1910.0
+  "total_profit": 2010.0
 }
