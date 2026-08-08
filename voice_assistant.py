@@ -1,0 +1,1 @@
+print('[VOICE ASSISTANT] Active')

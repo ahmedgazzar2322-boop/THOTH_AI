@@ -1,0 +1,237 @@
+{
+  "holdings": [],
+  "closed_trades": [
+    {
+      "symbol": "COMI",
+      "shares": 1.0,
+      "buy_price": 80.0,
+      "sell_price": 85.0,
+      "currency": "EGP",
+      "buy_date": "2026-08-08 01:05:29",
+      "sell_date": "2026-08-08 01:05:30",
+      "profit_loss": 5.0,
+      "pnl_percent": 6.25
+    },
+    {
+      "symbol": "COMI",
+      "shares": 1.0,
+      "buy_price": 80.0,
+      "sell_price": 85.0,
+      "currency": "EGP",
+      "buy_date": "2026-08-08 01:05:48",
+      "sell_date": "2026-08-08 01:05:48",
+      "profit_loss": 5.0,
+      "pnl_percent": 6.25
+    },
+    {
+      "symbol": "TEST_STOCK",
+      "shares": 10.0,
+      "buy_price": 100.0,
+      "sell_price": 110.0,
+      "currency": "EGP",
+      "buy_date": "2026-08-08 01:07:04",
+      "sell_date": "2026-08-08 01:07:05",
+      "profit_loss": 100.0,
+      "pnl_percent": 10.0
+    },
+    {
+      "symbol": "TEST_STOCK",
+      "shares": 10.0,
+      "buy_price": 100.0,
+      "sell_price": 110.0,
+      "currency": "EGP",
+      "buy_date": "2026-08-08 01:07:50",
+      "sell_date": "2026-08-08 01:07:50",
+      "profit_loss": 100.0,
+      "pnl_percent": 10.0
+    },
+    {
+      "symbol": "TEST_STOCK",
+      "shares": 10.0,
+      "buy_price": 100.0,
+      "sell_price": 110.0,
+      "currency": "EGP",
+      "buy_date": "2026-08-08 01:08:00",
+      "sell_date": "2026-08-08 01:08:00",
+      "profit_loss": 100.0,
+      "pnl_percent": 10.0
+    },
+    {
+      "symbol": "TEST_STOCK",
+      "shares": 10.0,
+      "buy_price": 100.0,
+      "sell_price": 110.0,
+      "currency": "EGP",
+      "buy_date": "2026-08-08 01:09:44",
+      "sell_date": "2026-08-08 01:09:44",
+      "profit_loss": 100.0,
+      "pnl_percent": 10.0
+    },
+    {
+      "symbol": "TEST_STOCK",
+      "shares": 10.0,
+      "buy_price": 100.0,
+      "sell_price": 110.0,
+      "currency": "EGP",
+      "buy_date": "2026-08-08 01:10:33",
+      "sell_date": "2026-08-08 01:10:34",
+      "profit_loss": 100.0,
+      "pnl_percent": 10.0
+    },
+    {
+      "symbol": "TEST_STOCK",
+      "shares": 10.0,
+      "buy_price": 100.0,
+      "sell_price": 110.0,
+      "currency": "EGP",
+      "buy_date": "2026-08-08 01:47:07",
+      "sell_date": "2026-08-08 01:47:07",
+      "profit_loss": 100.0,
+      "pnl_percent": 10.0
+    },
+    {
+      "symbol": "TEST_STOCK",
+      "shares": 10.0,
+      "buy_price": 100.0,
+      "sell_price": 110.0,
+      "currency": "EGP",
+      "buy_date": "2026-08-08 01:49:04",
+      "sell_date": "2026-08-08 01:49:05",
+      "profit_loss": 100.0,
+      "pnl_percent": 10.0
+    },
+    {
+      "symbol": "TEST_STOCK",
+      "shares": 10.0,
+      "buy_price": 100.0,
+      "sell_price": 110.0,
+      "currency": "EGP",
+      "buy_date": "2026-08-08 01:49:41",
+      "sell_date": "2026-08-08 01:49:42",
+      "profit_loss": 100.0,
+      "pnl_percent": 10.0
+    },
+    {
+      "symbol": "TEST_STOCK",
+      "shares": 10.0,
+      "buy_price": 100.0,
+      "sell_price": 110.0,
+      "currency": "EGP",
+      "buy_date": "2026-08-08 01:50:49",
+      "sell_date": "2026-08-08 01:50:49",
+      "profit_loss": 100.0,
+      "pnl_percent": 10.0
+    },
+    {
+      "symbol": "TEST_STOCK",
+      "shares": 10.0,
+      "buy_price": 100.0,
+      "sell_price": 110.0,
+      "currency": "EGP",
+      "buy_date": "2026-08-08 01:50:56",
+      "sell_date": "2026-08-08 01:50:56",
+      "profit_loss": 100.0,
+      "pnl_percent": 10.0
+    },
+    {
+      "symbol": "TEST_STOCK",
+      "shares": 10.0,
+      "buy_price": 100.0,
+      "sell_price": 110.0,
+      "currency": "EGP",
+      "buy_date": "2026-08-08 01:51:49",
+      "sell_date": "2026-08-08 01:51:49",
+      "profit_loss": 100.0,
+      "pnl_percent": 10.0
+    },
+    {
+      "symbol": "TEST_STOCK",
+      "shares": 10.0,
+      "buy_price": 100.0,
+      "sell_price": 110.0,
+      "currency": "EGP",
+      "buy_date": "2026-08-08 01:56:05",
+      "sell_date": "2026-08-08 01:56:05",
+      "profit_loss": 100.0,
+      "pnl_percent": 10.0
+    },
+    {
+      "symbol": "TEST_STOCK",
+      "shares": 10.0,
+      "buy_price": 100.0,
+      "sell_price": 110.0,
+      "currency": "EGP",
+      "buy_date": "2026-08-08 01:57:45",
+      "sell_date": "2026-08-08 01:57:45",
+      "profit_loss": 100.0,
+      "pnl_percent": 10.0
+    },
+    {
+      "symbol": "TEST_STOCK",
+      "shares": 10.0,
+      "buy_price": 100.0,
+      "sell_price": 110.0,
+      "currency": "EGP",
+      "buy_date": "2026-08-08 01:59:29",
+      "sell_date": "2026-08-08 01:59:29",
+      "profit_loss": 100.0,
+      "pnl_percent": 10.0
+    },
+    {
+      "symbol": "TEST_STOCK",
+      "shares": 10.0,
+      "buy_price": 100.0,
+      "sell_price": 110.0,
+      "currency": "EGP",
+      "buy_date": "2026-08-08 02:00:25",
+      "sell_date": "2026-08-08 02:00:25",
+      "profit_loss": 100.0,
+      "pnl_percent": 10.0
+    },
+    {
+      "symbol": "TEST_STOCK",
+      "shares": 10.0,
+      "buy_price": 100.0,
+      "sell_price": 110.0,
+      "currency": "EGP",
+      "buy_date": "2026-08-08 17:13:39",
+      "sell_date": "2026-08-08 17:13:39",
+      "profit_loss": 100.0,
+      "pnl_percent": 10.0
+    },
+    {
+      "symbol": "TEST_STOCK",
+      "shares": 10.0,
+      "buy_price": 100.0,
+      "sell_price": 110.0,
+      "currency": "EGP",
+      "buy_date": "2026-08-08 17:50:51",
+      "sell_date": "2026-08-08 17:50:52",
+      "profit_loss": 100.0,
+      "pnl_percent": 10.0
+    },
+    {
+      "symbol": "TEST_STOCK",
+      "shares": 10.0,
+      "buy_price": 100.0,
+      "sell_price": 110.0,
+      "currency": "EGP",
+      "buy_date": "2026-08-08 18:39:55",
+      "sell_date": "2026-08-08 18:39:56",
+      "profit_loss": 100.0,
+      "pnl_percent": 10.0
+    },
+    {
+      "symbol": "TEST_STOCK",
+      "shares": 10.0,
+      "buy_price": 100.0,
+      "sell_price": 110.0,
+      "currency": "EGP",
+      "buy_date": "2026-08-08 18:43:42",
+      "sell_date": "2026-08-08 18:43:42",
+      "profit_loss": 100.0,
+      "pnl_percent": 10.0
+    }
+  ],
+  "total_profit": 1910.0
+}

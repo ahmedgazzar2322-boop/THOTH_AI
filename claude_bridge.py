@@ -1,0 +1,1 @@
+print('[CLAUDE BRIDGE] Initialized')

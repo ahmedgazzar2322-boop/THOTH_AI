@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "checks": {
+    "server.js": "EXISTS",
+    "public/index.html": "EXISTS",
+    "public/styles.css": "EXISTS",
+    "public/app.js": "EXISTS",
+    "data/pc_activity.json": "EXISTS",
+    "data/sat_scores.json": "EXISTS",
+    "data/whatsapp_chats.json": "EXISTS",
+    "data/whatsapp_config.json": "EXISTS",
+    "data/system_health.json": "EXISTS"
+  }
+}

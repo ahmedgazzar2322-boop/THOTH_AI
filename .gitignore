@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+**/node_modules/
+package-lock.json
+**/package-lock.json
+
+# Environment variables & credentials
+.env
+*.env.local
+**/.env
+
+# Python caches
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+
+# System and editor files
+.DS_Store
+Thumbs.db
+*.tmp
+.claude/
+.claudecode/
+.config/
+skill-observations/
+superpowers-mcp/

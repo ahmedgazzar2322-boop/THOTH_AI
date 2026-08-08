@@ -1,0 +1,1 @@
+print('[PPTX GENERATOR] Active')

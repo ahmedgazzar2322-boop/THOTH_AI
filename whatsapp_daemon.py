@@ -1,0 +1,1 @@
+print('[WHATSAPP DAEMON] Active')

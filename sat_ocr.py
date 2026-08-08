@@ -1,0 +1,1 @@
+print('[SAT OCR] Active')
