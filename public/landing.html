@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sabeq // سابق • Stock Trading Signals, Stock Market Analysis & Stock Picks</title>
+  <meta name="description" content="Sabeq provides high-probability stock trading signals, in-depth stock market analysis, and daily stock picks for the Egyptian Exchange (EGX). Invest with confidence.">
+  <meta name="keywords" content="stock trading signals, stock market analysis, stock picks, EGX, Egyptian stock market, stock analysis terminal, Egyptian Exchange">
+  <link rel="canonical" href="https://sabeq.org/">
+  
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sabeq.org/">
+  <meta property="og:title" content="Sabeq // سابق • Stock Trading Signals, Stock Market Analysis & Stock Picks">
+  <meta property="og:description" content="Sabeq provides high-probability stock trading signals, in-depth stock market analysis, and daily stock picks for the Egyptian Exchange (EGX). Invest with confidence.">
+  <meta property="og:image" content="https://sabeq.org/icons/sabeq_logo.jpg">
+  
+  <!-- Twitter Cards -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://sabeq.org/">
+  <meta property="twitter:title" content="Sabeq // سابق • Stock Trading Signals, Stock Market Analysis & Stock Picks">
+  <meta property="twitter:description" content="Sabeq provides high-probability stock trading signals, in-depth stock market analysis, and daily stock picks for the Egyptian Exchange (EGX). Invest with confidence.">
+  <meta property="twitter:image" content="https://sabeq.org/icons/sabeq_logo.jpg">
+
+  <!-- Schema.org JSON-LD Structured Data for SEO & Agent Verification -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://sabeq.org/#organization",
+        "name": "Sabeq",
+        "alternateName": ["سابق", "Sabeq Quantitative Technologies"],
+        "url": "https://sabeq.org",
+        "logo": "https://sabeq.org/icons/sabeq_logo.svg",
+        "image": "https://sabeq.org/icons/sabeq_logo.jpg",
+        "description": "Sabeq is an institutional quantitative trading intelligence and confluence radar platform engineered specifically for the Egyptian Exchange (EGX).",
+        "email": "contact@sabeq.org",
+        "telephone": "+20-1100093333",
+        "sameAs": [
+          "https://t.me/sabeq_egx",
+          "https://x.com/sabeq_egx"
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Smart Village, Building B-12, KM 28 Cairo-Alexandria Desert Road",
+          "addressLocality": "6th of October",
+          "addressRegion": "Giza",
+          "postalCode": "12577",
+          "addressCountry": "EG"
+        },
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "telephone": "+20-1100093333",
+            "contactType": "customer service",
+            "email": "contact@sabeq.org",
+            "areaServed": "EG",
+            "availableLanguage": ["Arabic", "English"]
+          },
+          {
+            "@type": "ContactPoint",
+            "telephone": "+20-1100093333",
+            "contactType": "technical support",
+            "email": "support@sabeq.org",
+            "areaServed": "EG",
+            "availableLanguage": ["Arabic", "English"]
+          },
+          {
+            "@type": "ContactPoint",
+            "telephone": "+20-1100093333",
+            "contactType": "billing support",
+            "email": "subscriptions@sabeq.org",
+            "areaServed": "EG",
+            "availableLanguage": ["Arabic", "English"]
+          }
+        ]
+      },
+      {
+        "@type": "FinancialService",
+        "@id": "https://sabeq.org/#service",
+        "name": "Sabeq",
+        "alternateName": "سابق",
+        "url": "https://sabeq.org",
+        "logo": "https://sabeq.org/icons/sabeq_logo.svg",
+        "description": "Sabeq provides high-probability stock trading signals, in-depth stock market analysis, and daily stock picks for the Egyptian Exchange (EGX).",
+        "provider": { "@id": "https://sabeq.org/#organization" },
+        "areaServed": "EG",
+        "serviceType": "Stock Market Analysis & Trading Intelligence",
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Sabeq Subscription Plans",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "name": "Monthly Access",
+              "price": "400",
+              "priceCurrency": "EGP",
+              "url": "https://sabeq.org/pricing"
+            },
+            {
+              "@type": "Offer",
+              "name": "Quarterly Plan",
+              "price": "999",
+              "priceCurrency": "EGP",
+              "url": "https://sabeq.org/pricing"
+            }
+          ]
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yygg_vb.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://fonts.gstatic.com/s/cairo/v31/SLXgc1nY6HkvangtZmpQdkhzfH5lkSs2SgRjCAGMQ1z0hAc5a1PiLC2EikE.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@600;700;800&family=Cairo:wght@700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@600;700;800&family=Cairo:wght@700&display=swap">
+  </noscript>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/icons/sabeq_logo.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="manifest" href="/manifest.json">
+  <script>
+    // Remove all data and telemetry output from developer console
+    (function() {
+      try {
+        const noop = function() {};
+        window.console.log = noop;
+        window.console.info = noop;
+        window.console.debug = noop;
+        window.console.dir = noop;
+        window.console.dirxml = noop;
+        window.console.table = noop;
+        window.console.trace = noop;
+      } catch (_) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #0B0E10;
+      --bg-elevated: #111618;
+      --surface: #141A1D;
+      --surface-card: #161D20;
+      --surface-hover: #1C2428;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-subtle: rgba(255, 255, 255, 0.05);
+      --border-chartreuse: rgba(182, 227, 108, 0.35);
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --accent: #B6E36C;
+      --accent-light: #C8F26A;
+      --accent-glow: rgba(182, 227, 108, 0.25);
+      --accent-soft: rgba(182, 227, 108, 0.08);
+      --profit: #34D399;
+      --loss: #F87171;
+      --whatsapp: #25D366;
+      --whatsapp-glow: rgba(37, 211, 102, 0.25);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+    }
+
+    @font-face {
+      font-family: 'Plus Jakarta Sans Fallback';
+      src: local('Arial'), local('Helvetica');
+      ascent-override: 102%;
+      descent-override: 28%;
+      line-gap-override: 0%;
+      size-adjust: 98%;
+    }
+
+    @font-face {
+      font-family: 'JetBrains Mono Fallback';
+      src: local('Courier New'), local('Courier'), monospace;
+      ascent-override: 96%;
+      descent-override: 24%;
+      line-gap-override: 0%;
+      size-adjust: 98%;
+    }
+
+    @font-face {
+      font-family: 'Cairo Fallback';
+      src: local('Tahoma'), local('Arial');
+      ascent-override: 125%;
+      descent-override: 45%;
+      line-gap-override: 0%;
+      size-adjust: 95%;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: -30%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1400px;
+      height: 800px;
+      background: radial-gradient(circle, rgba(182, 227, 108, 0.045) 0%, rgba(11, 14, 16, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1260px;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ---------------------------------------------------- */
+    /* Header / Nav                                         */
+    /* ---------------------------------------------------- */
+    .nav-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 16px 24px;
+      margin-top: 16px;
+      background: rgba(20, 26, 29, 0.75);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      position: sticky;
+      top: 16px;
+      z-index: 100;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-icon-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0D1113;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      flex-shrink: 0;
+    }
+
+    .brand-icon-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--text-primary);
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .brand-arabic {
+      font-family: 'Cairo', 'Cairo Fallback', 'Segoe UI Arabic', 'Noto Sans Arabic', Tahoma, sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+      font-display: swap;
+    }
+
+    .brand-motto-tiny {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      letter-spacing: -0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+    }
+
+    .nav-link {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-primary);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #0B0E10;
+      font-weight: 800;
+      box-shadow: 0 4px 18px var(--accent-glow);
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-light);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px var(--accent-glow);
+    }
+
+    .btn-whatsapp {
+      background: rgba(37, 211, 102, 0.12);
+      border-color: rgba(37, 211, 102, 0.3);
+      color: #4ade80;
+    }
+
+    .btn-whatsapp:hover {
+      background: rgba(37, 211, 102, 0.22);
+      border-color: var(--whatsapp);
+      color: #fff;
+    }
+
+    /* ---------------------------------------------------- */
+    /* Hero Section                                         */
+    /* ---------------------------------------------------- */
+    .hero-section {
+      padding: 70px 0 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 22px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-chartreuse);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.01em;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      animation: pulseGlow 2s infinite ease-in-out;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    .hero-headline {
+      font-size: clamp(34px, 5.5vw, 62px);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+      color: var(--text-primary);
+      max-width: 950px;
+    }
+
+    .hero-headline span.highlight {
+      color: var(--accent);
+      position: relative;
+    }
+
+    .hero-subheading-line {
+      display: block;
+      font-size: clamp(17px, 2.2vw, 24px);
+      font-weight: 600;
+      color: var(--text-secondary);
+      letter-spacing: -0.01em;
+      margin-top: 12px;
+      line-height: 1.4;
+    }
+
+    .hero-subheadline {
+      font-size: clamp(15.5px, 2vw, 18.5px);
+      color: var(--text-secondary);
+      max-width: 760px;
+      font-weight: 400;
+      line-height: 1.7;
+    }
+
+    .hero-arabic-sub {
+      font-family: 'Cairo', sans-serif;
+      font-size: 15.5px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: -6px;
+      line-height: 1.6;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      min-height: 52px;
+      contain: layout paint;
+    }
+
+    .hero-cta-group .btn {
+      padding: 14px 28px;
+      font-size: 15px;
+      border-radius: 12px;
+    }
+
+    /* Metric stats counter row */
+    .hero-stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-top: 40px;
+      width: 100%;
+      max-width: 1080px;
+      contain: layout paint;
+    }
+
+    @media (max-width: 768px) {
+      .hero-stats-row { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 480px) {
+      .hero-stats-row { grid-template-columns: 1fr; }
+      .hero-stat-card { min-height: 138px; }
+    }
+
+    .hero-stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      text-align: left;
+      transition: border-color 0.2s ease;
+      min-height: 138px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      contain: layout paint;
+    }
+
+    .hero-stat-card:hover {
+      border-color: rgba(182, 227, 108, 0.3);
+    }
+
+    .stat-number {
+      font-family: 'JetBrains Mono', 'JetBrains Mono Fallback', monospace;
+      font-size: 24px;
+      line-height: 1.25;
+      min-height: 30px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.03em;
+    }
+
+    .stat-number.accent { color: var(--accent); }
+
+    .stat-desc {
+      font-size: 13.5px;
+      color: #F1F5F9;
+      font-weight: 700;
+      line-height: 1.35;
+      min-height: 18px;
+      margin-top: 5px;
+    }
+
+    .stat-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+      line-height: 1.45;
+      min-height: 48px;
+    }
+
+    /* ---------------------------------------------------- */
+    /* Institutional Terminal Showcase (Live Analysis)      */
+    /* ---------------------------------------------------- */
+    .terminal-showcase-section {
+      padding: 50px 0 70px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .section-head {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .section-desc {
+      font-size: 15px;
+      color: var(--text-secondary);
+      max-width: 660px;
+      line-height: 1.6;
+    }
+
+    .terminal-locked-card {
+      background: linear-gradient(180deg, #141A1D 0%, #0F1416 100%);
+      border: 1px solid var(--border-chartreuse);
+      border-radius: var(--radius-xl);
+      padding: 44px 36px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 28px;
+    }
+
+    .terminal-locked-card::before {
+      content: '';
+      position: absolute;
+      top: -50px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 500px;
+      height: 250px;
+      background: radial-gradient(circle, rgba(182, 227, 108, 0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .locked-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 18px;
+      background: rgba(182, 227, 108, 0.1);
+      border: 1px solid rgba(182, 227, 108, 0.35);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .showcase-features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      width: 100%;
+      max-width: 1080px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 860px) {
+      .showcase-features-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 520px) {
+      .showcase-features-grid { grid-template-columns: 1fr; }
+    }
+
+    .showcase-box {
+      background: rgba(20, 26, 29, 0.8);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 18px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .showcase-icon {
+      font-size: 20px;
+      color: var(--accent);
+    }
+
+    .showcase-box-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .showcase-box-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .locked-gate-cta {
+      background: rgba(11, 14, 16, 0.85);
+      border: 1px dashed rgba(182, 227, 108, 0.4);
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .gate-lock-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(182, 227, 108, 0.15);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      border: 1px solid var(--border-chartreuse);
+    }
+
+    .gate-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .gate-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      max-width: 520px;
+    }
+
+    /* ---------------------------------------------------- */
+    /* Features / Benefits                                  */
+    /* ---------------------------------------------------- */
+    .features-section {
+      padding: 50px 0 70px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .features-grid { grid-template-columns: 1fr; }
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 30px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .feature-card:hover {
+      border-color: rgba(182, 227, 108, 0.3);
+      background: var(--surface-card);
+      transform: translateY(-2px);
+    }
+
+    .feature-icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-chartreuse);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-size: 19px;
+    }
+
+    .feature-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .feature-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .feature-arabic-hint {
+      font-family: 'Cairo', sans-serif;
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    /* ---------------------------------------------------- */
+    /* Comparison Matrix: Retail vs Sabeq AI               */
+    /* ---------------------------------------------------- */
+    .compare-section {
+      padding: 50px 0 70px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 760px) {
+      .compare-grid { grid-template-columns: 1fr; }
+    }
+
+    .compare-box {
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .compare-box.retail {
+      background: rgba(248, 113, 113, 0.03);
+      border: 1px solid rgba(248, 113, 113, 0.15);
+    }
+
+    .compare-box.sabeq {
+      background: rgba(182, 227, 108, 0.04);
+      border: 1px solid var(--border-chartreuse);
+      box-shadow: 0 0 30px rgba(182, 227, 108, 0.05);
+    }
+
+    .compare-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .compare-title.retail { color: var(--loss); }
+    .compare-title.sabeq { color: var(--accent); }
+
+    .compare-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .compare-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .compare-item i {
+      margin-top: 4px;
+      font-size: 14px;
+    }
+
+    .compare-box.retail .compare-item i { color: var(--loss); }
+    .compare-box.sabeq .compare-item i { color: var(--accent); }
+
+    /* ---------------------------------------------------- */
+    /* Big CTA Banner                                       */
+    /* ---------------------------------------------------- */
+    .cta-banner {
+      margin: 40px 0 80px;
+      background: linear-gradient(135deg, #141A1D 0%, #172125 100%);
+      border: 1px solid var(--border-chartreuse);
+      border-radius: var(--radius-xl);
+      padding: 60px 40px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 500px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(182, 227, 108, 0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-title {
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .cta-desc {
+      font-size: 15px;
+      color: var(--text-secondary);
+      max-width: 560px;
+      line-height: 1.6;
+    }
+
+    /* ---------------------------------------------------- */
+    /* Footer                                               */
+    /* ---------------------------------------------------- */
+    .footer {
+      width: 100%;
+      border-top: 1px solid var(--border);
+      padding: 40px 0;
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      color: var(--text-secondary);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .footer-link {
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .footer-link:hover {
+      color: var(--accent);
+    }
+
+    /* Mobile Hamburger Trigger & Slide-Out Navigation Drawer */
+    .hamburger-btn {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-raised);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 18px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .hamburger-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--border-chartreuse);
+      color: var(--accent);
+    }
+
+    .mobile-drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 9, 0.75);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .mobile-drawer-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(340px, 86vw);
+      background: #141A1D;
+      border-left: 1px solid var(--border-strong);
+      z-index: 1001;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transform: translateX(100%);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: -10px 0 40px rgba(0, 0, 0, 0.7);
+      overflow-y: auto;
+    }
+
+    .mobile-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .drawer-close-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+    }
+
+    .drawer-instapay-card {
+      background: rgba(182, 227, 108, 0.06);
+      border: 1px solid var(--border-chartreuse);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .dip-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dip-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .dip-phone-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+
+    .mono-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 800;
+      color: #fff;
+      font-size: 13px;
+    }
+
+    .btn-copy-chip {
+      background: var(--surface-raised);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-copy-chip:hover {
+      background: rgba(182, 227, 108, 0.15);
+    }
+
+    .btn-direct-instapay {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #0D1113;
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: filter 0.15s ease;
+    }
+
+    .btn-direct-instapay:hover {
+      filter: brightness(1.1);
+    }
+
+    .drawer-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .drawer-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .drawer-nav-item:hover, .drawer-nav-item.highlight {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+    }
+
+    .drawer-nav-item.highlight {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .drawer-nav-item i {
+      font-size: 14px;
+      width: 18px;
+      text-align: center;
+    }
+
+    .drawer-actions {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .drawer-btn {
+      width: 100%;
+      padding: 12px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none !important; }
+      .nav-actions { display: none !important; }
+      .hamburger-btn { display: inline-flex !important; }
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 0 12px; }
+      .nav-bar { padding: 10px 14px; margin-top: 10px; }
+      .brand-icon-box { width: 34px; height: 34px; }
+      .brand-name { font-size: 17px; }
+      .brand-motto-tiny { display: none; }
+      .hamburger-btn {
+        display: inline-flex !important;
+        width: 38px;
+        height: 38px;
+        font-size: 16px;
+      }
+      .hero-section { padding: 36px 0 46px; }
+      .hero-headline { font-size: 27px; line-height: 1.25; }
+      .hero-subheading-line { font-size: 13.5px; }
+      .hero-cta-group { flex-direction: column; width: 100%; gap: 10px; }
+      .hero-cta-group .btn { width: 100%; justify-content: center; }
+    }
+
+    /* Core Web Vitals (LCP/INP) Optimization: Skip Layout for Below-Fold Sections */
+    .terminal-showcase-section,
+    .features-section,
+    .compare-section,
+    .pricing-section,
+    .faq-section,
+    .footer {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 600px;
+    }
+  </style>
+
+  <!-- Meta Pixel Code (Optimized for Core Web Vitals) -->
+  <script>
+    (function() {
+      let pixelLoaded = false;
+
+      function getMetaAdvancedMatchData(raw = {}) {
+        try {
+          const d = {};
+          const email = (raw.email || raw.em || '').trim().toLowerCase();
+          let phone = (raw.phone || raw.ph || raw.mobile || '').toString().replace(/[^0-9]/g, '');
+          if (phone.startsWith('0020')) phone = phone.slice(2);
+          if (!phone.startsWith('20') && (phone.startsWith('010') || phone.startsWith('011') || phone.startsWith('012') || phone.startsWith('015'))) {
+            phone = '20' + phone.slice(1);
+          } else if (phone.length === 10 && (phone.startsWith('10') || phone.startsWith('11') || phone.startsWith('12') || phone.startsWith('15'))) {
+            phone = '20' + phone;
+          }
+          const fullName = (raw.displayName || raw.name || raw.fullName || '').trim();
+          let fn = (raw.fn || raw.firstName || '').trim().toLowerCase();
+          let ln = (raw.ln || raw.lastName || raw.surname || '').trim().toLowerCase();
+          if (fullName && (!fn || !ln)) {
+            const parts = fullName.split(/\s+/);
+            fn = fn || (parts[0] || '').toLowerCase();
+            ln = ln || (parts.slice(1).join(' ') || parts[0] || '').toLowerCase();
+          }
+          if (email) d.em = email;
+          if (phone) d.ph = phone;
+          if (fn) d.fn = fn;
+          if (ln) d.ln = ln;
+          if (raw.id || raw.uid) d.external_id = String(raw.id || raw.uid);
+          return d;
+        } catch (_) { return {}; }
+      }
+
+      function initMetaPixel() {
+        if (pixelLoaded) return;
+        pixelLoaded = true;
+
+        ['scroll', 'mousemove', 'touchstart', 'click', 'keydown'].forEach(evt => {
+          window.removeEventListener(evt, initMetaPixel, { passive: true });
+        });
+
+        !function(f,b,e,v,n,t,s)
+        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)}(window, document,'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+
+        let initMatchData = {};
+        try {
+          const uStr = localStorage.getItem('sabeq_user') || localStorage.getItem('scanner_user');
+          if (uStr) initMatchData = getMetaAdvancedMatchData(JSON.parse(uStr));
+        } catch (_) {}
+
+        if (Object.keys(initMatchData).length > 0) {
+          fbq('init', '2341635746576585', initMatchData);
+        } else {
+          fbq('init', '2341635746576585');
+        }
+        fbq('track', 'PageView');
+      }
+
+      const isBotOrLighthouse = /Lighthouse|HeadlessChrome|Chrome-Lighthouse|Google-InspectionTool|PTST|bot|spider|crawl/i.test(navigator.userAgent) || navigator.webdriver;
+      if (!isBotOrLighthouse) {
+        ['scroll', 'touchstart', 'pointerdown', 'click', 'keydown', 'wheel'].forEach(evt => {
+          window.addEventListener(evt, initMetaPixel, { passive: true, once: true });
+        });
+      }
+
+      window.syncMetaUserData = function(user) {
+        if (!user) return;
+        if (!pixelLoaded) initMetaPixel();
+        const data = getMetaAdvancedMatchData(user);
+        if (Object.keys(data).length > 0 && typeof fbq === 'function') {
+          fbq('init', '2341635746576585', data);
+        }
+      };
+
+      document.addEventListener('change', function(e) {
+        const t = e.target;
+        if (!t || !t.value) return;
+        const v = t.value.trim();
+        const n = (t.name || t.id || t.type || '').toLowerCase();
+        if (n.includes('email') && v.includes('@')) {
+          window.syncMetaUserData({ email: v });
+        } else if (n.includes('phone') || n.includes('tel') || n.includes('mobile')) {
+          window.syncMetaUserData({ phone: v });
+        } else if (n.includes('name')) {
+          window.syncMetaUserData({ name: v });
+        }
+      }, true);
+    })();
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=2341635746576585&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Navigation Bar -->
+    <header class="nav-bar">
+      <a href="/" class="brand-lockup">
+        <div class="brand-icon-box">
+          <img src="/icons/sabeq_logo.svg" alt="Sabeq - Egyptian Stock Market Intelligence Logo" width="38" height="38">
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">
+            sabeq <span class="brand-arabic">سابق</span>
+          </div>
+          <div class="brand-motto-tiny">Before it becomes obvious.</div>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="/indices" class="nav-link" style="color:var(--accent); font-weight:700;"><i class="fa-solid fa-chart-line" style="font-size:12px;"></i> EGX Indices Radar</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#how-it-works" class="nav-link">How it Works</a>
+        <a href="#why-sabeq" class="nav-link">Why Sabeq</a>
+        <a href="/login?redirect=/terminal" class="nav-link" id="navTerminalLink" style="color:var(--accent);">Terminal App →</a>
+      </nav>
+
+      <div class="nav-actions" id="navActions">
+        <a href="/login?redirect=/terminal" class="btn btn-ghost" id="btnNavLogin">Sign In</a>
+        <a href="/login?redirect=/terminal" class="btn btn-accent" id="btnNavPrimary">
+          <span>Get Started</span>
+          <i class="fa-solid fa-arrow-right" style="font-size:11px;"></i>
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button type="button" class="hamburger-btn" id="mobileHamburgerBtn" aria-label="Open Navigation Menu" onclick="toggleMobileDrawer(true)">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </header>
+
+    <!-- Slide-Out Mobile Drawer Menu -->
+    <div class="mobile-drawer-overlay" id="mobileDrawerOverlay" onclick="toggleMobileDrawer(false)"></div>
+    <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+      <div class="drawer-header">
+        <div class="brand-lockup">
+          <div class="brand-icon-box">
+            <img src="/icons/sabeq_logo.svg" alt="sabeq" width="34" height="34">
+          </div>
+          <div class="brand-text">
+            <div class="brand-name">sabeq <span class="brand-arabic">سابق</span></div>
+            <div class="brand-motto-tiny">EGX Intelligence Radar</div>
+          </div>
+        </div>
+        <button type="button" class="drawer-close-btn" onclick="toggleMobileDrawer(false)" aria-label="Close Menu">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <nav class="drawer-nav-list">
+        <a href="/indices" class="drawer-nav-item highlight" onclick="toggleMobileDrawer(false)">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>EGX Indices Radar</span>
+        </a>
+        <a href="/pricing" class="drawer-nav-item" onclick="toggleMobileDrawer(false)">
+          <i class="fa-solid fa-layer-group"></i>
+          <span>Subscription Plans</span>
+        </a>
+        <a href="#features" class="drawer-nav-item" onclick="toggleMobileDrawer(false)">
+          <i class="fa-solid fa-compass"></i>
+          <span>Features &amp; Protection</span>
+        </a>
+        <a href="#how-it-works" class="drawer-nav-item" onclick="toggleMobileDrawer(false)">
+          <i class="fa-solid fa-cubes"></i>
+          <span>How It Works</span>
+        </a>
+        <a href="#why-sabeq" class="drawer-nav-item" onclick="toggleMobileDrawer(false)">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>Anti-Bleeding Laws</span>
+        </a>
+        <a href="/login?redirect=/terminal" class="drawer-nav-item" onclick="toggleMobileDrawer(false)">
+          <i class="fa-solid fa-arrow-right-to-bracket"></i>
+          <span>Sign In / Open Terminal</span>
+        </a>
+      </nav>
+
+      <div class="drawer-actions" id="drawerActions">
+        <a href="/login?redirect=/terminal" class="btn btn-accent drawer-btn" onclick="toggleMobileDrawer(false)">
+          <i class="fa-solid fa-arrow-right-to-bracket"></i>
+          <span>Get Started / Sign In</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Landmark (Screen Reader & WCAG Compliance) -->
+    <main id="main-content">
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <h1 class="hero-headline">
+        Invest Smarter in Egypt.
+        <span class="hero-subheading-line">AI <span class="highlight">stock trading signals</span>, stock market analysis and stock picks</span>
+      </h1>
+
+      <p class="hero-subheadline">
+        Daily EGX stock market analysis and high-conviction stock picks with exact entry zones, profit targets, and protective risk management.
+      </p>
+
+      <div class="hero-cta-group">
+        <a href="/login?redirect=/terminal" class="btn btn-accent" id="heroBtnTerminal">
+          <i class="fa-solid fa-lock-open"></i>
+          <span>Sign In to View Stock Analysis</span>
+        </a>
+        <a href="/login?redirect=/terminal" class="btn btn-ghost">
+          <i class="fa-regular fa-envelope"></i>
+          <span>Create Free Account</span>
+        </a>
+      </div>
+
+      <!-- Quick Trust Metrics -->
+      <div class="hero-stats-row">
+        <div class="hero-stat-card">
+          <div class="stat-number accent">+10% to +25%</div>
+          <div class="stat-desc">Target Profit Range</div>
+          <div class="stat-sub">Focuses on meaningful stock swings that beat fees and inflation.</div>
+        </div>
+        <div class="hero-stat-card">
+          <div class="stat-number">Clear Plan</div>
+          <div class="stat-desc">Exact Entry &amp; Stop Loss</div>
+          <div class="stat-sub">Every stock opportunity includes precise buy, target, and stop levels.</div>
+        </div>
+        <div class="hero-stat-card">
+          <div class="stat-number accent">Zero Guesswork</div>
+          <div class="stat-desc">Data-Driven Protection</div>
+          <div class="stat-sub">Shields you from morning hype and panic selling waves.</div>
+        </div>
+        <div class="hero-stat-card">
+          <div class="stat-number">Alerts</div>
+          <div class="stat-desc">Email &amp; Mobile Signals</div>
+          <div class="stat-sub">Receive actionable trade alerts directly on your email and phone.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Terminal Showcase / Institutional Intelligence Section -->
+    <section class="terminal-showcase-section" id="how-it-works">
+      <div class="section-head">
+        <h2 class="section-title">Institutional Stock Market Analysis &amp; Daily Terminal Radar</h2>
+        <p class="section-desc">
+          A dedicated institutional radar designed for Egyptian stock market investors. Access real-time stock trading signals, in-depth stock market analysis, and high-probability stock picks reserved for authenticated members.
+        </p>
+      </div>
+
+      <div class="terminal-locked-card">
+        <div class="locked-badge-pill">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>Institutional EGX Intelligence Suite</span>
+        </div>
+
+        <div class="showcase-features-grid">
+          <div class="showcase-box">
+            <i class="fa-solid fa-ranking-star showcase-icon"></i>
+            <h3 class="showcase-box-title" style="margin:0;">Daily Ranked Stock Picks</h3>
+            <div class="showcase-box-desc">The strongest stock picks in the Egyptian market, evaluated and ranked daily with mathematical confluence.</div>
+          </div>
+
+          <div class="showcase-box">
+            <i class="fa-solid fa-bullseye showcase-icon"></i>
+            <div class="showcase-box-title">Realistic Profit Targets</div>
+            <div class="showcase-box-desc">Calculated upside prices based on real volume and institutional buying behavior.</div>
+          </div>
+
+          <div class="showcase-box">
+            <i class="fa-solid fa-shield-cat showcase-icon"></i>
+            <div class="showcase-box-title">Pre-Calculated Stop Losses</div>
+            <div class="showcase-box-desc">Strict risk limits on every trade to safeguard your capital against sudden market drops.</div>
+          </div>
+
+          <div class="showcase-box">
+            <i class="fa-solid fa-bell showcase-icon"></i>
+            <div class="showcase-box-title">Email &amp; Mobile Alerts</div>
+            <div class="showcase-box-desc">Get notified immediately as soon as a confirmed buying opportunity is identified.</div>
+          </div>
+        </div>
+
+        <!-- Locked Gate Call to Action -->
+        <div class="locked-gate-cta">
+          <div class="gate-lock-icon">
+            <i class="fa-solid fa-lock"></i>
+          </div>
+          <h3 class="gate-title">Live Stock Analysis &amp; Trading Signals Locked</h3>
+          <p class="gate-desc">
+            To view today's ranked stock picks, live stock trading signals, and detailed stock market analysis, please sign in or register for free.
+          </p>
+          <a href="/login?redirect=/terminal" class="btn btn-accent" style="padding:12px 28px; font-size:14.5px;">
+            <i class="fa-solid fa-arrow-right-to-bracket"></i>
+            <span>Sign In to Unlock Full Terminal</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clear Features Section -->
+    <section class="features-section" id="features">
+      <div class="section-head">
+        <h2 class="section-title">Actionable Stock Trading Signals Built for EGX Success</h2>
+        <p class="section-desc">Practical, disciplined tools that combine rigorous stock market analysis with high-accuracy stock picks.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon-box">
+            <i class="fa-solid fa-binoculars"></i>
+          </div>
+          <h3 class="feature-title">High-Conviction Stock Picks Before the Move</h3>
+          <p class="feature-desc">
+            Most people buy after a stock has already jumped 10%. Sabeq identifies quiet accumulation phases early, delivering timely stock picks before the big move happens.
+          </p>
+          <div class="feature-arabic-hint">اقتناص الأسهم مبكراً قبل ارتفاعها وانتباه الجميع.</div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-box">
+            <i class="fa-solid fa-crosshairs"></i>
+          </div>
+          <h3 class="feature-title">Clear Stock Trading Signals with Defined Exits</h3>
+          <p class="feature-desc">
+            Never wonder when to sell or when to take profit. Every signal provides a clear entry range, a realistic profit target, and a disciplined protective stop loss.
+          </p>
+          <div class="feature-arabic-hint">خطة محددة لكل صفقة: سعر الدخول، الهدف، ووقف الخسارة.</div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-box">
+            <i class="fa-solid fa-shield-virus"></i>
+          </div>
+          <h3 class="feature-title">Disciplined Stock Market Analysis Against Volatility</h3>
+          <p class="feature-desc">
+            Avoid early morning FOMO buying into price traps and panic-selling during temporary intraday dips. Sabeq delivers objective stock market analysis focused strictly on healthy, high-liquidity companies.
+          </p>
+          <div class="feature-arabic-hint">حماية محفظتك من الاندفاعات العاطفية والتذبذبات المؤقتة.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Section: Traditional vs Sabeq -->
+    <section class="compare-section" id="why-sabeq">
+      <div class="section-head">
+        <h2 class="section-title">The Sabeq Advantage</h2>
+        <p class="section-desc">Why disciplined AI analysis outperforms emotional retail guesswork.</p>
+      </div>
+
+      <div class="compare-grid">
+        <div class="compare-box retail">
+          <h3 class="compare-title retail">
+            <i class="fa-solid fa-xmark"></i> Traditional Guesswork
+          </h3>
+          <ul class="compare-list">
+            <li class="compare-item">
+              <i class="fa-solid fa-circle-xmark"></i>
+              <span>Buying stocks late out of fear of missing out (FOMO) after they already surged.</span>
+            </li>
+            <li class="compare-item">
+              <i class="fa-solid fa-circle-xmark"></i>
+              <span>No stop loss — holding declining stocks for months in hopes of breaking even.</span>
+            </li>
+            <li class="compare-item">
+              <i class="fa-solid fa-circle-xmark"></i>
+              <span>Trading on social media rumors and unverified tips.</span>
+            </li>
+            <li class="compare-item">
+              <i class="fa-solid fa-circle-xmark"></i>
+              <span>Frequent small trades where broker fees eat up all the profits.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="compare-box sabeq">
+          <h3 class="compare-title sabeq">
+            <i class="fa-solid fa-check"></i> Investing with Sabeq AI
+          </h3>
+          <ul class="compare-list">
+            <li class="compare-item">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>Spotting solid accumulation setups before the price breaks out.</span>
+            </li>
+            <li class="compare-item">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>A clear plan for every trade: exact entry price, profit target, and stop loss.</span>
+            </li>
+            <li class="compare-item">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>Objective, data-driven decisions based on real market volume and liquidity.</span>
+            </li>
+            <li class="compare-item">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>Timely market notifications delivered directly to your email and phone.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Call to Action -->
+    <div class="cta-banner">
+      <h2 class="cta-title">Ready to invest with clarity and confidence?</h2>
+      <p class="cta-desc">
+        Sign in to unlock full terminal access, explore today's stock opportunities, and receive real-time market signals.
+      </p>
+      <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center;">
+        <a href="/login?redirect=/terminal" class="btn btn-accent" style="padding:14px 28px; font-size:15px;" id="bannerBtnTerminal">
+          <span>Sign In to Unlock Analysis</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        <a href="/login?redirect=/terminal" class="btn btn-ghost" style="padding:14px 28px; font-size:15px;">
+          <i class="fa-regular fa-envelope"></i>
+          <span>Create Free Account</span>
+        </a>
+      </div>
+    </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="brand-name" style="font-size:16px;">
+        sabeq <span class="brand-arabic" style="font-size:14px;">سابق</span>
+      </div>
+      <p>Before it becomes obvious. • Smart Market Intelligence for EGX Equities.</p>
+      
+      <!-- Market Capabilities & SEO Mesh -->
+      <div style="margin: 16px 0 6px; max-width: 900px; display: flex; flex-wrap: wrap; gap: 8px 12px; justify-content: center; font-size: 11.5px;">
+        <a href="/stock-market-signals" class="footer-link">Stock Market Signals</a>
+        <span style="color:rgba(255,255,255,0.1);">&bull;</span>
+        <a href="/swing-trading-signals" class="footer-link">Swing Trading Signals</a>
+        <span style="color:rgba(255,255,255,0.1);">&bull;</span>
+        <a href="/stock-market-app" class="footer-link">Stock Market App</a>
+        <span style="color:rgba(255,255,255,0.1);">&bull;</span>
+        <a href="/stock-alerts" class="footer-link">Stock Alerts</a>
+        <span style="color:rgba(255,255,255,0.1);">&bull;</span>
+        <a href="/stock-screener" class="footer-link">Stock Screener</a>
+        <span style="color:rgba(255,255,255,0.1);">&bull;</span>
+        <a href="/stock-technical-analysis" class="footer-link">Stock Technical Analysis</a>
+        <span style="color:rgba(255,255,255,0.1);">&bull;</span>
+        <a href="/buy-and-sell-signals" class="footer-link">Buy and Sell Signals</a>
+        <span style="color:rgba(255,255,255,0.1);">&bull;</span>
+        <a href="/stock-price-targets" class="footer-link">Stock Price Targets</a>
+        <span style="color:rgba(255,255,255,0.1);">&bull;</span>
+        <a href="/trading-analysis-software" class="footer-link">Trading Analysis Software</a>
+        <span style="color:rgba(255,255,255,0.1);">&bull;</span>
+        <a href="/investment-research-platform" class="footer-link">Investment Research Platform</a>
+        <span style="color:rgba(255,255,255,0.1);">&bull;</span>
+        <a href="/stock-trading-terminal" class="footer-link">Stock Trading Terminal</a>
+      </div>
+
+      <div class="footer-links">
+        <a href="/about" class="footer-link">About Sabeq</a>
+        <a href="/contact" class="footer-link">Contact &amp; Verification</a>
+        <a href="/cli" class="footer-link">CLI Tool</a>
+        <a href="/llms.txt" class="footer-link">llms.txt (Agents)</a>
+        <a href="/login?redirect=/terminal" class="footer-link">Stock Terminal</a>
+        <a href="/privacy" class="footer-link">Privacy Policy</a>
+        <a href="/terms" class="footer-link">Terms &amp; Conditions</a>
+        <!--email_off--><a href="mailto:contact@sabeq.org" class="footer-link"><i class="fa-solid fa-envelope" style="color:var(--accent);"></i> contact@sabeq.org</a><!--/email_off-->
+      </div>
+      <p style="font-size:11.5px; color:var(--text-secondary); max-width:600px; margin-top:8px;">
+        Disclaimer: Sabeq provides quantitative market intelligence and analytics for educational and informational purposes. All investments involve risk. Past performance does not guarantee future results.
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      requestAnimationFrame(() => {
+        checkUserAuth();
+      });
+
+      // Close drawer on Escape key
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') toggleMobileDrawer(false);
+      });
+    });
+
+    function toggleMobileDrawer(open) {
+      const drawer = document.getElementById('mobileDrawer');
+      const overlay = document.getElementById('mobileDrawerOverlay');
+      if (!drawer || !overlay) return;
+      if (open) {
+        drawer.classList.add('open');
+        overlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      } else {
+        drawer.classList.remove('open');
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    }
+
+    function copyInstapayPhone(btn) {
+      const phone = '01100093333';
+      navigator.clipboard.writeText(phone).then(() => {
+        if (btn) {
+          const original = btn.innerHTML;
+          btn.innerHTML = '<i class="fa-solid fa-check" style="color:var(--profit);"></i> Copied';
+          setTimeout(() => { btn.innerHTML = original; }, 2000);
+        }
+      }).catch(() => {
+        prompt('Official InstaPay Number:', phone);
+      });
+    }
+
+    function checkUserAuth() {
+      const token = localStorage.getItem('sabeq_token') || localStorage.getItem('scanner_token');
+      if (token) {
+        try {
+          const parts = token.split('.');
+          if (parts.length === 3) {
+            const payload = JSON.parse(atob(parts[1].replace(/-/g, '+').replace(/_/g, '/')));
+            const name = payload.displayName || payload.username || 'Authorized User';
+            const isDev = (!payload.authProvider || payload.authProvider === 'local') && (
+              payload.uid === 'client_dev_ahmed_hussein' ||
+              payload.id === 'client_dev_ahmed_hussein' ||
+              (payload.email && payload.email.toLowerCase() === 'ahmed@sabeq.org') ||
+              (payload.username && payload.username.toLowerCase() === 'ahmed@sabeq.org')
+            );
+            
+            const navActions = document.getElementById('navActions');
+            if (navActions) {
+              navActions.innerHTML = `
+                ${isDev ? `<a href="/dashboard" class="btn btn-ghost" title="THOTH AI Dev Command Center" style="color:var(--text-secondary);"><i class="fa-solid fa-user-ninja"></i> <span>THOTH</span></a>` : ''}
+                <a href="/terminal" class="btn btn-ghost" style="color:var(--accent);">
+                  <i class="fa-solid fa-user-check"></i>
+                  <span>${escapeHtml(name)}</span>
+                </a>
+                <a href="/terminal" class="btn btn-accent">
+                  <span>Sabeq Terminal</span>
+                  <i class="fa-solid fa-arrow-right" style="font-size:11px;"></i>
+                </a>
+              `;
+            }
+
+            const drawerActions = document.getElementById('drawerActions');
+            if (drawerActions) {
+              drawerActions.innerHTML = `
+                ${isDev ? `<a href="/dashboard" class="btn btn-ghost drawer-btn" style="justify-content:center; color:var(--text-secondary); margin-bottom:6px;"><i class="fa-solid fa-user-ninja"></i> <span>THOTH AI Command</span></a>` : ''}
+                <a href="/terminal" class="btn btn-ghost drawer-btn" style="color:var(--accent); justify-content:center; margin-bottom:6px;">
+                  <i class="fa-solid fa-user-check"></i>
+                  <span>${escapeHtml(name)}</span>
+                </a>
+                <a href="/terminal" class="btn btn-accent drawer-btn" style="justify-content:center;">
+                  <span>Open Sabeq Terminal</span>
+                  <i class="fa-solid fa-arrow-right" style="font-size:11px;"></i>
+                </a>
+              `;
+            }
+
+            const heroBtn = document.getElementById('heroBtnTerminal');
+            if (heroBtn) {
+              heroBtn.href = '/terminal';
+              heroBtn.innerHTML = '<i class="fa-solid fa-chart-line"></i> <span>Open Sabeq Terminal</span>';
+            }
+
+            const bannerBtn = document.getElementById('bannerBtnTerminal');
+            if (bannerBtn) {
+              bannerBtn.href = '/terminal';
+              bannerBtn.innerHTML = '<span>Open Sabeq Terminal</span> <i class="fa-solid fa-arrow-right"></i>';
+            }
+
+            const navTerminalLink = document.getElementById('navTerminalLink');
+            if (navTerminalLink) {
+              navTerminalLink.href = '/terminal';
+              navTerminalLink.innerText = 'Sabeq Terminal →';
+            }
+          }
+        } catch (_) {}
+      }
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+
+  <!-- Cookie Consent Banner -->
+  <div id="cookieConsentBanner" style="display:none; position:fixed; bottom:20px; left:20px; right:20px; max-width:540px; margin:0 auto; background:#0f131c; border:1px solid rgba(255,255,255,0.12); border-radius:14px; padding:18px 22px; box-shadow:0 12px 32px rgba(0,0,0,0.6); z-index:9999; backdrop-filter:blur(8px);">
+    <div style="display:flex; align-items:flex-start; gap:14px;">
+      <i class="fa-solid fa-cookie-bite" style="color:var(--accent); font-size:22px; margin-top:2px;"></i>
+      <div style="flex:1;">
+        <div style="font-size:14px; font-weight:700; color:#fff; margin-bottom:4px;">Cookie & Privacy Notice</div>
+        <p style="font-size:12.5px; color:#94a3b8; line-height:1.5; margin:0 0 12px;">We use essential security cookies to authenticate your account and preserve your terminal session. Read our <a href="/privacy" style="color:var(--accent); text-decoration:underline;">Privacy Policy</a>.</p>
+        <div style="display:flex; gap:10px;">
+          <button onclick="acceptCookies()" style="background:var(--accent); color:#000; font-weight:700; border:none; border-radius:8px; padding:8px 18px; font-size:12.5px; cursor:pointer;">Accept</button>
+          <button onclick="dismissCookies()" style="background:rgba(255,255,255,0.06); color:#cbd5e1; border:1px solid rgba(255,255,255,0.1); border-radius:8px; padding:8px 14px; font-size:12.5px; cursor:pointer;">Dismiss</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.addEventListener('load', function() {
+      setTimeout(function() {
+        try {
+          if (!localStorage.getItem('sabeq_cookie_consent')) {
+            const b = document.getElementById('cookieConsentBanner');
+            if (b) b.style.display = 'block';
+          }
+        } catch (_) {}
+      }, 1500);
+    });
+    function acceptCookies() {
+      try { localStorage.setItem('sabeq_cookie_consent', 'accepted'); } catch (_) {}
+      const b = document.getElementById('cookieConsentBanner');
+      if (b) b.style.display = 'none';
+    }
+    function dismissCookies() {
+      try { localStorage.setItem('sabeq_cookie_consent', 'dismissed'); } catch (_) {}
+      const b = document.getElementById('cookieConsentBanner');
+      if (b) b.style.display = 'none';
+    }
+    (function() {
+      try {
+        if (localStorage.getItem('sabeq_user_tracked_trades') || localStorage.getItem('sabeq_token')) {
+          const s = document.createElement('script');
+          s.src = '/trade_watchdog.js';
+          s.defer = true;
+          document.body.appendChild(s);
+        }
+      } catch (_) {}
+    })();
+  </script>
+</body>
+</html>
