@@ -2351,25 +2351,113 @@
       }
       .top-header {
         max-width: 100%;
+        padding: 10px 12px;
+        gap: 9px;
+        margin-bottom: 12px;
+        border-radius: var(--radius-md);
         overflow: hidden;
       }
-      .header-right #authSlot {
-        display: none !important; /* Handled via sleek slide-out mobile app drawer */
+      .top-header-row1 {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        gap: 8px;
+        min-width: 0;
       }
-      .header-right {
+      .brand-lockup {
         gap: 8px;
         flex-shrink: 0;
+        min-width: 0;
+      }
+      .brand-icon-box {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        flex-shrink: 0;
+      }
+      .brand-logo-text {
+        font-size: 17px;
+      }
+      .brand-ar-text {
+        font-size: 14.5px;
       }
       .brand-titles .brand-tagline-text {
         display: none; /* Clean up header on small screens */
       }
+      .header-right {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+        min-width: 0;
+      }
+      .header-right #authSlot {
+        display: none !important; /* Handled via sleek slide-out mobile app drawer */
+      }
       .session-pill {
-        padding: 4px 8px;
-        font-size: 11px;
+        padding: 4px 7px;
+        font-size: 10.5px;
         gap: 5px;
+        border-radius: 99px;
+        white-space: nowrap;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        flex-shrink: 1;
+        min-width: 0;
       }
       .clock-divider, #cairoClockDisp {
         display: none; /* save horizontal space in mobile top bar */
+      }
+      .btn-lang-pill {
+        padding: 5px 9px;
+        font-size: 11px;
+        gap: 5px;
+        border-radius: 99px;
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+      .mobile-menu-trigger {
+        display: inline-flex !important;
+        width: 34px;
+        height: 34px;
+        font-size: 14px;
+        border-radius: 8px;
+        flex-shrink: 0;
+      }
+      .nav-switcher {
+        width: 100%;
+        padding: 4px;
+        gap: 5px;
+        background: rgba(0, 0, 0, 0.35);
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border);
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x mandatory;
+        scroll-padding: 0 4px;
+        flex-wrap: nowrap;
+      }
+      .nav-switcher::-webkit-scrollbar { display: none; }
+      .nav-tab-btn {
+        padding: 6px 11px;
+        font-size: 11.5px;
+        gap: 6px;
+        scroll-snap-align: start;
+        flex-shrink: 0;
+        white-space: nowrap;
+        border-radius: 6px;
+      }
+      .nav-tab-btn .tab-pill {
+        font-size: 9px;
+        padding: 1px 4px;
+        border-radius: 3px;
+      }
+      .nav-tab-divider {
+        height: 16px;
+        margin: 0 2px;
+        flex-shrink: 0;
       }
       .regime-banner {
         padding: 10px 12px;
@@ -2511,6 +2599,55 @@
     }
 
     @media (max-width: 480px) {
+      .top-header {
+        padding: 9px 10px;
+        gap: 8px;
+      }
+      .brand-lockup {
+        gap: 6px;
+      }
+      .brand-icon-box {
+        width: 30px;
+        height: 30px;
+      }
+      .brand-logo-text {
+        font-size: 16px;
+      }
+      .brand-ar-text {
+        font-size: 13.5px;
+      }
+      .header-right {
+        gap: 5px;
+      }
+      .session-pill {
+        padding: 4px 6px;
+        font-size: 10px;
+        gap: 4px;
+      }
+      #headerStatusText {
+        display: inline-block;
+        max-width: 52px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .btn-lang-pill {
+        padding: 4px 7px;
+        font-size: 10.5px;
+      }
+      .mobile-menu-trigger {
+        width: 32px;
+        height: 32px;
+        font-size: 13px;
+      }
+      .nav-tab-btn {
+        padding: 6px 9px;
+        font-size: 11px;
+        gap: 5px;
+      }
+      .nav-tab-btn .tab-pill {
+        display: none !important; /* Hide secondary pill labels on phones so multiple buttons fit cleanly */
+      }
       .ticker-symbol {
         font-size: 19px;
       }
@@ -2522,6 +2659,19 @@
       }
       .indices-main-title {
         font-size: 18px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      #headerStatusText {
+        display: none; /* Just show the sleek glowing status dot on ultra-narrow phones */
+      }
+      .session-pill {
+        padding: 5px;
+        width: 26px;
+        height: 26px;
+        justify-content: center;
+        border-radius: 50%;
       }
     }
 
@@ -4521,6 +4671,8 @@
     };
 
     window.addEventListener('DOMContentLoaded', () => {
+      const navSw = document.querySelector('.nav-switcher');
+      if (navSw) navSw.scrollLeft = 0;
       applySabeqLanguage(currentLang);
       startCairoClock();
       checkAuthStatus();
@@ -5966,6 +6118,14 @@
       // Mobile Bottom Nav buttons
       document.getElementById('mNavStocks')?.classList.toggle('active', ['day', 'week', 'twoweek', 'month'].includes(mode));
       document.getElementById('mNavIndices')?.classList.toggle('active', mode === 'indices');
+
+      // Smoothly ensure active tab is in view in nav-switcher
+      try {
+        const activeNavBtn = document.querySelector('.nav-switcher .nav-tab-btn.active');
+        if (activeNavBtn && typeof activeNavBtn.scrollIntoView === 'function') {
+          activeNavBtn.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+        }
+      } catch (e) {}
 
       if (mode === 'indices') {
         document.getElementById('leaderboardSection')?.style.setProperty('display', 'none');

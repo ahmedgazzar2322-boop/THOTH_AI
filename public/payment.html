@@ -1,0 +1,3119 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Payment &amp; Subscription Checkout • Sabeq // سابق</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Official checkout and payment page for Sabeq Quantitative EGX Intelligence. Pay securely via InstaPay, Mobile Wallets, Banque du Caire, or Debit Card.">
+  <link rel="icon" type="image/svg+xml" href="/icons/sabeq_logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    // Remove all data and telemetry output from developer console
+    (function() {
+      try {
+        const noop = function() {};
+        window.console.log = noop;
+        window.console.info = noop;
+        window.console.debug = noop;
+        window.console.dir = noop;
+        window.console.dirxml = noop;
+        window.console.table = noop;
+        window.console.trace = noop;
+      } catch (_) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #090B0D;
+      --surface: #0F1418;
+      --surface-raised: #161D23;
+      --surface-card: #131A20;
+      --border: #1E2832;
+      --border-subtle: #16202A;
+      --border-strong: #2A3847;
+      --border-chartreuse: rgba(182, 227, 108, 0.35);
+      --accent: #B6E36C;
+      --accent-glow: rgba(182, 227, 108, 0.18);
+      --profit: #10B981;
+      --loss: #EF4444;
+      --gold: #F59E0B;
+      --text-primary: #FFFFFF;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    body.page-closing {
+      opacity: 0;
+      transform: scale(0.985);
+      pointer-events: none;
+    }
+
+    [dir="rtl"] body {
+      font-family: 'Cairo', sans-serif;
+    }
+
+    /* Ambient Glow Background */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1000px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(182, 227, 108, 0.05) 0%, rgba(9, 11, 13, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Top Sticky Checkout Header */
+    .checkout-header {
+      background: rgba(15, 20, 24, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      padding: 14px 20px;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-logo-box {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      background: rgba(182, 227, 108, 0.1);
+      border: 1px solid var(--border-chartreuse);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-logo-box img {
+      width: 24px;
+      height: 24px;
+    }
+
+    .brand-text {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: #fff;
+    }
+
+    .brand-text-ar {
+      font-family: 'Cairo', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-left: 4px;
+    }
+
+    .header-center-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(182, 227, 108, 0.08);
+      border: 1px solid var(--border-chartreuse);
+      color: var(--accent);
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-lang {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-raised);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 7px 14px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-lang:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* THE PROMINENT "X" CLOSE BUTTON */
+    .btn-close-payment {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 99px;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #ff6b6b;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+      flex-shrink: 0;
+      min-height: 36px;
+    }
+
+    .btn-close-payment:hover {
+      background: #EF4444;
+      color: #FFFFFF;
+      border-color: #EF4444;
+      transform: scale(1.04);
+      box-shadow: 0 4px 14px rgba(239, 68, 68, 0.4);
+    }
+
+    .btn-close-payment:active {
+      transform: scale(0.96);
+    }
+
+    /* Floating Close Button: strictly hidden on phone to prevent double-button overlap */
+    .floating-close-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1001;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: rgba(26, 32, 44, 0.95);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+      transition: all 0.2s ease;
+    }
+
+    [dir="rtl"] .floating-close-btn {
+      right: auto;
+      left: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .floating-close-btn {
+        display: none !important;
+      }
+    }
+
+    .floating-close-btn:hover {
+      background: #EF4444;
+      border-color: #EF4444;
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(239, 68, 68, 0.4);
+    }
+
+    .floating-close-btn i {
+      font-size: 15px;
+    }
+
+    /* User Account Strip */
+    .user-account-strip {
+      background: var(--surface-raised);
+      border: 1px solid var(--border-chartreuse);
+      border-radius: var(--radius-md);
+      padding: 10px 16px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .user-account-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .user-account-email {
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+    }
+
+    .user-account-tag {
+      background: rgba(182, 227, 108, 0.15);
+      border: 1px solid var(--border-chartreuse);
+      color: var(--accent);
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-account-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .btn-account-link:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+    .btn-account-link.btn-signout {
+      color: #fca5a5;
+      background: rgba(248, 113, 113, 0.1);
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+    .btn-account-link.btn-signout:hover {
+      background: rgba(248, 113, 113, 0.22);
+      color: #fee2e2;
+      border-color: rgba(248, 113, 113, 0.5);
+    }
+
+    .btn-header-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .btn-header-link:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+    .btn-header-link.btn-signout {
+      color: #fca5a5;
+      background: rgba(248, 113, 113, 0.08);
+      border-color: rgba(248, 113, 113, 0.3);
+    }
+    .btn-header-link.btn-signout:hover {
+      background: rgba(248, 113, 113, 0.2);
+      color: #fee2e2;
+    }
+
+    /* Main Container */
+    .payment-layout {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 30px 20px 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Page Headline */
+    .page-hero {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .page-hero h1 {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      margin-bottom: 8px;
+    }
+
+    .page-hero p {
+      color: var(--text-secondary);
+      font-size: 14px;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* Grid Layout: Left Details + Right Order Summary */
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .checkout-grid {
+        grid-template-columns: 1fr;
+      }
+      .header-center-badge {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .checkout-header {
+        padding: 10px 14px;
+      }
+      .header-inner {
+        gap: 8px;
+      }
+      .brand-section {
+        gap: 8px;
+      }
+      .brand-logo-box {
+        width: 32px;
+        height: 32px;
+      }
+      .brand-logo-box img {
+        width: 20px;
+        height: 20px;
+      }
+      .brand-text {
+        font-size: 16px;
+      }
+      .brand-text-ar {
+        font-size: 14px;
+      }
+      body, html {
+        overflow-x: hidden;
+        max-width: 100vw;
+      }
+      .header-controls {
+        gap: 6px;
+      }
+      #btnHeaderAccount, #btnHeaderSignout {
+        display: none !important; /* Prevents header width explosion on mobile */
+      }
+      .btn-lang {
+        padding: 6px 10px;
+        font-size: 11px;
+      }
+      .btn-close-payment {
+        padding: 6px 10px;
+        font-size: 12px;
+        min-height: 32px;
+      }
+      .payment-layout {
+        padding: 16px 12px 60px;
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+      .card-block {
+        padding: 16px 14px;
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+    }
+
+    /* Section Cards */
+    .card-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .card-title i {
+      color: var(--accent);
+      font-size: 18px;
+    }
+
+    /* Step 1: Plan Picker Selector */
+    .plan-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .plan-selector-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .plan-pill {
+      background: var(--surface-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .plan-pill:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-raised);
+    }
+
+    .plan-pill:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .plan-pill.active {
+      border-color: var(--accent);
+      background: rgba(182, 227, 108, 0.08);
+      box-shadow: 0 0 20px rgba(182, 227, 108, 0.16);
+    }
+
+    .plan-pill-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .plan-radio-circle {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: transparent;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .plan-pill.active .plan-radio-circle {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #090B0D;
+      box-shadow: 0 0 10px rgba(182, 227, 108, 0.4);
+    }
+
+    .selected-plan-banner {
+      margin-top: 14px;
+      padding: 12px 16px;
+      background: rgba(182, 227, 108, 0.08);
+      border: 1px solid var(--border-chartreuse);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .selected-plan-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .banner-pill-price {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--accent);
+      background: rgba(182, 227, 108, 0.15);
+      border: 1px solid var(--border-chartreuse);
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+
+    .badge-savings {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--profit);
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 3px 9px;
+      border-radius: 99px;
+    }
+
+    .plan-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff;
+      unicode-bidi: plaintext;
+    }
+
+    .plan-tag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: rgba(182, 227, 108, 0.15);
+      color: var(--accent);
+      border: 1px solid var(--border-chartreuse);
+      unicode-bidi: plaintext;
+    }
+
+    .plan-tag.best-value {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--gold);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .plan-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .plan-price {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 900;
+      color: #fff;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .plan-orig-price {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-decoration: line-through;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .plan-currency {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .plan-rate-hint {
+      font-size: 11px;
+      color: var(--text-secondary);
+      unicode-bidi: plaintext;
+    }
+
+    /* Step 2: Payment Method Tabs */
+    .method-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      overflow-x: auto;
+    }
+
+    .method-tab {
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .method-tab:hover {
+      color: #fff;
+      border-color: var(--border-strong);
+    }
+
+    .method-tab.active {
+      background: var(--accent);
+      color: #0B0E10;
+      border-color: var(--accent);
+      font-weight: 800;
+    }
+
+    .tab-badge-active {
+      background: rgba(11, 14, 16, 0.25);
+      color: inherit;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+    .method-tab:not(.active) .tab-badge-active {
+      background: rgba(182, 227, 108, 0.15);
+      color: var(--accent);
+    }
+    .tab-badge-soon {
+      background: rgba(251, 191, 36, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      color: #fbbf24;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+    .method-tab.active .tab-badge-soon {
+      background: rgba(0, 0, 0, 0.2);
+      border-color: rgba(0, 0, 0, 0.3);
+      color: #0B0E10;
+    }
+
+    .method-content {
+      display: none;
+    }
+
+    .method-content.active {
+      display: block;
+    }
+
+    /* InstaPay Card Box */
+    .instapay-box {
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--border-chartreuse);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .btn-direct-instapay {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      color: #fff;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 800;
+      padding: 13px 20px;
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+      box-shadow: 0 4px 18px rgba(16, 185, 129, 0.35);
+      transition: all 0.2s ease;
+    }
+
+    .btn-direct-instapay:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    .info-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      margin-bottom: 10px;
+    }
+
+    .info-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .info-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 17px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .btn-copy {
+      background: var(--surface-raised);
+      border: 1px solid var(--border-strong);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .btn-copy:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .instruction-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 14px 0 6px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .instruction-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .step-number {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(182, 227, 108, 0.15);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Form Fields */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .form-input {
+      width: 100%;
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .form-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(182, 227, 108, 0.12);
+    }
+
+    .promo-input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-apply-promo {
+      background: var(--surface-raised);
+      border: 1px solid var(--border-strong);
+      color: #fff;
+      padding: 0 18px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-apply-promo:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Receipt Upload Dropzone */
+    .dropzone-box {
+      border: 2px dashed rgba(182, 227, 108, 0.4);
+      background: rgba(182, 227, 108, 0.025);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .dropzone-box:hover, .dropzone-box.drag-over {
+      border-color: var(--accent);
+      background: rgba(182, 227, 108, 0.08);
+    }
+
+    .dropzone-icon {
+      font-size: 32px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .dropzone-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .dropzone-subtitle {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .preview-box {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface-card);
+      border: 1px solid var(--border-chartreuse);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      margin-top: 10px;
+    }
+
+    .preview-thumb {
+      width: 50px;
+      height: 50px;
+      border-radius: 6px;
+      object-fit: cover;
+      background: #000;
+    }
+
+    .preview-info {
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .preview-filename {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .preview-filesize {
+      font-size: 11px;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .btn-remove-file {
+      background: none;
+      border: none;
+      color: var(--loss);
+      font-size: 16px;
+      cursor: pointer;
+      padding: 6px;
+      transition: transform 0.2s;
+    }
+
+    .btn-remove-file:hover {
+      transform: scale(1.15);
+    }
+
+    /* Submit CTA Button */
+    .btn-submit-payment {
+      width: 100%;
+      background: var(--accent);
+      color: #090B0D;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 16px 24px;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.2s ease;
+      box-shadow: 0 6px 20px rgba(182, 227, 108, 0.3);
+      margin-top: 10px;
+    }
+
+    .btn-submit-payment:hover {
+      filter: brightness(1.1);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(182, 227, 108, 0.4);
+    }
+
+    .btn-submit-payment:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* Cancel and Exit link */
+    .btn-cancel-checkout {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: all 0.2s;
+    }
+
+    .btn-cancel-checkout:hover {
+      border-color: #EF4444;
+      color: #ff6b6b;
+      background: rgba(239, 68, 68, 0.05);
+    }
+
+    /* Right Column: Order Summary Card */
+    .order-summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      position: sticky;
+      top: 90px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .summary-heading {
+      font-size: 17px;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .summary-row.total-row {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-strong);
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .summary-total-amount {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .perks-list {
+      list-style: none;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .perk-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .perk-item i {
+      color: var(--profit);
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .trust-badges-box {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .trust-badge-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .trust-badge-line i {
+      color: var(--accent);
+    }
+
+    /* Modal Feedback for Success */
+    .success-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(12px);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .success-overlay.active {
+      display: flex;
+    }
+
+    .success-modal {
+      background: var(--surface);
+      border: 1px solid var(--border-chartreuse);
+      border-radius: var(--radius-xl);
+      padding: 36px 28px;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+      position: relative;
+    }
+
+    .success-icon-wrap {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: rgba(182, 227, 108, 0.15);
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      margin: 0 auto 18px;
+    }
+
+    .success-modal h2 {
+      font-size: 21px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    .success-modal p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .btn-enter-terminal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: var(--accent);
+      color: #090B0D;
+      padding: 13px 22px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: all 0.2s;
+      margin-top: 8px;
+    }
+
+    .btn-enter-terminal:hover {
+      filter: brightness(1.1);
+      transform: translateY(-2px);
+    }
+
+    /* Pending Payment Notice Banner (Persistent on page) */
+    .pending-payment-notice {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12) 0%, rgba(15, 20, 24, 0.95) 100%);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 36px rgba(245, 158, 11, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+      animation: fadeInDown 0.3s ease-out;
+    }
+
+    @media (min-width: 768px) {
+      .pending-payment-notice {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .pending-notice-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      flex: 1;
+    }
+
+    .pending-notice-icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: var(--radius-md);
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      color: #F59E0B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .pending-notice-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #FBBF24;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
+    }
+
+    .pulse-dot-amber {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #F59E0B;
+      box-shadow: 0 0 10px #F59E0B;
+      animation: pulseAmber 1.8s infinite;
+      display: inline-block;
+    }
+
+    @keyframes pulseAmber {
+      0% { transform: scale(0.9); opacity: 0.7; }
+      50% { transform: scale(1.35); opacity: 1; }
+      100% { transform: scale(0.9); opacity: 0.7; }
+    }
+
+    .pending-notice-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+    }
+
+    .pending-notice-desc {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .pending-notice-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 12px;
+    }
+
+    .pending-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .pending-meta-item b {
+      color: #fff;
+    }
+
+    .pending-notice-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-notice-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #25D366;
+      color: #052e16;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-notice-whatsapp:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    /* Enhanced Modal Details for Pending Payment */
+    .modal-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #FBBF24;
+      padding: 5px 14px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .modal-details-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    [dir="rtl"] .modal-details-card {
+      text-align: right;
+    }
+
+    .modal-detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .modal-detail-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .modal-detail-row b {
+      color: #FFFFFF;
+    }
+
+    .status-pill-pending {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #F59E0B;
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .btn-whatsapp-fasttrack {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: #25D366;
+      color: #052e16;
+      padding: 13px 20px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      margin-bottom: 8px;
+      transition: all 0.2s;
+    }
+
+    .btn-whatsapp-fasttrack:hover {
+      filter: brightness(1.1);
+      transform: translateY(-2px);
+    }
+
+    .btn-modal-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 11px 18px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 8px;
+    }
+
+    .btn-modal-close:hover {
+      border-color: var(--text-secondary);
+      color: #fff;
+    }
+  </style>
+
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+
+    function getMetaAdvancedMatchData(raw = {}) {
+      try {
+        const d = {};
+        const email = (raw.email || raw.em || '').trim().toLowerCase();
+        let phone = (raw.phone || raw.ph || raw.mobile || '').toString().replace(/[^0-9]/g, '');
+        if (phone.startsWith('0020')) phone = phone.slice(2);
+        if (!phone.startsWith('20') && (phone.startsWith('010') || phone.startsWith('011') || phone.startsWith('012') || phone.startsWith('015'))) {
+          phone = '20' + phone.slice(1);
+        } else if (phone.length === 10 && (phone.startsWith('10') || phone.startsWith('11') || phone.startsWith('12') || phone.startsWith('15'))) {
+          phone = '20' + phone;
+        }
+        const fullName = (raw.displayName || raw.name || raw.fullName || '').trim();
+        let fn = (raw.fn || raw.firstName || '').trim().toLowerCase();
+        let ln = (raw.ln || raw.lastName || raw.surname || '').trim().toLowerCase();
+        if (fullName && (!fn || !ln)) {
+          const parts = fullName.split(/\s+/);
+          fn = fn || (parts[0] || '').toLowerCase();
+          ln = ln || (parts.slice(1).join(' ') || parts[0] || '').toLowerCase();
+        }
+        if (email) d.em = email;
+        if (phone) d.ph = phone;
+        if (fn) d.fn = fn;
+        if (ln) d.ln = ln;
+        if (raw.id || raw.uid) d.external_id = String(raw.id || raw.uid);
+        return d;
+      } catch (_) { return {}; }
+    }
+
+    let initMatchData = {};
+    try {
+      const uStr = localStorage.getItem('sabeq_user') || localStorage.getItem('scanner_user');
+      if (uStr) initMatchData = getMetaAdvancedMatchData(JSON.parse(uStr));
+    } catch (_) {}
+
+    if (Object.keys(initMatchData).length > 0) {
+      fbq('init', '2341635746576585', initMatchData);
+    } else {
+      fbq('init', '2341635746576585');
+    }
+    fbq('track', 'PageView');
+    fbq('track', 'InitiateCheckout', {
+      content_name: 'Sabeq Subscription Plan',
+      currency: 'EGP'
+    });
+
+    window.syncMetaUserData = function(user) {
+      if (!user || typeof fbq !== 'function') return;
+      const data = getMetaAdvancedMatchData(user);
+      if (Object.keys(data).length > 0) {
+        fbq('init', '2341635746576585', data);
+      }
+    };
+
+    document.addEventListener('change', function(e) {
+      const t = e.target;
+      if (!t || !t.value) return;
+      const v = t.value.trim();
+      const n = (t.name || t.id || t.type || '').toLowerCase();
+      if (n.includes('email') && v.includes('@')) {
+        window.syncMetaUserData({ email: v });
+      } else if (n.includes('phone') || n.includes('tel') || n.includes('mobile')) {
+        window.syncMetaUserData({ phone: v });
+      } else if (n.includes('name')) {
+        window.syncMetaUserData({ name: v });
+      }
+    }, true);
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=2341635746576585&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+</head>
+<body id="paymentPageContainer">
+
+  <!-- Floating Close Button ("X") for immediate visibility everywhere -->
+  <button type="button" class="floating-close-btn" id="btnFloatingClose" onclick="closePaymentPage()" aria-label="Close payment page" title="Close payment page (Esc)">
+    <i class="fa-solid fa-xmark"></i>
+    <span id="txtCloseFloating">Close</span>
+  </button>
+
+  <!-- Sticky Top Header -->
+  <header class="checkout-header">
+    <div class="header-inner">
+      <a href="/" class="brand-section" onclick="handleBrandClick(event)">
+        <div class="brand-logo-box">
+          <img src="/icons/sabeq_logo.svg" alt="Sabeq">
+        </div>
+        <div>
+          <span class="brand-text">sabeq</span>
+          <span class="brand-text-ar">سابق</span>
+        </div>
+      </a>
+
+      <div class="header-center-badge">
+        <i class="fa-solid fa-shield-halved"></i>
+        <span id="txtSecureBadge">256-Bit Encrypted Payment Portal</span>
+      </div>
+
+      <div class="header-controls">
+        <a href="/account" class="btn-header-link" id="btnHeaderAccount" title="Account Settings">
+          <i class="fa-solid fa-user-gear"></i>
+          <span id="txtHeaderAccount">Account Settings</span>
+        </a>
+        <button type="button" class="btn-header-link btn-signout" id="btnHeaderSignout" onclick="logoutFromPayment()" title="Sign Out">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span id="txtHeaderSignout">Sign Out</span>
+        </button>
+        <button type="button" class="btn-lang" id="btnLang" onclick="toggleLang()">
+          <i class="fa-solid fa-globe"></i>
+          <span id="txtLang">العربية</span>
+        </button>
+
+        <!-- Header "X" Button -->
+        <button type="button" class="btn-close-payment" id="btnHeaderClose" onclick="closePaymentPage()" aria-label="Close payment page" title="Close (Esc)">
+          <i class="fa-solid fa-xmark"></i>
+          <span id="txtCloseHeader" class="header-close-text">Close</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Checkout Content -->
+  <main class="payment-layout">
+    <div class="page-hero">
+      <h1 id="heroTitle">Complete Your Subscription Payment</h1>
+      <p id="heroSub">Select your quantitative plan, choose your preferred transfer method, and verify your receipt for immediate access.</p>
+    </div>
+
+    <!-- Authenticated User Account Strip -->
+    <div class="user-account-strip" id="userAccountStrip">
+      <div class="user-account-info">
+        <i class="fa-solid fa-circle-user" style="color:var(--accent);"></i>
+        <span id="txtUserAccountPrefix">Linked Account:</span>
+        <b id="txtUserAccountEmail" class="user-account-email">Authenticated User</b>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <a href="/account" class="btn-account-link" id="btnUserStripAccount" title="Manage Account Settings">
+          <i class="fa-solid fa-user-gear"></i>
+          <span id="txtUserStripAccount">Account Settings</span>
+        </a>
+        <button type="button" class="btn-account-link btn-signout" onclick="logoutFromPayment()" title="Sign Out">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span id="txtUserStripSignout">Sign Out</span>
+        </button>
+        <span class="user-account-tag" id="txtUserAccountTag">
+          <i class="fa-solid fa-circle-check"></i> <span id="txtUserAccountTagText">Signed In & Verified</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Pending Payment Top Notice Banner (Displayed when payment is awaiting verification) -->
+    <div id="pendingPaymentNotice" class="pending-payment-notice" style="display:none;">
+      <div class="pending-notice-left">
+        <div class="pending-notice-icon-box">
+          <i class="fa-solid fa-clock-rotate-left fa-spin-pulse"></i>
+        </div>
+        <div class="pending-notice-text">
+          <div class="pending-notice-badge">
+            <span class="pulse-dot-amber"></span>
+            <span id="txtPendingNoticeBadge">Pending Verification • قيد المراجعة</span>
+          </div>
+          <h3 id="txtPendingNoticeTitle" class="pending-notice-title">You Have a Payment Transfer Pending Verification</h3>
+          <p id="txtPendingNoticeDesc" class="pending-notice-desc">We have received your payment transfer receipt. Our desk is currently verifying the transaction. Access will be unlocked automatically once approved.</p>
+          <div class="pending-notice-meta" id="pendingNoticeMeta"></div>
+        </div>
+      </div>
+      <div class="pending-notice-actions">
+        <a id="btnPendingWhatsApp" href="https://wa.me/201100093333" target="_blank" class="btn-notice-whatsapp">
+          <i class="fa-brands fa-whatsapp"></i>
+          <span id="txtPendingWa">Fast-Track on WhatsApp</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="checkout-grid">
+      <!-- Left Column: Forms & Details -->
+      <div class="checkout-main-col">
+
+        <!-- Step 1: Select Plan -->
+        <div class="card-block">
+          <div class="card-title">
+            <i class="fa-solid fa-layer-group"></i>
+            <span id="titleStep1">Step 1: Choose or Confirm Your Plan</span>
+          </div>
+
+          <div class="plan-selector-grid" role="radiogroup" aria-label="Subscription Plans">
+            <!-- 3 Months (Quarterly) - Default -->
+            <div class="plan-pill active" id="pill_quarterly_3m" onclick="selectPlan('quarterly_3m')" role="radio" aria-checked="true" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPlan('quarterly_3m');}">
+              <div class="plan-pill-header">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <div class="plan-radio-circle" id="radio_quarterly_3m"><i class="fa-solid fa-check"></i></div>
+                  <span class="plan-name" id="name_quarterly_3m">3 Months (Quarterly)</span>
+                </div>
+                <span class="plan-tag" id="tag_quarterly_3m">Save 17%</span>
+              </div>
+              <div class="plan-price-row">
+                <span class="plan-price" dir="ltr"><bdi>999</bdi></span>
+                <span class="plan-currency" id="cur_quarterly_3m">EGP</span>
+                <span class="plan-orig-price" dir="ltr"><bdi>1,200</bdi></span>
+              </div>
+              <div class="plan-rate-hint" id="hint_quarterly_3m">333 EGP/month • 90 Days</div>
+            </div>
+
+            <!-- 1 Year (Annual) - Best Value -->
+            <div class="plan-pill" id="pill_yearly_1y" onclick="selectPlan('yearly_1y')" role="radio" aria-checked="false" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPlan('yearly_1y');}">
+              <div class="plan-pill-header">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <div class="plan-radio-circle" id="radio_yearly_1y"><i class="fa-solid fa-check"></i></div>
+                  <span class="plan-name" id="name_yearly_1y">1 Year (Annual)</span>
+                </div>
+                <span class="plan-tag best-value" id="tag_yearly_1y">Best Value • Save 38%</span>
+              </div>
+              <div class="plan-price-row">
+                <span class="plan-price" dir="ltr"><bdi>2,999</bdi></span>
+                <span class="plan-currency" id="cur_yearly_1y">EGP</span>
+                <span class="plan-orig-price" dir="ltr"><bdi>4,800</bdi></span>
+              </div>
+              <div class="plan-rate-hint" id="hint_yearly_1y">249 EGP/month • 365 Days</div>
+            </div>
+
+            <!-- 6 Months (Semi-Annual) -->
+            <div class="plan-pill" id="pill_semiannual_6m" onclick="selectPlan('semiannual_6m')" role="radio" aria-checked="false" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPlan('semiannual_6m');}">
+              <div class="plan-pill-header">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <div class="plan-radio-circle" id="radio_semiannual_6m"><i class="fa-solid fa-check"></i></div>
+                  <span class="plan-name" id="name_semiannual_6m">6 Months (Semi-Annual)</span>
+                </div>
+                <span class="plan-tag" id="tag_semiannual_6m">Save 25%</span>
+              </div>
+              <div class="plan-price-row">
+                <span class="plan-price" dir="ltr"><bdi>1,799</bdi></span>
+                <span class="plan-currency" id="cur_semiannual_6m">EGP</span>
+                <span class="plan-orig-price" dir="ltr"><bdi>2,400</bdi></span>
+              </div>
+              <div class="plan-rate-hint" id="hint_semiannual_6m">299 EGP/month • 180 Days</div>
+            </div>
+
+            <!-- 1 Month (Starter) -->
+            <div class="plan-pill" id="pill_monthly_1m" onclick="selectPlan('monthly_1m')" role="radio" aria-checked="false" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPlan('monthly_1m');}">
+              <div class="plan-pill-header">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <div class="plan-radio-circle" id="radio_monthly_1m"><i class="fa-solid fa-check"></i></div>
+                  <span class="plan-name" id="name_monthly_1m">1 Month (Starter)</span>
+                </div>
+                <span class="plan-tag" id="tag_monthly_1m">Starter</span>
+              </div>
+              <div class="plan-price-row">
+                <span class="plan-price" dir="ltr"><bdi>400</bdi></span>
+                <span class="plan-currency" id="cur_monthly_1m">EGP</span>
+              </div>
+              <div class="plan-rate-hint" id="hint_monthly_1m">Standard monthly access • 30 Days</div>
+            </div>
+          </div>
+
+          <!-- Prominent Selected Plan Confirmation Bar (Visible on all devices & screen sizes) -->
+          <div class="selected-plan-banner" id="selectedPlanBanner">
+            <div class="selected-plan-banner-left">
+              <i class="fa-solid fa-circle-check" style="color:var(--accent); font-size:16px;"></i>
+              <span id="txtBannerChosenPrefix" style="color:var(--text-secondary); font-size:12px;">Active Plan:</span>
+              <b id="bannerChosenPlanName" style="color:#fff; font-size:13.5px;">3 Months (Quarterly)</b>
+              <span class="banner-pill-price" id="bannerChosenPrice" dir="ltr">999 EGP</span>
+            </div>
+            <div class="selected-plan-banner-right" id="bannerChosenSavings">
+              <span class="badge-savings" id="badgeChosenSavings">Save 201 EGP (17% OFF)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Payment Method Details -->
+        <div class="card-block">
+          <div class="card-title">
+            <i class="fa-solid fa-wallet"></i>
+            <span id="titleStep2">Step 2: Official Transfer Details</span>
+          </div>
+
+          <div class="method-tabs">
+            <button type="button" class="method-tab active" id="tabInstapayBtn" onclick="switchMethod('instapay')">
+              <i class="fa-solid fa-bolt"></i>
+              <span id="tabInstapay">InstaPay (إنستاباي)</span>
+              <span class="tab-badge-active" id="badgeInstaActive">Active 24/7</span>
+            </button>
+            <button type="button" class="method-tab" id="tabCardBtn" disabled style="opacity:0.65; cursor:not-allowed;" title="Coming Soon • قريباً">
+              <i class="fa-solid fa-credit-card"></i>
+              <span id="tabCard">Debit / Card (بطاقة)</span>
+              <span class="tab-badge-soon" id="badgeCardSoon">Soon • قريباً</span>
+            </button>
+          </div>
+
+          <!-- Method 1: InstaPay -->
+          <div class="method-content active" id="methodContent_instapay">
+            <div class="instapay-box">
+              <a href="https://ipn.eg/S/eltop01/instapay/1lALbI" target="_blank" rel="noopener noreferrer" class="btn-direct-instapay">
+                <i class="fa-solid fa-bolt"></i>
+                <span id="txtDirectLink">Open InstaPay App (Direct Transfer Link)</span>
+                <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:12px;"></i>
+              </a>
+
+              <div class="info-strip">
+                <div>
+                  <span class="info-label" id="lblInstaPhone">InstaPay Phone Number</span>
+                  <div class="info-value">01100093333</div>
+                </div>
+                <button type="button" class="btn-copy" onclick="copyText('01100093333', this)">
+                  <i class="fa-regular fa-copy"></i> <span class="copy-txt">Copy</span>
+                </button>
+              </div>
+
+              <div class="info-strip">
+                <div>
+                  <span class="info-label" id="lblInstaIpa">InstaPay Username (IPA)</span>
+                  <div class="info-value" style="font-size:15px;">eltop01@instapay</div>
+                </div>
+                <button type="button" class="btn-copy" onclick="copyText('eltop01@instapay', this)">
+                  <i class="fa-regular fa-copy"></i> <span class="copy-txt">Copy</span>
+                </button>
+              </div>
+
+              <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:12px; color:var(--text-secondary); margin-top:10px;">
+                <span><i class="fa-solid fa-circle-user" style="color:var(--accent);"></i> <span id="lblRecip">Beneficiary:</span> <b style="color:#fff;">Ahmed Hussein Elgazzar</b></span>
+                <span><i class="fa-solid fa-building-columns" style="color:var(--accent);"></i> <span id="lblBankName">Bank:</span> <b style="color:#fff;">Banque du Caire (بنك القاهرة)</b></span>
+              </div>
+            </div>
+
+            <div class="instruction-steps">
+              <div class="instruction-step">
+                <div class="step-number">1</div>
+                <span id="step1Text">Open the InstaPay app or click the direct button above.</span>
+              </div>
+              <div class="instruction-step">
+                <div class="step-number">2</div>
+                <span id="step2Text">Transfer the selected plan amount to phone <b>01100093333</b> (Ahmed Hussein Elgazzar).</span>
+              </div>
+              <div class="instruction-step">
+                <div class="step-number">3</div>
+                <span id="step3Text">Take a screenshot of the successful confirmation screen or copy the reference number.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Method 2: Debit Card (Coming Soon / قريباً) -->
+          <div class="method-content" id="methodContent_card">
+            <div class="instapay-box" style="text-align:center; padding:32px 18px;">
+              <div style="width:58px; height:58px; border-radius:50%; background:rgba(251,191,36,0.12); border:1px solid rgba(251,191,36,0.35); display:flex; align-items:center; justify-content:center; margin:0 auto 14px;">
+                <i class="fa-solid fa-credit-card" style="font-size:24px; color:var(--gold, #FBBF24);"></i>
+              </div>
+              <h4 style="font-size:16px; font-weight:800; color:#fff; margin-bottom:8px;" id="cardSoonTitle">
+                Automated Card Processing Coming Soon
+              </h4>
+              <p style="font-size:13px; color:var(--text-secondary); line-height:1.6; max-width:440px; margin:0 auto 18px;" id="cardSoonDesc">
+                Direct debit / credit card payment gateway via Visa or Mastercard is undergoing final regulatory clearance. Please use instant InstaPay for immediate 24/7 account activation with 0% transaction fees.
+              </p>
+              <button type="button" class="btn-direct-instapay" onclick="switchMethod('instapay')" style="display:inline-flex; width:auto; padding:12px 24px; margin:0 auto; justify-content:center;">
+                <i class="fa-solid fa-bolt"></i>
+                <span id="btnSwitchInstapay">Use Instant InstaPay (Active 24/7)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Receipt Submission Form -->
+        <div class="card-block">
+          <div class="card-title">
+            <i class="fa-solid fa-receipt"></i>
+            <span id="titleStep3">Step 3: Verification &amp; Instant Activation</span>
+          </div>
+
+          <form id="paymentSubmissionForm" onsubmit="handlePaymentSubmit(event)">
+            <!-- Sender Phone -->
+            <div class="form-group">
+              <label class="form-label" id="lblSenderPhone"><i class="fa-solid fa-phone" style="color:var(--accent);"></i> Sender Phone Number *</label>
+              <input type="tel" id="senderPhone" class="form-input" placeholder="e.g. 01012345678" required>
+            </div>
+
+            <!-- Reference Number -->
+            <div class="form-group">
+              <label class="form-label" id="lblRefNumber"><i class="fa-solid fa-hashtag" style="color:var(--accent);"></i> Transaction Reference Number *</label>
+              <input type="text" id="refNumber" class="form-input" placeholder="e.g. 2603849182 from InstaPay transfer confirmation" required>
+            </div>
+
+            <!-- Promo Code -->
+            <div class="form-group">
+              <label class="form-label" id="lblPromo"><i class="fa-solid fa-tags" style="color:var(--accent);"></i> Promo Code / Referral</label>
+              <div class="promo-input-row">
+                <input type="text" id="promoInput" class="form-input" placeholder="e.g. LAUNCH50 or EGXPRO">
+                <button type="button" class="btn-apply-promo" id="btnApplyPromo" onclick="applyPromoCode()">
+                  <span id="txtApplyPromo">Apply</span>
+                </button>
+              </div>
+              <div id="promoFeedback" style="font-size:12px; margin-top:6px; display:none;"></div>
+            </div>
+
+            <!-- Receipt Screenshot Upload Dropzone -->
+            <div class="form-group">
+              <label class="form-label" id="lblUpload"><i class="fa-solid fa-image" style="color:var(--accent);"></i> Transfer Screenshot / Receipt Image *</label>
+              <div class="dropzone-box" id="dropzone" onclick="document.getElementById('fileInput').click()">
+                <i class="fa-solid fa-cloud-arrow-up dropzone-icon"></i>
+                <div class="dropzone-title" id="txtDropTitle">Click to upload transfer screenshot</div>
+                <div class="dropzone-subtitle" id="txtDropSub">Or drag &amp; drop screenshot here • Supports Ctrl+V to paste</div>
+              </div>
+              <input type="file" id="fileInput" accept="image/*" style="display:none;" onchange="handleFileChosen(event)">
+
+              <!-- Thumbnail Preview Box -->
+              <div class="preview-box" id="previewBox">
+                <img id="previewImage" class="preview-thumb" src="" alt="Receipt">
+                <div class="preview-info">
+                  <div class="preview-filename" id="previewFilename">screenshot.png</div>
+                  <div class="preview-filesize" id="previewFilesize">Ready for verification</div>
+                </div>
+                <button type="button" class="btn-remove-file" onclick="removeSelectedFile()" title="Remove file">
+                  <i class="fa-solid fa-trash-can"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn-submit-payment" id="btnSubmitPayment">
+              <i class="fa-solid fa-shield-check"></i>
+              <span id="txtBtnSubmit">Submit Receipt &amp; Activate Instant Access</span>
+            </button>
+
+            <!-- Prominent Cancel/Close Option below form -->
+            <button type="button" class="btn-cancel-checkout" onclick="closePaymentPage()">
+              <i class="fa-solid fa-xmark"></i>
+              <span id="txtCancelCheckout">Cancel &amp; Close Payment Page</span>
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Sticky Order Summary -->
+      <aside class="checkout-sidebar-col">
+        <div class="order-summary-card">
+          <div class="summary-heading">
+            <span id="txtOrderSummary">Order Summary</span>
+            <span class="plan-tag" id="sidebarBadge">Verified</span>
+          </div>
+
+          <div class="summary-row">
+            <span id="lblSelectedPlan">Selected Plan:</span>
+            <b style="color:#fff;" id="sidebarPlanName">3 Months (Quarterly)</b>
+          </div>
+
+          <div class="summary-row">
+            <span id="lblDuration">Access Duration:</span>
+            <span style="color:#fff;" id="sidebarDuration">90 Days (Quarterly)</span>
+          </div>
+
+          <div class="summary-row">
+            <span id="lblSubtotal">Standard Price:</span>
+            <span id="sidebarSubtotal" style="font-family:'JetBrains Mono';">1,200 EGP</span>
+          </div>
+
+          <div class="summary-row">
+            <span id="lblSavings">Plan Savings:</span>
+            <span id="sidebarSavings" style="color:var(--profit); font-family:'JetBrains Mono';">-201 EGP</span>
+          </div>
+
+          <div class="summary-row" id="rowPromoDiscount" style="display:none;">
+            <span id="lblPromoDiscount">Promo Discount:</span>
+            <span id="sidebarPromoDiscount" style="color:var(--profit); font-family:'JetBrains Mono';">-0 EGP</span>
+          </div>
+
+          <div class="summary-row total-row">
+            <span id="lblTotalDue">Total Due:</span>
+            <span class="summary-total-amount" id="sidebarTotalDue">999 EGP</span>
+          </div>
+
+          <!-- Included Perks List -->
+          <ul class="perks-list">
+            <li class="perk-item">
+              <i class="fa-solid fa-check"></i>
+              <span id="perk1">Full EGX AI Confluence Scanner Access</span>
+            </li>
+            <li class="perk-item">
+              <i class="fa-solid fa-check"></i>
+              <span id="perk2">Live Entry Zone, Targets &amp; Stop Floor</span>
+            </li>
+            <li class="perk-item">
+              <i class="fa-solid fa-check"></i>
+              <span id="perk3">Foreign Accumulation &amp; Flow Tracking</span>
+            </li>
+            <li class="perk-item">
+              <i class="fa-solid fa-check"></i>
+              <span id="perk4">Immediate 24/7 Automated Activation</span>
+            </li>
+          </ul>
+
+          <!-- Security Badges -->
+          <div class="trust-badges-box">
+            <div class="trust-badge-line">
+              <i class="fa-solid fa-shield-halved"></i>
+              <span id="trust1">Official Banque du Caire / InstaPay Partner</span>
+            </div>
+            <div class="trust-badge-line">
+              <i class="fa-solid fa-lock"></i>
+              <span id="trust2">End-to-End Encrypted Financial Data</span>
+            </div>
+            <div class="trust-badge-line">
+              <i class="fa-brands fa-whatsapp" style="color:var(--profit);"></i>
+              <span>WhatsApp Support: <b style="color:#fff;">+20 1100093333</b></span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Success / Pending Verification Feedback Modal -->
+  <div class="success-overlay" id="successModal">
+    <div class="success-modal">
+      <div class="modal-status-badge" id="modalStatusBadge">
+        <span class="pulse-dot-amber"></span>
+        <span id="txtModalStatusBadge">Status: Pending Verification • قيد المراجعة</span>
+      </div>
+      <div class="success-icon-wrap" id="modalIconWrap" style="background:rgba(245, 158, 11, 0.15); border-color:#F59E0B; color:#F59E0B;">
+        <i class="fa-solid fa-clock-rotate-left fa-spin-pulse" id="modalIcon"></i>
+      </div>
+      <h2 id="successTitle">Receipt Submitted — Payment Pending Verification</h2>
+      <p id="successDesc">Your subscription transfer has been queued for review. Our operations desk is verifying your receipt, and terminal access will be unlocked automatically once approved (typically within 15–30 minutes).</p>
+
+      <!-- Transaction Details Card -->
+      <div class="modal-details-card" id="modalDetailsCard">
+        <div class="modal-detail-row">
+          <span id="lblModalRef">Reference Number:</span>
+          <b id="valModalRef" style="font-family:'JetBrains Mono'; color:var(--accent);">--</b>
+        </div>
+        <div class="modal-detail-row">
+          <span id="lblModalPlan">Selected Plan:</span>
+          <b id="valModalPlan">--</b>
+        </div>
+        <div class="modal-detail-row">
+          <span id="lblModalAmount">Amount Due:</span>
+          <b id="valModalAmount" style="color:#fff;">--</b>
+        </div>
+        <div class="modal-detail-row">
+          <span id="lblModalStatus">Payment Status:</span>
+          <span class="status-pill-pending"><i class="fa-solid fa-hourglass-half"></i> <span id="valModalStatus">Pending Review</span></span>
+        </div>
+      </div>
+
+      <!-- Expedite Verification on WhatsApp -->
+      <a href="https://wa.me/201100093333" target="_blank" class="btn-whatsapp-fasttrack" id="btnModalWhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span id="txtModalWhatsApp">Expedite Verification on WhatsApp</span>
+      </a>
+
+      <!-- Terminal Access Checker Link -->
+      <a href="/terminal" class="btn-enter-terminal" id="btnEnterTerminal" style="background: var(--surface-raised); border: 1px solid var(--border); color: #fff;">
+        <i class="fa-solid fa-chart-line"></i>
+        <span id="txtBtnEnterTerminal">Check Sabeq Terminal Status</span>
+      </a>
+
+      <!-- Dismiss / Return to Page -->
+      <button type="button" class="btn-modal-close" onclick="closeSuccessModal()">
+        <i class="fa-solid fa-xmark"></i>
+        <span id="txtBtnCloseSuccess">Dismiss / Return to Page</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- In-Page Toast Notification (Zero Native Alerts) -->
+  <div id="paymentToast" style="display:none; position:fixed; top:24px; right:24px; background:rgba(15,23,42,0.98); border:1px solid var(--lime); color:#fff; padding:14px 22px; border-radius:14px; font-size:13.5px; font-weight:700; box-shadow:0 12px 40px rgba(0,0,0,0.85); align-items:center; gap:12px; z-index:200000; backdrop-filter:blur(12px); max-width:90vw;">
+    <i id="paymentToastIcon" class="fa-solid fa-circle-check" style="color:var(--lime);"></i>
+    <span id="paymentToastMsg">Action completed</span>
+  </div>
+
+  <script>
+    // Universal In-Page Dialog Modal for Sabeq Payment Hub (Zero Browser Popups)
+    function ensureSiteDialogDom() {
+      let d = document.getElementById('__siteDialogModal');
+      if (!d) {
+        d = document.createElement('div');
+        d.id = '__siteDialogModal';
+        d.style.cssText = 'display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.85); backdrop-filter:blur(10px); z-index:999999; align-items:center; justify-content:center; padding:16px; box-sizing:border-box; font-family:"Plus Jakarta Sans", system-ui, sans-serif;';
+        d.innerHTML = `
+          <div style="background:#0F1418; border:1px solid rgba(182,227,108,0.35); border-radius:18px; max-width:460px; width:100%; padding:24px; box-shadow:0 20px 50px rgba(0,0,0,0.9); color:#fff; text-align:center; position:relative;">
+            <div id="__siteDialogIcon" style="font-size:32px; margin-bottom:12px; color:var(--lime, #b6e36c);">🦅</div>
+            <h3 id="__siteDialogTitle" style="font-size:17px; font-weight:800; margin:0 0 8px 0; color:#fff;"></h3>
+            <p id="__siteDialogMessage" style="font-size:13px; line-height:1.6; color:#94a3b8; margin:0 0 18px 0; white-space:pre-wrap;"></p>
+            <div id="__siteDialogInputWrap" style="display:none; margin-bottom:18px;">
+              <input type="text" id="__siteDialogInput" style="width:100%; box-sizing:border-box; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.15); border-radius:10px; padding:10px 14px; font-size:13.5px; color:#fff; outline:none;" />
+            </div>
+            <div id="__siteDialogActions" style="display:flex; gap:10px; justify-content:center;">
+              <button type="button" id="__siteDialogCancel" style="display:none; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); color:#cbd5e1; border-radius:10px; padding:8px 18px; font-size:13px; font-weight:700; cursor:pointer;">Cancel</button>
+              <button type="button" id="__siteDialogOk" style="background:#b6e36c; color:#0b0f12; border:none; border-radius:10px; padding:8px 22px; font-size:13px; font-weight:800; cursor:pointer;">OK</button>
+            </div>
+          </div>
+        `;
+        document.body.appendChild(d);
+      }
+      return d;
+    }
+
+    window.showSiteAlert = function(msg, title = 'Sabeq Payment Gateway') {
+      return new Promise(resolve => {
+        const modal = ensureSiteDialogDom();
+        const icon = document.getElementById('__siteDialogIcon');
+        const t = document.getElementById('__siteDialogTitle');
+        const m = document.getElementById('__siteDialogMessage');
+        const inpWrap = document.getElementById('__siteDialogInputWrap');
+        const cancelBtn = document.getElementById('__siteDialogCancel');
+        const okBtn = document.getElementById('__siteDialogOk');
+
+        icon.innerHTML = '🦅';
+        t.innerText = title;
+        m.innerText = msg;
+        inpWrap.style.display = 'none';
+        cancelBtn.style.display = 'none';
+        okBtn.innerText = 'OK';
+        okBtn.style.background = '#b6e36c';
+        okBtn.style.color = '#0b0f12';
+
+        modal.style.display = 'flex';
+        okBtn.onclick = () => {
+          modal.style.display = 'none';
+          okBtn.onclick = null;
+          resolve();
+        };
+      });
+    };
+
+    window.showSiteConfirm = function(msg, title = 'Confirmation Required') {
+      return new Promise(resolve => {
+        const modal = ensureSiteDialogDom();
+        const icon = document.getElementById('__siteDialogIcon');
+        const t = document.getElementById('__siteDialogTitle');
+        const m = document.getElementById('__siteDialogMessage');
+        const inpWrap = document.getElementById('__siteDialogInputWrap');
+        const cancelBtn = document.getElementById('__siteDialogCancel');
+        const okBtn = document.getElementById('__siteDialogOk');
+
+        icon.innerHTML = '⚠️';
+        t.innerText = title;
+        m.innerText = msg;
+        inpWrap.style.display = 'none';
+        cancelBtn.style.display = 'block';
+        cancelBtn.innerText = 'Cancel';
+        okBtn.innerText = 'Confirm';
+
+        modal.style.display = 'flex';
+        cancelBtn.onclick = () => {
+          modal.style.display = 'none';
+          resolve(false);
+        };
+        okBtn.onclick = () => {
+          modal.style.display = 'none';
+          resolve(true);
+        };
+      });
+    };
+
+    // Override native alert so "sabeq.org says" never displays
+    window.alert = function(msg) { window.showSiteAlert(String(msg || '')); };
+
+    function showToast(msg, type = 'success') {
+      const t = document.getElementById('paymentToast');
+      const icon = document.getElementById('paymentToastIcon');
+      const msgEl = document.getElementById('paymentToastMsg');
+      if (!t || !msgEl) return;
+
+      msgEl.innerText = msg;
+      if (type === 'error') {
+        t.style.borderColor = 'rgba(239,68,68,0.7)';
+        t.style.background = 'rgba(28, 16, 20, 0.98)';
+        if (icon) { icon.className = 'fa-solid fa-circle-exclamation'; icon.style.color = '#ff6b6b'; }
+      } else if (type === 'warning') {
+        t.style.borderColor = 'rgba(234,179,8,0.7)';
+        t.style.background = 'rgba(28, 24, 16, 0.98)';
+        if (icon) { icon.className = 'fa-solid fa-triangle-exclamation'; icon.style.color = 'var(--gold, #eab308)'; }
+      } else {
+        t.style.borderColor = 'rgba(182,227,108,0.6)';
+        t.style.background = 'rgba(15, 23, 42, 0.98)';
+        if (icon) { icon.className = 'fa-solid fa-circle-check'; icon.style.color = 'var(--lime, #b6e36c)'; }
+      }
+
+      t.style.display = 'flex';
+      if (window.__payToastTimer) clearTimeout(window.__payToastTimer);
+      window.__payToastTimer = setTimeout(() => { t.style.display = 'none'; }, 4500);
+    }
+
+    // State
+    let selectedTier = 'quarterly_3m';
+    let base64Receipt = null;
+    let appliedDiscount = null; // { code, amount, type }
+    let currentLanguage = localStorage.getItem('sabeq_lang') || 'en';
+
+    // Official Tier Specifications
+    const TIERS_DATA = {
+      quarterly_3m: {
+        id: 'quarterly_3m',
+        name: '3 Months (Quarterly)',
+        nameAr: 'اشتراك 3 شهور (ربع سنوي)',
+        duration: '90 Days (Quarterly)',
+        durationAr: '90 يوماً (ربع سنوي)',
+        origPrice: 1200,
+        finalPrice: 999,
+        savings: 201,
+        badge: 'Save 17%',
+        badgeAr: 'وفر 17%',
+        hint: '333 EGP/month • 90 Days',
+        hintAr: '333 ج.م / شهر • 90 يوماً'
+      },
+      yearly_1y: {
+        id: 'yearly_1y',
+        name: '1 Year (Annual)',
+        nameAr: 'اشتراك سنة كاملة (سنوي)',
+        duration: '365 Days (Annual)',
+        durationAr: '365 يوماً (سنة كاملة)',
+        origPrice: 4800,
+        finalPrice: 2999,
+        savings: 1801,
+        badge: 'Best Value • Save 38%',
+        badgeAr: 'أفضل قيمة • وفر 38%',
+        hint: '249 EGP/month • 365 Days',
+        hintAr: '249 ج.م / شهر • 365 يوماً'
+      },
+      semiannual_6m: {
+        id: 'semiannual_6m',
+        name: '6 Months (Semi-Annual)',
+        nameAr: 'اشتراك 6 شهور (نصف سنوي)',
+        duration: '180 Days (Semi-Annual)',
+        durationAr: '180 يوماً (نصف سنوي)',
+        origPrice: 2400,
+        finalPrice: 1799,
+        savings: 601,
+        badge: 'Save 25%',
+        badgeAr: 'وفر 25%',
+        hint: '299 EGP/month • 180 Days',
+        hintAr: '299 ج.م / شهر • 180 يوماً'
+      },
+      monthly_1m: {
+        id: 'monthly_1m',
+        name: '1 Month (Starter)',
+        nameAr: 'اشتراك شهر واحد',
+        duration: '30 Days',
+        durationAr: '30 يوماً',
+        origPrice: 400,
+        finalPrice: 400,
+        savings: 0,
+        badge: 'Starter',
+        badgeAr: 'باقة المبتدئين',
+        hint: 'Standard monthly access • 30 Days',
+        hintAr: 'اشتراك شهري قياسي • 30 يوماً'
+      }
+    };
+
+    // Translations Dictionary
+    const I18N = {
+      en: {
+        closeBtn: 'Close',
+        closeHeader: 'Close',
+        secureBadge: '256-Bit Encrypted Payment Portal',
+        langBtn: 'العربية',
+        userAccountPrefix: 'Linked Account:',
+        userAccountTag: 'Signed In & Verified',
+        accountBtn: 'Account Settings',
+        signoutBtn: 'Sign Out',
+        heroTitle: 'Complete Your Subscription Payment',
+        heroSub: 'Select your quantitative plan, choose your preferred transfer method, and verify your receipt for immediate access.',
+        step1: 'Step 1: Choose or Confirm Your Plan',
+        bannerChosenPrefix: 'Active Plan:',
+        step2: 'Step 2: Official Transfer Details',
+        step3: 'Step 3: Verification & Instant Activation',
+        directLink: 'Open InstaPay App (Direct Transfer Link)',
+        phoneLabel: 'InstaPay Phone Number',
+        ipaLabel: 'InstaPay Username (IPA)',
+        beneficiary: 'Beneficiary:',
+        bank: 'Bank:',
+        orderSummary: 'Order Summary',
+        selectedPlan: 'Selected Plan:',
+        duration: 'Access Duration:',
+        subtotal: 'Standard Price:',
+        savings: 'Plan Savings:',
+        promoDiscount: 'Promo Discount:',
+        totalDue: 'Total Due:',
+        submitBtn: 'Submit Receipt & Activate Instant Access',
+        cancelBtn: 'Cancel & Close Payment Page',
+        copied: 'Copied',
+        copy: 'Copy',
+        submitting: 'Submitting Receipt...',
+        promptAuth: 'Please sign in or register to link this payment with your account.',
+        promptReceipt: '⚠️ Required: Please upload or paste the transfer screenshot confirmation.',
+        successTitle: 'Receipt Submitted — Payment Pending Verification',
+        successDesc: 'Your subscription transfer has been queued and is under review. Our operations desk is verifying your receipt, and terminal access will be unlocked automatically once approved (typically within 15–30 minutes).',
+        openTerminal: 'Check Sabeq Terminal Status',
+        modalStatusBadge: 'Status: Pending Verification • Review Active',
+        modalRefLabel: 'Reference Number:',
+        modalPlanLabel: 'Selected Plan:',
+        modalAmountLabel: 'Amount Due:',
+        modalStatusLabel: 'Payment Status:',
+        modalStatusVal: 'Pending Review',
+        modalWaBtn: 'Expedite Verification on WhatsApp',
+        modalCloseBtn: 'Dismiss / Return to Page',
+        pendingBannerBadge: 'Pending Verification • Review Active',
+        pendingBannerTitle: 'You Have a Payment Transfer Pending Verification',
+        pendingBannerDesc: 'We have received your payment transfer receipt. Our operations desk is currently verifying your transaction. Access will unlock automatically once approved without paying again.',
+        pendingBannerWa: 'Fast-Track on WhatsApp',
+        tabInstapay: 'InstaPay (إنستاباي)',
+        tabCard: 'Debit / Card (بطاقة)',
+        badgeInsta: 'Active 24/7',
+        badgeCard: 'Soon • قريباً',
+        cardSoonTitle: 'Automated Card Processing Coming Soon',
+        cardSoonDesc: 'Direct debit / credit card payment gateway via Visa or Mastercard is undergoing final regulatory clearance. Please use instant InstaPay for immediate 24/7 account activation with 0% transaction fees.',
+        btnSwitchInstapay: 'Use Instant InstaPay (Active 24/7)'
+      },
+      ar: {
+        closeBtn: 'إغلاق',
+        closeHeader: 'إغلاق',
+        secureBadge: 'بوابة دفع آمنة ومشفرة 256-Bit',
+        langBtn: 'English',
+        userAccountPrefix: 'الحساب المرتبط بالاشتراك:',
+        userAccountTag: 'مسجل الدخول وموثق',
+        accountBtn: 'إعدادات الحساب',
+        signoutBtn: 'تسجيل الخروج',
+        heroTitle: 'تأكيد ودفع اشتراك منصة سابق',
+        heroSub: 'اختر باقة التداول الكمي المناسبة، وقم بالتحويل عبر إنستاباي، ثم أرفق إشعار التحويل لتفعيل حسابك فوراً.',
+        step1: 'الخطوة 1: اختيار أو تأكيد الباقة',
+        bannerChosenPrefix: 'الباقة المحددة:',
+        step2: 'الخطوة 2: بيانات التحويل البنكي المعتمدة',
+        step3: 'الخطوة 3: التحقق وتفعيل الحساب فوراً',
+        directLink: 'فتح تطبيق إنستاباي مباشرة للتحويل',
+        phoneLabel: 'رقم هاتف إنستاباي المعتمد',
+        ipaLabel: 'عنوان الدفع اللحظي (IPA)',
+        beneficiary: 'المستفيد:',
+        bank: 'البنك:',
+        orderSummary: 'ملخص الفاتورة',
+        selectedPlan: 'الباقة المختارة:',
+        duration: 'مدة الاشتراك:',
+        subtotal: 'السعر الأساسي:',
+        savings: 'خصم الباقة:',
+        promoDiscount: 'خصم كود التخفيض:',
+        totalDue: 'المبلغ الإجمالي للدفع:',
+        submitBtn: 'تأكيد إرسال الإشعار وتفعيل الحساب فوراً',
+        cancelBtn: 'إلغاء وإغلاق صفحة الدفع',
+        copied: 'تم النسخ',
+        copy: 'نسخ',
+        submitting: 'جاري إرسال الإشعار...',
+        promptAuth: 'يرجى تسجيل الدخول أو التسجيل أولاً لربط الاشتراك بحسابك.',
+        promptReceipt: '⚠️ إجباري: يرجى إرفاق لقطة شاشة إشعار التحويل.',
+        successTitle: 'تم إرسال الإيصال — الدفعة قيد المراجعة والتحقق',
+        successDesc: 'تم استلام إيصال التحويل بنجاح وهو الآن قيد المراجعة والتدقيق من قِبل إدارة سـابـق. سيتم تفعيل حسابك بالكامل تلقائياً فور التحقق (عادةً خلال 15 إلى 30 دقيقة خلال ساعات عمل السوق).',
+        openTerminal: 'فحص حالة الدخول للمنصة',
+        modalStatusBadge: 'الحالة: قيد المراجعة والتحقق • جاري التدقيق',
+        modalRefLabel: 'رقم العملية / المرجع:',
+        modalPlanLabel: 'الباقة المختارة:',
+        modalAmountLabel: 'المبلغ الإجمالي:',
+        modalStatusLabel: 'حالة الدفعة:',
+        modalStatusVal: 'قيد المراجعة والتحقق',
+        modalWaBtn: 'تسريع وتأكيد التفعيل عبر واتساب',
+        modalCloseBtn: 'إغلاق والعودة للصفحة',
+        pendingBannerBadge: 'قيد المراجعة والتحقق • مراجعة نشطة',
+        pendingBannerTitle: 'لديك دفعة تحويل قيد المراجعة والتدقيق حالياً',
+        pendingBannerDesc: 'تم استلام إشعار وإيصال تحويلك بنجاح وجاري التحقق من العملية الآن. سيتم فتح وصولك لمنصة سـابـق تلقائياً فور الاعتماد دون الحاجة لإعادة الدفع.',
+        pendingBannerWa: 'تسريع التفعيل عبر واتساب',
+        tabInstapay: 'إنستاباي (InstaPay)',
+        tabCard: 'بطاقة بنكية (Debit Card)',
+        badgeInsta: 'مفعل 24/7',
+        badgeCard: 'قريباً • Soon',
+        cardSoonTitle: 'الدفع بالبطاقات البنكية قريباً',
+        cardSoonDesc: 'بوابة الدفع الإلكتروني المباشر بالفيزا والماستركارد قيد التفعيل والاعتماد البنكي النهائي حالياً. يرجى استخدام إنستاباي للتفعيل الفوري بدون أي رسوم إضافية 24/7.',
+        btnSwitchInstapay: 'التحويل الفوري عبر إنستاباي (مفعل 24/7)'
+      }
+    };
+
+    /**
+     * THE CORE REQUIREMENT: The "X" Button Closes the Payment Page!
+     */
+    function closePaymentPage() {
+      // Add smooth closing transition
+      document.body.classList.add('page-closing');
+
+      setTimeout(() => {
+        // Case 1: Opened in a popup or new tab from another window
+        if (window.opener && !window.opener.closed) {
+          window.close();
+          return;
+        }
+
+        // Case 2: In-browser history from same origin
+        if (window.history.length > 1 && document.referrer && document.referrer.includes(window.location.host)) {
+          window.history.back();
+          return;
+        }
+
+        // Case 3: Return to terminal if user is logged in, else landing or referrer
+        const token = localStorage.getItem('sabeq_token') || localStorage.getItem('scanner_token');
+        if (token) {
+          window.location.href = '/terminal';
+        } else if (document.referrer) {
+          window.location.href = document.referrer;
+        } else {
+          window.location.href = '/';
+        }
+      }, 160);
+    }
+
+    // Keyboard shortcut: Escape key closes the page
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closePaymentPage();
+      }
+    });
+
+    function handleBrandClick(e) {
+      e.preventDefault();
+      closePaymentPage();
+    }
+
+    /**
+     * Plan Normalization Helper (Supports friendly aliases)
+     */
+    function normalizePlanId(id) {
+      if (!id) return 'quarterly_3m';
+      const clean = String(id).trim().toLowerCase();
+      if (['quarterly_3m', 'quarterly', '3m', '3months', 'quarter', 'q3m'].includes(clean)) return 'quarterly_3m';
+      if (['yearly_1y', 'yearly', 'annual', 'annual_12m', '1y', '12m', '1year', 'year', 'y1y'].includes(clean)) return 'yearly_1y';
+      if (['semiannual_6m', 'semiannual', 'semi_annual', 'semi', '6m', '6months', 's6m'].includes(clean)) return 'semiannual_6m';
+      if (['monthly_1m', 'monthly', 'starter', '1m', '1month', 'month', 'm1m'].includes(clean)) return 'monthly_1m';
+      return TIERS_DATA[clean] ? clean : 'quarterly_3m';
+    }
+
+    /**
+     * Plan Selection Logic
+     */
+    function selectPlan(tierId) {
+      tierId = normalizePlanId(tierId);
+      selectedTier = tierId;
+
+      // Update pills and accessibility state
+      Object.keys(TIERS_DATA).forEach(id => {
+        const pill = document.getElementById(`pill_${id}`);
+        const isActive = (id === tierId);
+        if (pill) {
+          pill.classList.toggle('active', isActive);
+          pill.setAttribute('aria-checked', isActive ? 'true' : 'false');
+        }
+      });
+
+      // Update URL query string smoothly without reload
+      try {
+        const url = new URL(window.location.href);
+        if (url.searchParams.get('plan') !== tierId || url.searchParams.has('tier')) {
+          url.searchParams.set('plan', tierId);
+          url.searchParams.delete('tier');
+          window.history.replaceState({ plan: tierId }, '', url.toString());
+        }
+      } catch (_) {}
+
+      updateOrderSummary();
+    }
+
+    /**
+     * Update Sidebar Order Summary and In-Page Plan Details
+     */
+    function updateOrderSummary() {
+      const isAr = currentLanguage === 'ar';
+      const tier = TIERS_DATA[selectedTier] || TIERS_DATA.quarterly_3m;
+
+      const nameEl = document.getElementById('sidebarPlanName');
+      if (nameEl) nameEl.innerText = isAr ? tier.nameAr : tier.name;
+
+      const durEl = document.getElementById('sidebarDuration');
+      if (durEl) durEl.innerText = isAr ? tier.durationAr : tier.duration;
+
+      const subEl = document.getElementById('sidebarSubtotal');
+      if (subEl) subEl.innerText = `${tier.origPrice.toLocaleString()} ${isAr ? 'ج.م' : 'EGP'}`;
+
+      const savEl = document.getElementById('sidebarSavings');
+      if (savEl) {
+        if (tier.savings > 0) {
+          savEl.innerText = `-${tier.savings.toLocaleString()} ${isAr ? 'ج.م' : 'EGP'}`;
+          savEl.style.display = 'inline';
+        } else {
+          savEl.innerText = `0 ${isAr ? 'ج.م' : 'EGP'}`;
+        }
+      }
+
+      // Calculate final total with promo discount
+      let total = tier.finalPrice;
+      const promoRow = document.getElementById('rowPromoDiscount');
+      const promoDiscEl = document.getElementById('sidebarPromoDiscount');
+
+      if (appliedDiscount) {
+        let discountVal = 0;
+        if (appliedDiscount.type === 'percent') {
+          discountVal = Math.round((tier.finalPrice * appliedDiscount.value) / 100);
+        } else {
+          discountVal = appliedDiscount.value;
+        }
+        total = Math.max(0, tier.finalPrice - discountVal);
+        if (promoRow) promoRow.style.display = 'flex';
+        if (promoDiscEl) promoDiscEl.innerText = `-${discountVal.toLocaleString()} ${isAr ? 'ج.م' : 'EGP'}`;
+      } else {
+        if (promoRow) promoRow.style.display = 'none';
+      }
+
+      const totalEl = document.getElementById('sidebarTotalDue');
+      if (totalEl) totalEl.innerText = `${total.toLocaleString()} ${isAr ? 'ج.م' : 'EGP'}`;
+
+      // Update in-page active plan banner (visible on all screen sizes)
+      const bannerPrefix = document.getElementById('txtBannerChosenPrefix');
+      if (bannerPrefix) bannerPrefix.innerText = isAr ? (I18N.ar.bannerChosenPrefix || 'الباقة المحددة:') : (I18N.en.bannerChosenPrefix || 'Active Plan:');
+
+      const bannerName = document.getElementById('bannerChosenPlanName');
+      if (bannerName) bannerName.innerText = isAr ? tier.nameAr : tier.name;
+
+      const bannerPrice = document.getElementById('bannerChosenPrice');
+      if (bannerPrice) bannerPrice.innerText = `${total.toLocaleString()} ${isAr ? 'ج.م' : 'EGP'}`;
+
+      const badgeSavings = document.getElementById('badgeChosenSavings');
+      if (badgeSavings) {
+        if (tier.savings > 0) {
+          badgeSavings.innerText = isAr 
+            ? `وفر ${tier.savings.toLocaleString()} ج.م (${tier.badgeAr || tier.badge})` 
+            : `Save ${tier.savings.toLocaleString()} EGP (${tier.badge})`;
+          badgeSavings.style.display = 'inline-block';
+        } else {
+          badgeSavings.style.display = 'none';
+        }
+      }
+
+      // Update Step 2 Instructions with exact transfer amount and plan name
+      const step2TextEl = document.getElementById('step2Text');
+      if (step2TextEl) {
+        step2TextEl.innerHTML = isAr
+          ? `قم بتحويل مبلغ <b style="color:var(--accent); font-family:'JetBrains Mono';">${total.toLocaleString()} ج.م</b> لباقة <b>${tier.nameAr}</b> إلى هاتف إنستاباي <b>01100093333</b> (أحمد حسين الجزار).`
+          : `Transfer exactly <b style="color:var(--accent); font-family:'JetBrains Mono';">${total.toLocaleString()} EGP</b> for <b>${tier.name}</b> to phone <b>01100093333</b> (Ahmed Hussein Elgazzar).`;
+      }
+
+      // Update Direct InstaPay Link text
+      const directLinkEl = document.getElementById('txtDirectLink');
+      if (directLinkEl) {
+        directLinkEl.innerText = isAr
+          ? `فتح تطبيق إنستاباي لدفع ${total.toLocaleString()} ج.م (${tier.nameAr})`
+          : `Open InstaPay App (Pay ${total.toLocaleString()} EGP • ${tier.name})`;
+      }
+
+      // Update Submit Button text
+      const btnSubmitTxt = document.getElementById('txtBtnSubmit');
+      if (btnSubmitTxt) {
+        btnSubmitTxt.innerText = isAr
+          ? `تأكيد إرسال الإيصال لباقة ${tier.nameAr} (${total.toLocaleString()} ج.م)`
+          : `Submit Receipt for ${tier.name} (${total.toLocaleString()} EGP) & Activate Access`;
+      }
+    }
+
+    /**
+     * Switch Payment Method Tabs
+     */
+    function switchMethod(method) {
+      if (method === 'card') {
+        showToast(currentLanguage === 'ar' ? 'الدفع بالبطاقة البنكية قريباً. يرجى استخدام إنستاباي للدفع الفوري.' : 'Debit Card payment is coming soon. Please use InstaPay for instant access.', 'warning');
+        return;
+      }
+      document.querySelectorAll('.method-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.method-content').forEach(c => c.classList.remove('active'));
+
+      const targetTab = Array.from(document.querySelectorAll('.method-tab')).find(t => t.getAttribute('onclick')?.includes(method));
+      if (targetTab) targetTab.classList.add('active');
+
+      const targetContent = document.getElementById(`methodContent_${method}`);
+      if (targetContent) targetContent.classList.add('active');
+    }
+
+    /**
+     * Copy Helper
+     */
+    function copyText(str, btn) {
+      navigator.clipboard.writeText(str).then(() => {
+        const span = btn.querySelector('.copy-txt');
+        if (span) {
+          const orig = span.innerText;
+          span.innerText = currentLanguage === 'ar' ? 'تم النسخ ✓' : 'Copied ✓';
+          setTimeout(() => span.innerText = orig, 1800);
+        }
+      });
+    }
+
+    /**
+     * Promo Code Handling
+     */
+    async function applyPromoCode() {
+      const inputEl = document.getElementById('promoInput');
+      const code = (inputEl ? inputEl.value : '').trim().toUpperCase();
+      const fb = document.getElementById('promoFeedback');
+      const isAr = currentLanguage === 'ar';
+
+      if (!code) {
+        appliedDiscount = null;
+        if (fb) fb.style.display = 'none';
+        updateOrderSummary();
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/sabeq/discounts/validate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code })
+        });
+        const d = await res.json();
+
+        if (d && d.valid && d.discount) {
+          appliedDiscount = {
+            code: d.discount.code,
+            type: d.discount.type === 'fixed_egp' ? 'fixed' : 'percent',
+            value: d.discount.value
+          };
+          if (fb) {
+            fb.style.color = '#10B981';
+            fb.style.display = 'block';
+            const discText = d.discount.type === 'fixed_egp' ? `${d.discount.value} ج.م` : `${d.discount.value}%`;
+            fb.innerText = isAr ? `✓ تم تطبيق كود التخفيض ${d.discount.code} (خصم ${discText})` : `✓ Promo code ${d.discount.code} applied (${discText} OFF)`;
+          }
+        } else {
+          // Fallback to offline known founder passes
+          if (code === 'FOUNDERELGAZZAR' || code === 'VIPELGAZZAR') {
+            appliedDiscount = { code, type: 'percent', value: 100 };
+            if (fb) {
+              fb.style.color = '#10B981';
+              fb.style.display = 'block';
+              fb.innerText = isAr ? '✓ تصريح المؤسس: تفعيل مجاني 100%' : '✓ Founder Pass: 100% OFF';
+            }
+          } else {
+            appliedDiscount = null;
+            if (fb) {
+              fb.style.color = '#EF4444';
+              fb.style.display = 'block';
+              fb.innerText = isAr ? '✕ كود التخفيض غير صالح أو منتهي الصلاحية' : '✕ Invalid or expired promo code';
+            }
+          }
+        }
+      } catch (err) {
+        // Fallback on network error
+        if (code === 'LAUNCH50') {
+          appliedDiscount = { code: 'LAUNCH50', type: 'percent', value: 50 };
+          if (fb) { fb.style.color = '#10B981'; fb.style.display = 'block'; fb.innerText = isAr ? '✓ تم تطبيق كود التخفيض LAUNCH50 (خصم 50%)' : '✓ Promo code LAUNCH50 applied (50% OFF)'; }
+        } else if (code === 'EGXPRO') {
+          appliedDiscount = { code: 'EGXPRO', type: 'fixed', value: 100 };
+          if (fb) { fb.style.color = '#10B981'; fb.style.display = 'block'; fb.innerText = isAr ? '✓ تم تطبيق كود التخفيض EGXPRO (خصم 100 ج.م)' : '✓ Promo code EGXPRO applied (100 EGP OFF)'; }
+        } else {
+          appliedDiscount = null;
+          if (fb) { fb.style.color = '#EF4444'; fb.style.display = 'block'; fb.innerText = isAr ? '✕ كود التخفيض غير صالح' : '✕ Invalid promo code'; }
+        }
+      }
+
+      updateOrderSummary();
+    }
+
+    /**
+     * File Upload & Paste Handlers
+     */
+    function handleFileChosen(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      processImageFile(file);
+    }
+
+    function processImageFile(file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        base64Receipt = e.target.result;
+        document.getElementById('previewImage').src = base64Receipt;
+        document.getElementById('previewFilename').innerText = file.name;
+        document.getElementById('previewFilesize').innerText = `${Math.round(file.size / 1024)} KB • Ready for verification`;
+        document.getElementById('previewBox').style.display = 'flex';
+        document.getElementById('dropzone').style.display = 'none';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeSelectedFile() {
+      base64Receipt = null;
+      document.getElementById('previewBox').style.display = 'none';
+      document.getElementById('dropzone').style.display = 'block';
+      document.getElementById('fileInput').value = '';
+    }
+
+    // Drag and Drop
+    const dropzone = document.getElementById('dropzone');
+    dropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('drag-over');
+    });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag-over'));
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('drag-over');
+      const file = e.dataTransfer.files?.[0];
+      if (file && file.type.startsWith('image/')) {
+        processImageFile(file);
+      }
+    });
+
+    // Global Clipboard Paste (Ctrl+V)
+    window.addEventListener('paste', (e) => {
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      for (let i = 0; i < items.length; i++) {
+        if (items[i].type && items[i].type.startsWith('image/')) {
+          const file = items[i].getAsFile();
+          if (file) {
+            processImageFile(file);
+            break;
+          }
+        }
+      }
+    });
+
+    /**
+     * Card Checkout Simulator
+     */
+    async function handleCardCheckout() {
+      const isAr = currentLanguage === 'ar';
+      const token = localStorage.getItem('sabeq_token') || localStorage.getItem('scanner_token');
+      if (!token) {
+        showToast(isAr ? I18N.ar.promptAuth : I18N.en.promptAuth, 'warning');
+        setTimeout(() => {
+          window.location.href = `/login?redirect=${encodeURIComponent(window.location.pathname + window.location.search)}`;
+        }, 1200);
+        return;
+      }
+
+      const cardNum = document.getElementById('cardNumberInput').value.replace(/\s+/g, '');
+      const last4 = cardNum.slice(-4) || '4242';
+
+      try {
+        const res = await fetch('/api/sabeq/payments/card/checkout', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify({
+            cardLast4: last4,
+            cardBrand: 'Visa',
+            promoCode: appliedDiscount?.code || null
+          })
+        });
+        const d = await res.json();
+        if (!d.ok) throw new Error(d.error || 'Payment failed');
+
+        document.getElementById('successModal').classList.add('active');
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    }
+
+    /**
+     * Close Pending / Success Modal
+     */
+    function closeSuccessModal() {
+      const modal = document.getElementById('successModal');
+      if (modal) modal.classList.remove('active');
+    }
+
+    function escapeModalHtml(str) {
+      if (!str) return '';
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    /**
+     * Display Persistent Pending Payment Notice Banner
+     */
+    function showPendingPaymentNotice(data = {}) {
+      const banner = document.getElementById('pendingPaymentNotice');
+      if (!banner) return;
+      const isAr = currentLanguage === 'ar';
+      banner.style.display = 'flex';
+
+      const metaEl = document.getElementById('pendingNoticeMeta');
+      if (metaEl) {
+        const ref = data.referenceNumber || data.reference || '';
+        const tier = data.planTier || selectedTier;
+        const tierData = TIERS_DATA[tier];
+        const plan = data.planName || (tierData ? (isAr ? tierData.nameAr : tierData.name) : '');
+        const amount = data.amount ? `${data.amount} EGP` : '';
+        let metaHtml = '';
+        if (ref) metaHtml += `<span class="pending-meta-item"><span>${isAr ? 'المرجع:' : 'Ref:'}</span> <b style="font-family:'JetBrains Mono'; color:var(--accent);">${escapeModalHtml(ref)}</b></span>`;
+        if (plan) metaHtml += `<span class="pending-meta-item"><span>${isAr ? 'الباقة:' : 'Plan:'}</span> <b>${escapeModalHtml(plan)}</b></span>`;
+        if (amount) metaHtml += `<span class="pending-meta-item"><span>${isAr ? 'المبلغ:' : 'Amount:'}</span> <b>${escapeModalHtml(amount)}</b></span>`;
+        metaHtml += `<span class="pending-meta-item"><span class="status-pill-pending"><i class="fa-solid fa-hourglass-half"></i> ${isAr ? 'قيد المراجعة والتحقق' : 'Pending Review'}</span></span>`;
+        metaEl.innerHTML = metaHtml;
+      }
+
+      const waBtn = document.getElementById('btnPendingWhatsApp');
+      if (waBtn) {
+        const ref = data.referenceNumber || data.reference || 'N/A';
+        const planStr = data.planName || (TIERS_DATA[data.planTier]?.name || 'Sabeq Swing Plan');
+        const msg = `Hello Sabeq Team, I have a pending payment verification for plan (${planStr}). Reference: ${ref}. Please expedite activation.`;
+        waBtn.href = `https://wa.me/201100093333?text=${encodeURIComponent(msg)}`;
+      }
+    }
+
+    /**
+     * Display and Populate Pending Verification Modal
+     */
+    function showPendingPaymentModal(data = {}) {
+      const isAr = currentLanguage === 'ar';
+      const modal = document.getElementById('successModal');
+      if (!modal) return;
+
+      const ref = data.referenceNumber || 'N/A';
+      const tier = data.planTier || selectedTier;
+      const tierData = TIERS_DATA[tier];
+      const planName = isAr ? (data.planNameAr || tierData?.nameAr || data.planName || 'الباقة المختارة') : (data.planName || tierData?.name || 'Selected Plan');
+      const amountVal = data.amount || (appliedDiscount ? Math.round(tierData.finalPrice * (1 - (appliedDiscount.value / 100))) : tierData?.finalPrice);
+      const amountStr = amountVal ? `${amountVal} EGP` : 'Paid';
+
+      const refEl = document.getElementById('valModalRef');
+      if (refEl) refEl.innerText = ref;
+      const planEl = document.getElementById('valModalPlan');
+      if (planEl) planEl.innerText = planName;
+      const amtEl = document.getElementById('valModalAmount');
+      if (amtEl) amtEl.innerText = amountStr;
+      const statusEl = document.getElementById('valModalStatus');
+      if (statusEl) statusEl.innerText = isAr ? 'قيد المراجعة والتحقق' : 'Pending Review';
+
+      const waBtn = document.getElementById('btnModalWhatsApp');
+      if (waBtn) {
+        const msg = `Hello Sabeq Team, I just submitted my payment receipt for plan (${planName}).\nReference Number: ${ref}\nAmount: ${amountStr}\nPlease expedite verification.`;
+        waBtn.href = `https://wa.me/201100093333?text=${encodeURIComponent(msg)}`;
+      }
+
+      modal.classList.add('active');
+      showPendingPaymentNotice(data);
+    }
+
+    /**
+     * Check user invoices for pending transactions on load
+     */
+    async function checkUserPendingInvoices(token) {
+      if (!token) return;
+      try {
+        const res = await fetch('/api/user/profile', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const d = await res.json();
+        if (d.ok) {
+          const pendingInv = (d.invoices || []).find(inv => inv.status === 'pending');
+          if (pendingInv) {
+            showPendingPaymentNotice({
+              referenceNumber: pendingInv.referenceNumber,
+              planName: pendingInv.planName,
+              planTier: pendingInv.planId,
+              amount: pendingInv.amount
+            });
+          } else if (d.subscription?.status === 'pending_verification') {
+            showPendingPaymentNotice({
+              planName: d.subscription.plan
+            });
+          }
+        }
+      } catch (_) {}
+    }
+
+    /**
+     * Handle Form Submission (InstaPay / Wallets)
+     */
+    async function handlePaymentSubmit(e) {
+      e.preventDefault();
+      const isAr = currentLanguage === 'ar';
+
+      if (!base64Receipt) {
+        const upCard = document.getElementById('step3Card');
+        if (upCard) {
+          upCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        showToast(isAr ? I18N.ar.promptReceipt : I18N.en.promptReceipt, 'warning');
+        return;
+      }
+
+      const token = localStorage.getItem('sabeq_token') || localStorage.getItem('scanner_token');
+      if (!token) {
+        showToast(isAr ? I18N.ar.promptAuth : I18N.en.promptAuth, 'warning');
+        setTimeout(() => {
+          window.location.href = `/login?redirect=${encodeURIComponent(window.location.pathname + window.location.search)}`;
+        }, 1200);
+        return;
+      }
+
+      const phone = document.getElementById('senderPhone').value.trim();
+      const ref = document.getElementById('refNumber').value.trim();
+      const btn = document.getElementById('btnSubmitPayment');
+
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>${isAr ? I18N.ar.submitting : I18N.en.submitting}</span>`;
+
+      try {
+        const res = await fetch('/api/sabeq/payments/instapay/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify({
+            referenceNumber: ref,
+            senderPhone: phone,
+            receiptImage: base64Receipt,
+            planTier: selectedTier,
+            promoCode: appliedDiscount?.code || null
+          })
+        });
+
+        const d = await res.json();
+        if (!d.ok) throw new Error(d.error || 'Submission failed');
+
+        // Show Enhanced Pending Verification Modal with transaction details
+        showPendingPaymentModal({
+          referenceNumber: d.referenceNumber || ref,
+          senderPhone: d.senderPhone || phone,
+          amount: d.amount || null,
+          planTier: selectedTier,
+          planName: TIERS_DATA[selectedTier]?.name,
+          planNameAr: TIERS_DATA[selectedTier]?.nameAr
+        });
+
+        showToast(isAr ? 'تم إرسال الإيصال! الدفعة قيد المراجعة والتحقق حالياً.' : 'Receipt submitted! Payment is pending verification.', 'info');
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-shield-check"></i> <span>${isAr ? I18N.ar.submitBtn : I18N.en.submitBtn}</span>`;
+      }
+    }
+
+    /**
+     * Language Toggle
+     */
+    function toggleLang() {
+      currentLanguage = currentLanguage === 'en' ? 'ar' : 'en';
+      localStorage.setItem('sabeq_lang', currentLanguage);
+      applyLanguage(currentLanguage);
+    }
+
+    function applyLanguage(lang) {
+      const isAr = lang === 'ar';
+      const t = isAr ? I18N.ar : I18N.en;
+
+      document.documentElement.lang = isAr ? 'ar' : 'en';
+      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+
+      const closeFloatEl = document.getElementById('txtCloseFloating');
+      if (closeFloatEl) closeFloatEl.innerText = t.closeBtn;
+      const closeHeaderEl = document.getElementById('txtCloseHeader');
+      if (closeHeaderEl) closeHeaderEl.innerText = t.closeHeader || t.closeBtn;
+
+      const userAccountPrefixEl = document.getElementById('txtUserAccountPrefix');
+      if (userAccountPrefixEl) userAccountPrefixEl.innerText = t.userAccountPrefix;
+      const userAccountTagEl = document.getElementById('txtUserAccountTagText');
+      if (userAccountTagEl) userAccountTagEl.innerText = t.userAccountTag;
+
+      document.getElementById('txtSecureBadge').innerText = t.secureBadge;
+      document.getElementById('txtLang').innerText = t.langBtn;
+      document.getElementById('heroTitle').innerText = t.heroTitle;
+      document.getElementById('heroSub').innerText = t.heroSub;
+      document.getElementById('titleStep1').innerText = t.step1;
+      document.getElementById('titleStep2').innerText = t.step2;
+      document.getElementById('titleStep3').innerText = t.step3;
+      document.getElementById('txtDirectLink').innerText = t.directLink;
+      document.getElementById('lblInstaPhone').innerText = t.phoneLabel;
+      document.getElementById('lblInstaIpa').innerText = t.ipaLabel;
+      document.getElementById('lblRecip').innerText = t.beneficiary;
+      document.getElementById('lblBankName').innerText = t.bank;
+      document.getElementById('txtOrderSummary').innerText = t.orderSummary;
+      document.getElementById('lblSelectedPlan').innerText = t.selectedPlan;
+      document.getElementById('lblDuration').innerText = t.duration;
+      document.getElementById('lblSubtotal').innerText = t.subtotal;
+      document.getElementById('lblSavings').innerText = t.savings;
+      document.getElementById('lblPromoDiscount').innerText = t.promoDiscount;
+      document.getElementById('lblTotalDue').innerText = t.totalDue;
+      document.getElementById('txtBtnSubmit').innerText = t.submitBtn;
+      document.getElementById('txtCancelCheckout').innerText = t.cancelBtn;
+      document.getElementById('successTitle').innerText = t.successTitle;
+      document.getElementById('successDesc').innerText = t.successDesc;
+      document.getElementById('txtBtnEnterTerminal').innerText = t.openTerminal;
+
+      const pendingBadgeEl = document.getElementById('txtPendingNoticeBadge');
+      if (pendingBadgeEl) pendingBadgeEl.innerText = t.pendingBannerBadge;
+      const pendingTitleEl = document.getElementById('txtPendingNoticeTitle');
+      if (pendingTitleEl) pendingTitleEl.innerText = t.pendingBannerTitle;
+      const pendingDescEl = document.getElementById('txtPendingNoticeDesc');
+      if (pendingDescEl) pendingDescEl.innerText = t.pendingBannerDesc;
+      const pendingWaEl = document.getElementById('txtPendingWa');
+      if (pendingWaEl) pendingWaEl.innerText = t.pendingBannerWa;
+
+      const modalBadgeEl = document.getElementById('txtModalStatusBadge');
+      if (modalBadgeEl) modalBadgeEl.innerText = t.modalStatusBadge;
+      const lblRefEl = document.getElementById('lblModalRef');
+      if (lblRefEl) lblRefEl.innerText = t.modalRefLabel;
+      const lblPlanEl = document.getElementById('lblModalPlan');
+      if (lblPlanEl) lblPlanEl.innerText = t.modalPlanLabel;
+      const lblAmtEl = document.getElementById('lblModalAmount');
+      if (lblAmtEl) lblAmtEl.innerText = t.modalAmountLabel;
+      const lblStEl = document.getElementById('lblModalStatus');
+      if (lblStEl) lblStEl.innerText = t.modalStatusLabel;
+      const valStEl = document.getElementById('valModalStatus');
+      if (valStEl) valStEl.innerText = t.modalStatusVal;
+      const modalWaEl = document.getElementById('txtModalWhatsApp');
+      if (modalWaEl) modalWaEl.innerText = t.modalWaBtn;
+      const modalCloseEl = document.getElementById('txtBtnCloseSuccess');
+      if (modalCloseEl) modalCloseEl.innerText = t.modalCloseBtn;
+
+      const tabInstaEl = document.getElementById('tabInstapay');
+      if (tabInstaEl) tabInstaEl.innerText = t.tabInstapay;
+      const tabCardEl = document.getElementById('tabCard');
+      if (tabCardEl) tabCardEl.innerText = t.tabCard;
+      const badgeInstaEl = document.getElementById('badgeInstaActive');
+      if (badgeInstaEl) badgeInstaEl.innerText = t.badgeInsta;
+      const badgeCardEl = document.getElementById('badgeCardSoon');
+      if (badgeCardEl) badgeCardEl.innerText = t.badgeCard;
+      const cardSoonTitleEl = document.getElementById('cardSoonTitle');
+      if (cardSoonTitleEl) cardSoonTitleEl.innerText = t.cardSoonTitle;
+      const cardSoonDescEl = document.getElementById('cardSoonDesc');
+      if (cardSoonDescEl) cardSoonDescEl.innerText = t.cardSoonDesc;
+      const btnSwitchInstaEl = document.getElementById('btnSwitchInstapay');
+      if (btnSwitchInstaEl) btnSwitchInstaEl.innerText = t.btnSwitchInstapay;
+
+      // Translate all plan pills in the grid
+      Object.keys(TIERS_DATA).forEach(id => {
+        const item = TIERS_DATA[id];
+        const nameEl = document.getElementById(`name_${id}`);
+        if (nameEl) nameEl.innerText = isAr ? item.nameAr : item.name;
+        const tagEl = document.getElementById(`tag_${id}`);
+        if (tagEl) tagEl.innerText = isAr ? item.badgeAr : item.badge;
+        const hintEl = document.getElementById(`hint_${id}`);
+        if (hintEl) hintEl.innerText = isAr ? item.hintAr : item.hint;
+        const curEl = document.getElementById(`cur_${id}`);
+        if (curEl) curEl.innerText = isAr ? 'ج.م' : 'EGP';
+      });
+
+      const txtHAcc = document.getElementById('txtHeaderAccount');
+      if (txtHAcc) txtHAcc.innerText = t.accountBtn || 'Account Settings';
+      const txtHSgn = document.getElementById('txtHeaderSignout');
+      if (txtHSgn) txtHSgn.innerText = t.signoutBtn || 'Sign Out';
+      const txtUAcc = document.getElementById('txtUserStripAccount');
+      if (txtUAcc) txtUAcc.innerText = t.accountBtn || 'Account Settings';
+      const txtUSgn = document.getElementById('txtUserStripSignout');
+      if (txtUSgn) txtUSgn.innerText = t.signoutBtn || 'Sign Out';
+
+      updateOrderSummary();
+    }
+
+    async function logoutFromPayment() {
+      const isAr = currentLanguage === 'ar';
+      if (confirm(isAr ? 'هل تريد تسجيل الخروج بالتأكيد؟' : 'Are you sure you want to sign out?')) {
+        try {
+          await fetch('/api/auth/logout', { method: 'POST' });
+        } catch (_) {}
+        localStorage.removeItem('sabeq_token');
+        localStorage.removeItem('scanner_token');
+        document.cookie = 'scanner_token=; path=/; max-age=0; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+        document.cookie = 'sabeq_token=; path=/; max-age=0; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+        window.location.href = '/logout';
+      }
+    }
+
+    async function displayAuthenticatedUser(ssrUser, token) {
+      let email = ssrUser?.email;
+      let phone = ssrUser?.phone;
+
+      if (!email && token) {
+        try {
+          const res = await fetch('/api/client-scanner/auth/me', {
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+          const d = await res.json();
+          if (d.ok && d.user) {
+            email = d.user.email;
+            phone = d.user.phone || phone;
+            if (d.user.subscription?.status === 'pending_verification') {
+              checkUserPendingInvoices(token);
+            }
+          }
+        } catch (_) {}
+      } else if (token) {
+        checkUserPendingInvoices(token);
+      }
+
+      const emailEl = document.getElementById('txtUserAccountEmail');
+      if (emailEl && email) {
+        emailEl.innerText = email;
+      }
+
+      const phoneInput = document.getElementById('senderPhone');
+      if (phoneInput && phone && !phoneInput.value) {
+        phoneInput.value = phone;
+      }
+    }
+
+    // Auto-detect plan from URL query (?plan=yearly_1y etc.) and verify authentication
+    document.addEventListener('DOMContentLoaded', async () => {
+      // STRICT REQUIREMENT: Users must sign in or register FIRST before paying!
+      const token = localStorage.getItem('sabeq_token') || localStorage.getItem('scanner_token');
+      const ssrUser = window.__CHECKOUT_USER__;
+
+      // If user has no auth session at all, redirect to login first
+      if (!token && (!ssrUser || !ssrUser.email)) {
+        window.location.replace('/login?redirect=' + encodeURIComponent(window.location.pathname + window.location.search));
+        return;
+      }
+
+      // Synchronize cookies
+      if (token) {
+        document.cookie = `scanner_token=${encodeURIComponent(token)}; path=/; max-age=2592000; SameSite=Lax`;
+        document.cookie = `sabeq_token=${encodeURIComponent(token)}; path=/; max-age=2592000; SameSite=Lax`;
+      }
+
+      displayAuthenticatedUser(ssrUser, token);
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('status') === 'pending') {
+        showPendingPaymentNotice({});
+        if (token) checkUserPendingInvoices(token);
+        showToast(currentLanguage === 'ar' ? 'الدفعة قيد المراجعة والتحقق حالياً.' : 'Your payment is currently pending admin verification.', 'info');
+      }
+
+      const requestedPlan = params.get('plan') || params.get('tier');
+      selectPlan(requestedPlan || 'quarterly_3m');
+
+      const requestedCoupon = params.get('coupon') || params.get('promo') || params.get('code');
+      if (requestedCoupon) {
+        const promoInput = document.getElementById('promoInput');
+        if (promoInput) {
+          promoInput.value = requestedCoupon;
+          applyPromoCode();
+        }
+      }
+
+      applyLanguage(currentLanguage);
+    });
+  </script>
+</body>
+</html>
