@@ -56,6 +56,11 @@
       padding: 0;
     }
 
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
     body {
       background-color: var(--bg);
       color: var(--text-primary);
@@ -416,17 +421,29 @@
       .header-center-badge {
         display: none;
       }
+      #btnHeaderAccount, #btnHeaderSignout {
+        display: none !important; /* Hide redundant header buttons on tablets and phones */
+      }
     }
 
     @media (max-width: 600px) {
+      html, body {
+        overflow-x: hidden !important;
+        max-width: 100vw !important;
+        width: 100%;
+      }
       .checkout-header {
         padding: 10px 14px;
+        max-width: 100vw;
+        overflow: hidden;
       }
       .header-inner {
         gap: 8px;
+        width: 100%;
       }
       .brand-section {
         gap: 8px;
+        flex-shrink: 0;
       }
       .brand-logo-box {
         width: 32px;
@@ -442,34 +459,52 @@
       .brand-text-ar {
         font-size: 14px;
       }
-      body, html {
-        overflow-x: hidden;
-        max-width: 100vw;
-      }
       .header-controls {
         gap: 6px;
+        flex-shrink: 0;
       }
       #btnHeaderAccount, #btnHeaderSignout {
-        display: none !important; /* Prevents header width explosion on mobile */
+        display: none !important;
       }
       .btn-lang {
         padding: 6px 10px;
         font-size: 11px;
+        white-space: nowrap;
       }
       .btn-close-payment {
-        padding: 6px 10px;
+        padding: 6px 12px;
         font-size: 12px;
         min-height: 32px;
+        white-space: nowrap;
       }
       .payment-layout {
         padding: 16px 12px 60px;
-        max-width: 100%;
+        max-width: 100% !important;
+        width: 100%;
         overflow-x: hidden;
       }
       .card-block {
         padding: 16px 14px;
-        max-width: 100%;
+        max-width: 100% !important;
+        width: 100%;
         overflow-x: hidden;
+      }
+      .user-account-strip {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 12px 14px;
+      }
+      .user-account-strip > div:last-child {
+        display: flex;
+        gap: 8px;
+        width: 100%;
+      }
+      .btn-account-link {
+        flex: 1;
+        justify-content: center;
+        text-align: center;
+        padding: 7px 10px;
       }
     }
 
