@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0D1113">
+  <title>sabeq // سابق • Sign In &amp; Register</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://sabeq.org/login">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Cairo:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/icons/sabeq_logo.svg">
+  <link rel="manifest" href="/manifest.json">
+  <!-- Firebase App & Auth SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="/firebase-config.js"></script>
+  <script>
+    // Remove all data and telemetry output from developer console
+    (function() {
+      try {
+        const noop = function() {};
+        window.console.log = noop;
+        window.console.info = noop;
+        window.console.debug = noop;
+        window.console.dir = noop;
+        window.console.dirxml = noop;
+        window.console.table = noop;
+        window.console.trace = noop;
+      } catch (_) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #0D1113;
+      --bg-surface: #111618;
+      --card-bg: #151B1E;
+      --card-raised: #1A2226;
+      --card-border: rgba(255, 255, 255, 0.08);
+      --card-border-strong: rgba(255, 255, 255, 0.14);
+      --accent: #B6E36C;
+      --accent-light: #C8F26A;
+      --accent-soft: rgba(182, 227, 108, 0.10);
+      --accent-border: rgba(182, 227, 108, 0.35);
+      --text-primary: #F4F3EE;
+      --text-secondary: #9EAAA5;
+      --text-muted: #6B7874;
+      --profit: #34D399;
+      --loss: #F87171;
+      --gold: #FBBF24;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      overflow-x: hidden !important;
+      width: 100% !important;
+      max-width: 100vw !important;
+      -webkit-tap-highlight-color: transparent;
+      line-height: 1.5;
+    }
+
+    .login-container {
+      width: 100%;
+      max-width: 410px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-sizing: border-box;
+    }
+
+
+    .btn-google {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      color: #1F2937;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      margin-bottom: 14px;
+      user-select: none;
+    }
+
+    .btn-google:hover {
+      background: #F3F4F6;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn-google:active {
+      transform: translateY(0);
+    }
+
+    .btn-google:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-google svg {
+      flex-shrink: 0;
+    }
+
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      margin: 14px 0 16px;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    .auth-divider::before, .auth-divider::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .auth-divider span {
+      padding: 0 10px;
+    }
+    /* Brand Header */
+    .brand-box {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-logo-wrap {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: #0D1113;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      margin-bottom: 4px;
+    }
+
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .brand-en {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+
+    .brand-ar {
+      font-family: 'Cairo', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .brand-subtitle {
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+
+    /* Main Auth Card */
+    .auth-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+      position: relative;
+      width: 100%;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    /* Segmented Tabs */
+    .auth-tabs {
+      display: flex;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--card-border);
+      margin-bottom: 22px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .tab-btn.active {
+      color: #0D1113;
+      background: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Alert Banner */
+    .auth-alert {
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 18px;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      line-height: 1.45;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    .auth-alert.error {
+      background: rgba(248, 113, 113, 0.12);
+      border: 1px solid rgba(248, 113, 113, 0.3);
+      color: #fca5a5;
+    }
+
+    .auth-alert.success {
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      color: #86efac;
+    }
+
+    .auth-alert.info {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+    }
+
+    .checkout-notice-banner {
+      background: rgba(182, 227, 108, 0.12);
+      border: 1px solid var(--accent-border);
+      color: #FFFFFF;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      line-height: 1.45;
+    }
+
+    .checkout-notice-banner i {
+      color: var(--accent);
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Form Fields */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 7px;
+    }
+
+    .form-input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      padding: 11px 14px;
+      font-size: 14px;
+      outline: none;
+      transition: all 0.15s ease;
+    }
+
+    .form-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    .form-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .phone-input-wrap {
+      display: flex;
+      gap: 8px;
+    }
+
+    .country-select {
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      padding: 11px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .country-select:focus {
+      border-color: var(--accent);
+    }
+
+    .country-select option {
+      background: #111618;
+      color: var(--text-primary);
+    }
+
+    .hint-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      background: rgba(182, 227, 108, 0.08);
+      border: 1px solid rgba(182, 227, 108, 0.25);
+      border-radius: 6px;
+      font-size: 11.5px;
+      color: var(--accent);
+      margin-top: 6px;
+      line-height: 1.4;
+      width: 100%;
+    }
+
+    /* OTP Code Input Boxes */
+    .otp-inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      margin: 20px 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .otp-digit {
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      height: 52px;
+      box-sizing: border-box;
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px;
+      font-weight: 800;
+      padding: 0;
+      outline: none;
+      transition: all 0.15s ease;
+    }
+
+    .otp-digit:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+      transform: translateY(-2px);
+      background: #161D20;
+    }
+
+    @media (max-width: 600px) {
+      .form-input {
+        font-size: 16px !important;
+      }
+      .login-container {
+        padding: 0 4px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .otp-inputs-grid {
+        gap: 6px;
+      }
+      .otp-digit {
+        height: 46px;
+        font-size: 19px;
+      }
+    }
+
+    .btn-submit {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: #0D1113;
+      border: none;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 4px 16px rgba(182, 227, 108, 0.25);
+      margin-top: 10px;
+    }
+
+    .btn-submit:hover {
+      background: var(--accent-light);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(182, 227, 108, 0.35);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-dev {
+      background: #3B82F6;
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.3);
+    }
+
+    .btn-dev:hover {
+      background: #60A5FA;
+      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+    }
+
+    .form-switch-prompt {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .form-switch-prompt a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+      margin-left: 4px;
+      cursor: pointer;
+    }
+
+    .form-switch-prompt a:hover {
+      text-decoration: underline;
+    }
+
+    .otp-resend-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      margin-top: 12px;
+      color: var(--text-muted);
+    }
+
+    .btn-resend {
+      background: transparent;
+      border: none;
+      color: var(--accent);
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 12.5px;
+    }
+
+    .btn-resend:disabled {
+      color: var(--text-muted);
+      cursor: not-allowed;
+    }
+
+    /* Footer & Security */
+    .auth-footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .auth-footer a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .auth-footer a:hover {
+      color: var(--accent);
+    }
+
+    .security-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+  </style>
+
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+
+    function getMetaAdvancedMatchData(raw = {}) {
+      try {
+        const d = {};
+        const email = (raw.email || raw.em || '').trim().toLowerCase();
+        let phone = (raw.phone || raw.ph || raw.mobile || '').toString().replace(/[^0-9]/g, '');
+        if (phone.startsWith('0020')) phone = phone.slice(2);
+        if (!phone.startsWith('20') && (phone.startsWith('010') || phone.startsWith('011') || phone.startsWith('012') || phone.startsWith('015'))) {
+          phone = '20' + phone.slice(1);
+        } else if (phone.length === 10 && (phone.startsWith('10') || phone.startsWith('11') || phone.startsWith('12') || phone.startsWith('15'))) {
+          phone = '20' + phone;
+        }
+        const fullName = (raw.displayName || raw.name || raw.fullName || '').trim();
+        let fn = (raw.fn || raw.firstName || '').trim().toLowerCase();
+        let ln = (raw.ln || raw.lastName || raw.surname || '').trim().toLowerCase();
+        if (fullName && (!fn || !ln)) {
+          const parts = fullName.split(/\s+/);
+          fn = fn || (parts[0] || '').toLowerCase();
+          ln = ln || (parts.slice(1).join(' ') || parts[0] || '').toLowerCase();
+        }
+        if (email) d.em = email;
+        if (phone) d.ph = phone;
+        if (fn) d.fn = fn;
+        if (ln) d.ln = ln;
+        if (raw.id || raw.uid) d.external_id = String(raw.id || raw.uid);
+        return d;
+      } catch (_) { return {}; }
+    }
+
+    let initMatchData = {};
+    try {
+      const uStr = localStorage.getItem('sabeq_user') || localStorage.getItem('scanner_user');
+      if (uStr) initMatchData = getMetaAdvancedMatchData(JSON.parse(uStr));
+    } catch (_) {}
+
+    if (Object.keys(initMatchData).length > 0) {
+      fbq('init', '2341635746576585', initMatchData);
+    } else {
+      fbq('init', '2341635746576585');
+    }
+    fbq('track', 'PageView');
+
+    window.syncMetaUserData = function(user) {
+      if (!user || typeof fbq !== 'function') return;
+      const data = getMetaAdvancedMatchData(user);
+      if (Object.keys(data).length > 0) {
+        fbq('init', '2341635746576585', data);
+      }
+    };
+
+    document.addEventListener('change', function(e) {
+      const t = e.target;
+      if (!t || !t.value) return;
+      const v = t.value.trim();
+      const n = (t.name || t.id || t.type || '').toLowerCase();
+      if (n.includes('email') && v.includes('@')) {
+        window.syncMetaUserData({ email: v });
+      } else if (n.includes('phone') || n.includes('tel') || n.includes('mobile')) {
+        window.syncMetaUserData({ phone: v });
+      } else if (n.includes('name')) {
+        window.syncMetaUserData({ name: v });
+      }
+    }, true);
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=2341635746576585&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+</head>
+<body>
+
+  <div class="login-container">
+
+    <!-- Brand Header -->
+    <div class="brand-box">
+      <div class="brand-logo-wrap">
+        <img src="/icons/sabeq_logo.svg" alt="Sabeq - Egyptian Stock Market Intelligence Logo" width="52" height="52">
+      </div>
+      <div class="brand-title">
+        <span class="brand-en">sabeq</span>
+        <span class="brand-ar">سابق</span>
+      </div>
+      <div class="brand-subtitle">Before it becomes obvious. • الذكاء الكمي للبورصة المصرية</div>
+    </div>
+
+    <!-- Main Auth Card -->
+    <div class="auth-card">
+
+      <!-- Checkout Notice Banner when redirected from /payment or /checkout -->
+      <div id="checkoutNoticeBanner" class="checkout-notice-banner">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span id="txtCheckoutNotice">Please sign in or create an account first to complete your subscription.</span>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="auth-tabs">
+        <button type="button" class="tab-btn active" id="tabSignInBtn" onclick="switchAuthTab('signin')">
+          <i class="fa-solid fa-right-to-bracket"></i>
+          <span>Sign In</span>
+        </button>
+        <button type="button" class="tab-btn" id="tabRegisterBtn" onclick="switchAuthTab('register')">
+          <i class="fa-solid fa-user-plus"></i>
+          <span>Create Account</span>
+        </button>
+      </div>
+
+      <!-- Alert Box -->
+      <div id="alertBox" class="auth-alert"></div>
+
+      <!-- Panel 1: Sign In (Email + Password -> 2FA Email OTP) -->
+      <div id="panelSignIn">
+        
+        <!-- Step 1: Credentials Form -->
+        <div id="stepSignInCredentials">
+          <button type="button" class="btn-google" id="btnGoogleSignIn" onclick="handleGoogleSignIn(this)">
+            <svg class="google-icon" viewBox="0 0 24 24" width="18" height="18">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+            </svg>
+            <span>Continue with Google</span>
+          </button>
+
+          <div class="auth-divider"><span>OR CONTINUE WITH EMAIL</span></div>
+
+          <form onsubmit="handleEmailLogin(event)">
+            <div class="form-group">
+              <label class="form-label" for="loginEmail">
+                <span>Email Address</span>
+                <span style="font-size:11px; color:var(--text-muted);">البريد الإلكتروني</span>
+              </label>
+              <input type="text" id="loginEmail" class="form-input" placeholder="name@example.com" required autofocus autocomplete="username">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="loginPassword">
+                <span>Password</span>
+                <a onclick="openForgotPassword()" style="font-size:12px; color:var(--accent); text-decoration:none; cursor:pointer;">Forgot password?</a>
+              </label>
+              <input type="password" id="loginPassword" class="form-input" placeholder="••••••••" required autocomplete="current-password">
+            </div>
+
+            <button type="submit" id="btnSignInSubmit" class="btn-submit">
+              <i class="fa-solid fa-lock-open"></i>
+              <span>Continue &amp; Send Verification Code</span>
+            </button>
+          </form>
+
+          <div class="form-switch-prompt">
+            Don't have an account yet? <a onclick="switchAuthTab('register')">Create an account</a>
+          </div>
+        </div>
+
+        <!-- Step 2: Login 2FA Email OTP Verification -->
+        <div id="stepSignInOtp" style="display:none; width:100%; box-sizing:border-box;">
+          <div style="text-align:center; margin-bottom:16px;">
+            <div style="font-size:18px; font-weight:800; color:var(--text-primary);">Enter Sign-In Code</div>
+            <p style="font-size:13px; color:var(--text-secondary); margin-top:6px; word-break:break-word; overflow-wrap:anywhere;" id="dispLoginRecipientEmail">
+              We sent a 6-digit security code to your email.
+            </p>
+          </div>
+
+          <div class="otp-inputs-grid" onpaste="onLoginOtpPaste(event)">
+            <input type="text" id="l1" maxlength="1" class="otp-digit" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" oninput="onLoginOtpInput(1)" onkeydown="onLoginOtpKey(event, 1)" autofocus>
+            <input type="text" id="l2" maxlength="1" class="otp-digit" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" oninput="onLoginOtpInput(2)" onkeydown="onLoginOtpKey(event, 2)">
+            <input type="text" id="l3" maxlength="1" class="otp-digit" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" oninput="onLoginOtpInput(3)" onkeydown="onLoginOtpKey(event, 3)">
+            <input type="text" id="l4" maxlength="1" class="otp-digit" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" oninput="onLoginOtpInput(4)" onkeydown="onLoginOtpKey(event, 4)">
+            <input type="text" id="l5" maxlength="1" class="otp-digit" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" oninput="onLoginOtpInput(5)" onkeydown="onLoginOtpKey(event, 5)">
+            <input type="text" id="l6" maxlength="1" class="otp-digit" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" oninput="onLoginOtpInput(6)" onkeydown="onLoginOtpKey(event, 6)">
+          </div>
+
+          <button type="button" id="btnVerifyLoginOtpSubmit" class="btn-submit" onclick="handleVerifyLoginOtp()">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Verify &amp; Enter Terminal</span>
+          </button>
+
+          <div class="otp-resend-row">
+            <a onclick="editLoginCredentials()" style="color:var(--text-secondary); cursor:pointer;"><i class="fa-solid fa-arrow-left"></i> Change email/password</a>
+            <button type="button" id="btnResendLoginOtp" class="btn-resend" onclick="handleResendLoginOtp()">
+              <i class="fa-solid fa-rotate-right"></i> Resend code
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Panel 2: Create Account (Step 1: Input Details -> Step 2: Email OTP) -->
+      <div id="panelRegister" style="display:none;">
+
+        <!-- Step 1: Account Details -->
+        <div id="stepRegDetails">
+          <button type="button" class="btn-google" id="btnGoogleRegister" onclick="handleGoogleSignIn(this)">
+            <svg class="google-icon" viewBox="0 0 24 24" width="18" height="18">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+            </svg>
+            <span>Sign up with Google</span>
+          </button>
+
+          <div class="auth-divider"><span>OR REGISTER WITH EMAIL</span></div>
+
+          <form onsubmit="handleRequestEmailOtp(event)">
+            <div class="form-group">
+              <label class="form-label" for="regName">
+                <span>Full Name</span>
+                <span style="font-size:11px; color:var(--text-muted);">الاسم بالكامل</span>
+              </label>
+              <input type="text" id="regName" class="form-input" placeholder="e.g. Ahmed Mostafa" autocomplete="name">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="regEmail">
+                <span>Email Address</span>
+                <span style="font-size:11px; color:var(--accent);">سيتم إرسال رمز التحقق</span>
+              </label>
+              <input type="email" id="regEmail" class="form-input" placeholder="name@example.com" required autocomplete="email">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="regPassword">
+                <span>Create Password</span>
+                <span style="font-size:11px; color:var(--text-muted);">كلمة المرور (5 أحرف على الأقل)</span>
+              </label>
+              <input type="password" id="regPassword" class="form-input" placeholder="••••••••" required minlength="5" autocomplete="new-password">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="regPhone">
+                <span>Mobile Phone Number</span>
+                <span style="font-size:11px; color:var(--accent);">مطلوب للتنبيهات والترقيات</span>
+              </label>
+              <div class="phone-input-wrap">
+                <select id="countryCodeSelect" class="country-select">
+                  <option value="20" selected>🇪🇬 +20 (Egypt)</option>
+                  <option value="966">🇸🇦 +966 (KSA)</option>
+                  <option value="971">🇦🇪 +971 (UAE)</option>
+                  <option value="965">🇰🇼 +965 (Kuwait)</option>
+                  <option value="1">🇺🇸 +1 (US/CA)</option>
+                  <option value="44">🇬🇧 +44 (UK)</option>
+                </select>
+                <input type="tel" id="regPhone" class="form-input" placeholder="010XXXXXXXX" required autocomplete="tel">
+              </div>
+              <div class="hint-badge">
+                <i class="fa-solid fa-bell"></i>
+                <span>Saved for upcoming SMS &amp; WhatsApp trade alert upgrades.</span>
+              </div>
+            </div>
+
+            <button type="submit" id="btnRequestOtpSubmit" class="btn-submit">
+              <i class="fa-regular fa-paper-plane"></i>
+              <span>Send Verification Code to Email</span>
+            </button>
+          </form>
+
+          <div class="form-switch-prompt">
+            Already have an account? <a onclick="switchAuthTab('signin')">Sign in</a>
+          </div>
+        </div>
+
+        <!-- Step 2: Email OTP Entry -->
+        <div id="stepRegOtp" style="display:none; width:100%; box-sizing:border-box;">
+          <div style="text-align:center; margin-bottom:16px;">
+            <div style="font-size:18px; font-weight:800; color:var(--text-primary);">Check Your Email Inbox</div>
+            <p style="font-size:13px; color:var(--text-secondary); margin-top:6px; word-break:break-word; overflow-wrap:anywhere;" id="dispRecipientEmail">
+              We sent a 6-digit verification code to your email.
+            </p>
+          </div>
+
+          <div class="otp-inputs-grid" onpaste="onOtpPaste(event)">
+            <input type="text" id="d1" maxlength="1" class="otp-digit" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" oninput="onOtpInput(1)" onkeydown="onOtpKey(event, 1)" autofocus>
+            <input type="text" id="d2" maxlength="1" class="otp-digit" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" oninput="onOtpInput(2)" onkeydown="onOtpKey(event, 2)">
+            <input type="text" id="d3" maxlength="1" class="otp-digit" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" oninput="onOtpInput(3)" onkeydown="onOtpKey(event, 3)">
+            <input type="text" id="d4" maxlength="1" class="otp-digit" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" oninput="onOtpInput(4)" onkeydown="onOtpKey(event, 4)">
+            <input type="text" id="d5" maxlength="1" class="otp-digit" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" oninput="onOtpInput(5)" onkeydown="onOtpKey(event, 5)">
+            <input type="text" id="d6" maxlength="1" class="otp-digit" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" oninput="onOtpInput(6)" onkeydown="onOtpKey(event, 6)">
+          </div>
+
+          <button type="button" id="btnVerifyOtpSubmit" class="btn-submit" onclick="handleVerifyEmailOtp()">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Verify &amp; Activate Account</span>
+          </button>
+
+          <div class="otp-resend-row">
+            <a onclick="editRegistrationEmail()" style="color:var(--text-secondary); cursor:pointer;"><i class="fa-solid fa-arrow-left"></i> Change email</a>
+            <button type="button" id="btnResendEmailOtp" class="btn-resend" onclick="handleResendEmailOtp()">
+              <i class="fa-solid fa-rotate-right"></i> Resend code
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Panel 3: Forgot Password (Step 1: Request Code -> Step 2: Set New Password) -->
+      <div id="panelForgot" style="display:none;">
+
+        <!-- Step 1: Request Reset Code -->
+        <div id="stepForgotEmail">
+          <div style="text-align:center; margin-bottom:18px;">
+            <div style="font-size:18px; font-weight:800; color:var(--text-primary);">Reset Your Password</div>
+            <p style="font-size:13px; color:var(--text-secondary); margin-top:6px;">
+              Enter your registered email address to receive a 6-digit recovery code.
+            </p>
+          </div>
+
+          <form onsubmit="handleRequestForgotOtp(event)">
+            <div class="form-group">
+              <label class="form-label" for="forgotEmail">
+                <span>Email Address</span>
+                <span style="font-size:11px; color:var(--text-muted);">البريد الإلكتروني</span>
+              </label>
+              <input type="email" id="forgotEmail" class="form-input" placeholder="name@example.com" required autocomplete="email">
+            </div>
+
+            <button type="submit" id="btnRequestForgotSubmit" class="btn-submit">
+              <i class="fa-regular fa-paper-plane"></i>
+              <span>Send Recovery Code</span>
+            </button>
+          </form>
+
+          <div class="form-switch-prompt">
+            Remembered your password? <a onclick="switchAuthTab('signin')">Sign in</a>
+          </div>
+        </div>
+
+        <!-- Step 2: Code & New Password -->
+        <div id="stepForgotReset" style="display:none; width:100%; box-sizing:border-box;">
+          <div style="text-align:center; margin-bottom:16px;">
+            <div style="font-size:18px; font-weight:800; color:var(--text-primary);">Set New Password</div>
+            <p style="font-size:13px; color:var(--text-secondary); margin-top:6px; word-break:break-word; overflow-wrap:anywhere;" id="dispForgotRecipientEmail">
+              Enter the 6-digit code sent to your email.
+            </p>
+          </div>
+
+          <form onsubmit="handleVerifyForgotReset(event)">
+            <label class="form-label" style="margin-bottom:8px;">
+              <span>6-Digit Verification Code</span>
+              <span style="font-size:11px; color:var(--text-muted);">رمز التحقق</span>
+            </label>
+            <div class="otp-inputs-grid" onpaste="onForgotOtpPaste(event)">
+              <input type="text" id="f1" maxlength="1" class="otp-digit" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" oninput="onForgotOtpInput(1)" onkeydown="onForgotOtpKey(event, 1)">
+              <input type="text" id="f2" maxlength="1" class="otp-digit" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" oninput="onForgotOtpInput(2)" onkeydown="onForgotOtpKey(event, 2)">
+              <input type="text" id="f3" maxlength="1" class="otp-digit" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" oninput="onForgotOtpInput(3)" onkeydown="onForgotOtpKey(event, 3)">
+              <input type="text" id="f4" maxlength="1" class="otp-digit" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" oninput="onForgotOtpInput(4)" onkeydown="onForgotOtpKey(event, 4)">
+              <input type="text" id="f5" maxlength="1" class="otp-digit" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" oninput="onForgotOtpInput(5)" onkeydown="onForgotOtpKey(event, 5)">
+              <input type="text" id="f6" maxlength="1" class="otp-digit" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" oninput="onForgotOtpInput(6)" onkeydown="onForgotOtpKey(event, 6)">
+            </div>
+
+            <div class="form-group" style="margin-top:14px;">
+              <label class="form-label" for="forgotNewPassword">
+                <span>New Password</span>
+                <span style="font-size:11px; color:var(--text-muted);">كلمة المرور الجديدة (5 أحرف على الأقل)</span>
+              </label>
+              <input type="password" id="forgotNewPassword" class="form-input" placeholder="••••••••" required minlength="5" autocomplete="new-password">
+            </div>
+
+            <button type="submit" id="btnVerifyForgotSubmit" class="btn-submit">
+              <i class="fa-solid fa-lock"></i>
+              <span>Save Password &amp; Sign In</span>
+            </button>
+          </form>
+
+          <div class="otp-resend-row">
+            <a onclick="editForgotEmail()" style="color:var(--text-secondary); cursor:pointer;"><i class="fa-solid fa-arrow-left"></i> Change email</a>
+            <button type="button" id="btnResendForgotOtp" class="btn-resend" onclick="handleResendForgotOtp()">
+              <i class="fa-solid fa-rotate-right"></i> Resend code
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer Links -->
+      <div class="auth-footer">
+        <div class="security-badge">
+          <i class="fa-solid fa-shield-halved" style="color:var(--accent);"></i>
+          <span>Protected by 2-Factor Email &amp; WhatsApp Verification • Developer &amp; Client Access Portal</span>
+        </div>
+        <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
+          <a href="/">← Return to Sabeq</a>
+          <span style="color:var(--text-muted);">&bull;</span>
+          <a href="mailto:Support@sabeq.org"><i class="fa-solid fa-envelope" style="color:var(--accent);"></i> Support@sabeq.org</a>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+  <script>
+
+    let activeRegData = null;
+    let resendCooldown = 0;
+    let resendTimer = null;
+
+    function showAlert(msg, type = 'error') {
+      const el = document.getElementById('alertBox');
+      el.className = `auth-alert ${type}`;
+      el.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-triangle-exclamation' : (type === 'success' ? 'fa-circle-check' : 'fa-circle-info')}"></i> <span>${msg}</span>`;
+      el.style.display = 'flex';
+    }
+
+    function hideAlert() {
+      const el = document.getElementById('alertBox');
+      el.style.display = 'none';
+      el.innerText = '';
+    }
+
+    let activeForgotEmail = null;
+    let forgotResendCooldown = 0;
+    let forgotResendTimer = null;
+
+    let activeLoginEmail = '';
+    let activeLoginPassword = '';
+    let loginResendTimer = null;
+    let loginResendCooldown = 0;
+
+    function openForgotPassword() {
+      switchAuthTab('forgot');
+    }
+
+    function switchAuthTab(tab) {
+      hideAlert();
+      const tabSignIn = document.getElementById('tabSignInBtn');
+      const tabRegister = document.getElementById('tabRegisterBtn');
+
+      const panelSignIn = document.getElementById('panelSignIn');
+      const panelRegister = document.getElementById('panelRegister');
+      const panelForgot = document.getElementById('panelForgot');
+
+      tabSignIn.classList.remove('active');
+      tabRegister.classList.remove('active');
+
+      panelSignIn.style.display = 'none';
+      panelRegister.style.display = 'none';
+      if (panelForgot) panelForgot.style.display = 'none';
+
+      if (tab === 'signin') {
+        tabSignIn.classList.add('active');
+        panelSignIn.style.display = 'block';
+        document.getElementById('stepSignInCredentials').style.display = 'block';
+        document.getElementById('stepSignInOtp').style.display = 'none';
+        document.getElementById('loginEmail').focus();
+      } else if (tab === 'register') {
+        tabRegister.classList.add('active');
+        panelRegister.style.display = 'block';
+        document.getElementById('stepRegDetails').style.display = 'block';
+        document.getElementById('stepRegOtp').style.display = 'none';
+        document.getElementById('regName').focus();
+      } else if (tab === 'forgot') {
+        if (panelForgot) {
+          panelForgot.style.display = 'block';
+          document.getElementById('stepForgotEmail').style.display = 'block';
+          document.getElementById('stepForgotReset').style.display = 'none';
+          document.getElementById('forgotEmail').focus();
+        }
+      }
+    }
+
+    function applyAuthSuccess(data) {
+      localStorage.setItem('scanner_token', data.token);
+      localStorage.setItem('sabeq_token', data.token);
+      document.cookie = `scanner_token=${encodeURIComponent(data.token)}; path=/; max-age=2592000; SameSite=Lax`;
+      document.cookie = `sabeq_token=${encodeURIComponent(data.token)}; path=/; max-age=2592000; SameSite=Lax`;
+
+      showAlert('Signed in successfully! Loading Sabeq Terminal...', 'success');
+
+      setTimeout(() => {
+        const params = new URLSearchParams(window.location.search);
+        const reqRedirect = params.get('redirect');
+        const target = reqRedirect || '/terminal';
+        window.location.href = target;
+      }, 400);
+    }
+
+    // Client Email Login (Step 1: Check credentials & dispatch OTP)
+    async function handleEmailLogin(e) {
+      if (e) e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      const btn = document.getElementById('btnSignInSubmit');
+
+      if (!email || !password) {
+        showAlert('Please enter your email and password.');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Verifying...</span>';
+      hideAlert();
+
+      try {
+        const res = await fetch('/api/client-scanner/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password, direct: true })
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || 'Invalid email or password.');
+
+        if (data.requireOtp) {
+          activeLoginEmail = data.email || email;
+          activeLoginPassword = password;
+          document.getElementById('stepSignInCredentials').style.display = 'none';
+          document.getElementById('stepSignInOtp').style.display = 'block';
+          document.getElementById('dispLoginRecipientEmail').textContent = `Enter the 6-digit verification code sent to ${activeLoginEmail}.`;
+          for (let i = 1; i <= 6; i++) {
+            const inp = document.getElementById(`l${i}`);
+            if (inp) inp.value = '';
+          }
+          setTimeout(() => {
+            const el = document.getElementById('l1');
+            if (el) el.focus();
+          }, 100);
+          startLoginResendTimer(30);
+          showAlert(`Verification code sent to ${activeLoginEmail}.`, 'success');
+          return;
+        }
+
+        // Direct login fallback if OTP not enforced
+        applyAuthSuccess(data);
+      } catch (err) {
+        showAlert(err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-lock-open"></i> <span>Continue &amp; Send Verification Code</span>';
+      }
+    }
+
+    function editLoginCredentials() {
+      document.getElementById('stepSignInOtp').style.display = 'none';
+      document.getElementById('stepSignInCredentials').style.display = 'block';
+      hideAlert();
+      document.getElementById('loginPassword').focus();
+    }
+
+    function startLoginResendTimer(seconds) {
+      loginResendCooldown = seconds;
+      const btn = document.getElementById('btnResendLoginOtp');
+      if (!btn) return;
+      btn.disabled = true;
+
+      if (loginResendTimer) clearInterval(loginResendTimer);
+      loginResendTimer = setInterval(() => {
+        loginResendCooldown--;
+        if (loginResendCooldown <= 0) {
+          clearInterval(loginResendTimer);
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fa-solid fa-rotate-right"></i> Resend code';
+        } else {
+          btn.innerHTML = `<i class="fa-regular fa-clock"></i> Resend (${loginResendCooldown}s)`;
+        }
+      }, 1000);
+    }
+
+    async function handleResendLoginOtp() {
+      if (loginResendCooldown > 0 || !activeLoginEmail) return;
+      const btn = document.getElementById('btnResendLoginOtp');
+      if (btn) btn.disabled = true;
+      hideAlert();
+
+      try {
+        const res = await fetch('/api/client-scanner/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: activeLoginEmail, password: activeLoginPassword })
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || 'Failed to resend code.');
+        showAlert(`New verification code sent to ${activeLoginEmail}.`, 'success');
+        startLoginResendTimer(30);
+      } catch (err) {
+        showAlert(err.message, 'error');
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    function onLoginOtpInput(idx) {
+      const el = document.getElementById(`l${idx}`);
+      if (!el) return;
+      el.value = el.value.replace(/[^0-9]/g, '');
+      if (el.value.length >= 1 && idx < 6) {
+        document.getElementById(`l${idx + 1}`).focus();
+      }
+      checkAutoSubmitLoginOtp();
+    }
+
+    function onLoginOtpKey(e, idx) {
+      if (e.key === 'Backspace' && !e.target.value && idx > 1) {
+        document.getElementById(`l${idx - 1}`).focus();
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        handleVerifyLoginOtp();
+      } else if (e.key === 'ArrowLeft' && idx > 1) {
+        document.getElementById(`l${idx - 1}`).focus();
+      } else if (e.key === 'ArrowRight' && idx < 6) {
+        document.getElementById(`l${idx + 1}`).focus();
+      }
+    }
+
+    function checkAutoSubmitLoginOtp() {
+      let code = '';
+      for (let i = 1; i <= 6; i++) {
+        const val = (document.getElementById(`l${i}`)?.value || '').trim();
+        if (!val) return;
+        code += val;
+      }
+      if (code.length === 6) {
+        handleVerifyLoginOtp();
+      }
+    }
+
+    function onLoginOtpPaste(e) {
+      e.preventDefault();
+      const text = (e.clipboardData || window.clipboardData).getData('text').trim().replace(/[^0-9]/g, '');
+      if (text.length >= 6) {
+        for (let i = 1; i <= 6; i++) {
+          const el = document.getElementById(`l${i}`);
+          if (el) el.value = text[i - 1] || '';
+        }
+        document.getElementById('l6').focus();
+        setTimeout(checkAutoSubmitLoginOtp, 150);
+      }
+    }
+
+    async function handleVerifyLoginOtp() {
+      if (!activeLoginEmail) {
+        showAlert('Sign-in session expired. Please enter your email and password again.');
+        editLoginCredentials();
+        return;
+      }
+
+      let code = '';
+      for (let i = 1; i <= 6; i++) {
+        code += (document.getElementById(`l${i}`)?.value || '').trim();
+      }
+
+      if (code.length !== 6) {
+        showAlert('Please enter the full 6-digit verification code.');
+        return;
+      }
+
+      const btn = document.getElementById('btnVerifyLoginOtpSubmit');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Verifying...</span>';
+      hideAlert();
+
+      try {
+        const res = await fetch('/api/client-scanner/auth/login/verify-otp', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: activeLoginEmail, code })
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || 'Invalid verification code.');
+
+        applyAuthSuccess(data);
+      } catch (err) {
+        showAlert(err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-circle-check"></i> <span>Verify &amp; Enter Terminal</span>';
+      }
+    }
+
+    // Step 1: Request Email OTP for Registration
+    async function handleRequestEmailOtp(e) {
+      if (e) e.preventDefault();
+      const displayName = document.getElementById('regName').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const password = document.getElementById('regPassword').value;
+      const countryCode = document.getElementById('countryCodeSelect').value;
+      let rawPhone = document.getElementById('regPhone').value.trim();
+      const btn = document.getElementById('btnRequestOtpSubmit');
+
+      if (!email || !password) {
+        showAlert('Email and password are required.');
+        return;
+      }
+
+      if (password.length < 5) {
+        showAlert('Password must be at least 5 characters long.');
+        return;
+      }
+
+      if (!rawPhone) {
+        showAlert('Please enter your mobile phone number for future alert upgrades.');
+        return;
+      }
+
+      let formattedPhone = rawPhone.replace(/[^0-9]/g, '');
+      if (countryCode === '20') {
+        if (formattedPhone.startsWith('01') && formattedPhone.length === 11) {
+          formattedPhone = '20' + formattedPhone.substring(1);
+        } else if (!formattedPhone.startsWith('20')) {
+          formattedPhone = '20' + formattedPhone;
+        }
+      } else {
+        if (!formattedPhone.startsWith(countryCode)) {
+          formattedPhone = countryCode + formattedPhone.replace(/^0+/, '');
+        }
+      }
+
+      activeRegData = { email, password, phone: formattedPhone, displayName };
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Sending Verification Code...</span>';
+      hideAlert();
+
+      try {
+        const res = await fetch('/api/client-scanner/auth/otp/request-email', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(activeRegData)
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || 'Failed to send verification email.');
+
+        showAlert(`Verification code sent to ${email}! Please check your inbox.`, 'success');
+
+        document.getElementById('dispRecipientEmail').innerText = `We sent a 6-digit verification code to: ${email}`;
+        document.getElementById('stepRegDetails').style.display = 'none';
+        document.getElementById('stepRegOtp').style.display = 'block';
+
+        startResendTimer(30);
+        document.getElementById('d1').focus();
+      } catch (err) {
+        showAlert(err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-regular fa-paper-plane"></i> <span>Send Verification Code to Email</span>';
+      }
+    }
+
+    function editRegistrationEmail() {
+      document.getElementById('stepRegOtp').style.display = 'none';
+      document.getElementById('stepRegDetails').style.display = 'block';
+      hideAlert();
+    }
+
+    function startResendTimer(seconds) {
+      resendCooldown = seconds;
+      const btn = document.getElementById('btnResendEmailOtp');
+      btn.disabled = true;
+
+      if (resendTimer) clearInterval(resendTimer);
+      resendTimer = setInterval(() => {
+        resendCooldown--;
+        if (resendCooldown <= 0) {
+          clearInterval(resendTimer);
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fa-solid fa-rotate-right"></i> Resend code';
+        } else {
+          btn.innerHTML = `<i class="fa-regular fa-clock"></i> Resend (${resendCooldown}s)`;
+        }
+      }, 1000);
+    }
+
+    function handleResendEmailOtp() {
+      if (resendCooldown > 0 || !activeRegData) return;
+      handleRequestEmailOtp();
+    }
+
+    // OTP Box Navigation & Auto-advance
+    function onOtpInput(idx) {
+      const el = document.getElementById(`d${idx}`);
+      if (!el) return;
+      // Sanitize: ensure only numeric digits
+      el.value = el.value.replace(/[^0-9]/g, '');
+      if (el.value.length >= 1 && idx < 6) {
+        document.getElementById(`d${idx + 1}`).focus();
+      }
+      checkAutoSubmitOtp();
+    }
+
+    function onOtpKey(e, idx) {
+      if (e.key === 'Backspace' && !e.target.value && idx > 1) {
+        document.getElementById(`d${idx - 1}`).focus();
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        handleVerifyEmailOtp();
+      } else if (e.key === 'ArrowLeft' && idx > 1) {
+        document.getElementById(`d${idx - 1}`).focus();
+      } else if (e.key === 'ArrowRight' && idx < 6) {
+        document.getElementById(`d${idx + 1}`).focus();
+      }
+    }
+
+    function checkAutoSubmitOtp() {
+      let code = '';
+      for (let i = 1; i <= 6; i++) {
+        const val = (document.getElementById(`d${i}`)?.value || '').trim();
+        if (!val) return;
+        code += val;
+      }
+      if (code.length === 6) {
+        handleVerifyEmailOtp();
+      }
+    }
+
+    function onOtpPaste(e) {
+      e.preventDefault();
+      const text = (e.clipboardData || window.clipboardData).getData('text').trim().replace(/[^0-9]/g, '');
+      if (text.length >= 6) {
+        for (let i = 1; i <= 6; i++) {
+          const el = document.getElementById(`d${i}`);
+          if (el) el.value = text[i - 1] || '';
+        }
+        document.getElementById('d6').focus();
+        setTimeout(checkAutoSubmitOtp, 150);
+      }
+    }
+
+    // Step 2: Verify Email OTP and Create User
+    async function handleVerifyEmailOtp() {
+      if (!activeRegData || !activeRegData.email) {
+        showAlert('Registration session expired. Please re-enter your details.');
+        editRegistrationEmail();
+        return;
+      }
+
+      let code = '';
+      for (let i = 1; i <= 6; i++) {
+        code += (document.getElementById(`d${i}`)?.value || '').trim();
+      }
+
+      if (code.length !== 6) {
+        showAlert('Please enter the full 6-digit verification code.');
+        return;
+      }
+
+      const btn = document.getElementById('btnVerifyOtpSubmit');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Verifying Code...</span>';
+      hideAlert();
+
+      try {
+        const res = await fetch('/api/client-scanner/auth/otp/verify-email', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: activeRegData.email,
+            code
+          })
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || 'Verification failed.');
+
+        localStorage.setItem('scanner_token', data.token);
+        localStorage.setItem('sabeq_token', data.token);
+        document.cookie = `scanner_token=${encodeURIComponent(data.token)}; path=/; max-age=2592000; SameSite=Lax`;
+        document.cookie = `sabeq_token=${encodeURIComponent(data.token)}; path=/; max-age=2592000; SameSite=Lax`;
+
+        showAlert('Email verified! Account activated. Loading terminal...', 'success');
+
+        setTimeout(() => {
+          const params = new URLSearchParams(window.location.search);
+          const target = params.get('redirect') || data.redirect || '/terminal';
+          window.location.href = target;
+        }, 500);
+      } catch (err) {
+        showAlert(err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-circle-check"></i> <span>Verify &amp; Activate Account</span>';
+      }
+    }
+
+    // Forgot Password Flow
+    async function handleRequestForgotOtp(e) {
+      if (e) e.preventDefault();
+      const email = document.getElementById('forgotEmail').value.trim();
+      const btn = document.getElementById('btnRequestForgotSubmit');
+
+      if (!email) {
+        showAlert('Please enter your email address.');
+        return;
+      }
+
+      activeForgotEmail = email;
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Sending Code...</span>';
+      hideAlert();
+
+      try {
+        const res = await fetch('/api/client-scanner/auth/password-reset/request', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email })
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || 'Failed to send recovery code.');
+
+        showAlert(`Recovery code sent to ${email}! Please check your inbox.`, 'success');
+        document.getElementById('dispForgotRecipientEmail').innerText = `Enter the 6-digit code sent to: ${email}`;
+        document.getElementById('stepForgotEmail').style.display = 'none';
+        document.getElementById('stepForgotReset').style.display = 'block';
+
+        startForgotResendTimer(30);
+        document.getElementById('f1').focus();
+      } catch (err) {
+        showAlert(err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-regular fa-paper-plane"></i> <span>Send Recovery Code</span>';
+      }
+    }
+
+    function editForgotEmail() {
+      document.getElementById('stepForgotReset').style.display = 'none';
+      document.getElementById('stepForgotEmail').style.display = 'block';
+      hideAlert();
+    }
+
+    function startForgotResendTimer(seconds) {
+      forgotResendCooldown = seconds;
+      const btn = document.getElementById('btnResendForgotOtp');
+      btn.disabled = true;
+
+      if (forgotResendTimer) clearInterval(forgotResendTimer);
+      forgotResendTimer = setInterval(() => {
+        forgotResendCooldown--;
+        if (forgotResendCooldown <= 0) {
+          clearInterval(forgotResendTimer);
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fa-solid fa-rotate-right"></i> Resend code';
+        } else {
+          btn.innerHTML = `<i class="fa-regular fa-clock"></i> Resend (${forgotResendCooldown}s)`;
+        }
+      }, 1000);
+    }
+
+    function handleResendForgotOtp() {
+      if (forgotResendCooldown > 0 || !activeForgotEmail) return;
+      handleRequestForgotOtp();
+    }
+
+    function onForgotOtpInput(idx) {
+      const el = document.getElementById(`f${idx}`);
+      if (!el) return;
+      el.value = el.value.replace(/[^0-9]/g, '');
+      if (el.value.length >= 1 && idx < 6) {
+        document.getElementById(`f${idx + 1}`).focus();
+      }
+    }
+
+    function onForgotOtpKey(e, idx) {
+      if (e.key === 'Backspace' && !e.target.value && idx > 1) {
+        document.getElementById(`f${idx - 1}`).focus();
+      } else if (e.key === 'ArrowLeft' && idx > 1) {
+        document.getElementById(`f${idx - 1}`).focus();
+      } else if (e.key === 'ArrowRight' && idx < 6) {
+        document.getElementById(`f${idx + 1}`).focus();
+      }
+    }
+
+    function onForgotOtpPaste(e) {
+      e.preventDefault();
+      const text = (e.clipboardData || window.clipboardData).getData('text').trim().replace(/[^0-9]/g, '');
+      if (text.length >= 6) {
+        for (let i = 1; i <= 6; i++) {
+          const el = document.getElementById(`f${i}`);
+          if (el) el.value = text[i - 1] || '';
+        }
+        document.getElementById('forgotNewPassword').focus();
+      }
+    }
+
+    async function handleVerifyForgotReset(e) {
+      if (e) e.preventDefault();
+      if (!activeForgotEmail) {
+        showAlert('Reset session expired. Please enter your email again.');
+        editForgotEmail();
+        return;
+      }
+
+      let code = '';
+      for (let i = 1; i <= 6; i++) {
+        code += (document.getElementById(`f${i}`)?.value || '').trim();
+      }
+
+      if (code.length !== 6) {
+        showAlert('Please enter the full 6-digit recovery code.');
+        return;
+      }
+
+      const newPassword = document.getElementById('forgotNewPassword').value;
+      if (!newPassword || newPassword.length < 5) {
+        showAlert('New password must be at least 5 characters long.');
+        return;
+      }
+
+      const btn = document.getElementById('btnVerifyForgotSubmit');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Updating Password...</span>';
+      hideAlert();
+
+      try {
+        const res = await fetch('/api/client-scanner/auth/password-reset/verify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: activeForgotEmail,
+            code,
+            newPassword
+          })
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || 'Password reset failed.');
+
+        localStorage.setItem('scanner_token', data.token);
+        localStorage.setItem('sabeq_token', data.token);
+        document.cookie = `scanner_token=${encodeURIComponent(data.token)}; path=/; max-age=2592000; SameSite=Lax`;
+        document.cookie = `sabeq_token=${encodeURIComponent(data.token)}; path=/; max-age=2592000; SameSite=Lax`;
+
+        showAlert('Password updated successfully! Redirecting...', 'success');
+
+        const isDev = data.isDeveloper === true ||
+                      (data.user && (data.user.role === 'developer' || data.user.isDeveloper === true || data.user.id === 'client_dev_ahmed_hussein' || (data.user.email && data.user.email.toLowerCase() === 'ahmed@sabeq.org')));
+
+        setTimeout(() => {
+          const params = new URLSearchParams(window.location.search);
+          const reqRedirect = params.get('redirect');
+          const target = reqRedirect || '/terminal';
+          window.location.href = target;
+        }, 500);
+      } catch (err) {
+        showAlert(err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-lock"></i> <span>Save Password &amp; Sign In</span>';
+      }
+    }
+
+    // --- Firebase Google Authentication ---
+    let firebaseAuthInstance = null;
+    let googleAuthProvider = null;
+
+    function getFirebaseAuth() {
+      if (firebaseAuthInstance) return firebaseAuthInstance;
+      try {
+        if (typeof firebase !== 'undefined') {
+          const cfg = window.SABEQ_FIREBASE_CONFIG || {
+            apiKey: "AIzaSyAcBc8xuoWbBNjmrPoqqJbSR4G3hNBMv4U",
+            authDomain: "sabeq-intelligence.firebaseapp.com",
+            projectId: "sabeq-intelligence",
+            storageBucket: "sabeq-intelligence.firebasestorage.app",
+            messagingSenderId: "226094508271",
+            appId: "1:226094508271:web:f44e2ae18192ce7a9e531a"
+          };
+          if (!firebase.apps.length) {
+            firebase.initializeApp(cfg);
+          }
+          firebaseAuthInstance = firebase.auth();
+          googleAuthProvider = new firebase.auth.GoogleAuthProvider();
+          googleAuthProvider.addScope('email');
+          googleAuthProvider.addScope('profile');
+          return firebaseAuthInstance;
+        }
+      } catch (err) {
+        console.error('Firebase Auth init error:', err);
+      }
+      return null;
+    }
+
+    async function ensureFirebaseAuth(timeoutMs = 4000) {
+      if (firebaseAuthInstance) return firebaseAuthInstance;
+      const start = Date.now();
+      while (typeof firebase === 'undefined' && (Date.now() - start) < timeoutMs) {
+        await new Promise(r => setTimeout(r, 100));
+      }
+      return getFirebaseAuth();
+    }
+
+    async function handleGoogleSignIn(btn) {
+      hideAlert();
+      const origHtml = btn ? btn.innerHTML : '';
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Connecting with Google...</span>';
+      }
+
+      try {
+        const auth = await ensureFirebaseAuth();
+        if (!auth) {
+          throw new Error('Google Sign-In service is initializing. Please check your internet connection or refresh and try again.');
+        }
+
+        let result;
+        try {
+          result = await auth.signInWithPopup(googleAuthProvider);
+        } catch (popErr) {
+          if (popErr.code === 'auth/popup-blocked') {
+            showAlert('Popup blocked by browser. Opening Google Sign-In redirect...', 'info');
+            await auth.signInWithRedirect(googleAuthProvider);
+            return;
+          }
+          throw popErr;
+        }
+        const user = result.user;
+        const idToken = await user.getIdToken();
+
+        if (btn) {
+          btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Authorizing session...</span>';
+        }
+
+        const res = await fetch('/api/auth/google', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            idToken,
+            email: user.email,
+            displayName: user.displayName,
+            photoUrl: user.photoURL,
+            uid: user.uid
+          })
+        });
+
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || 'Google sign-in authorization failed.');
+        }
+
+        if (data.token) {
+          localStorage.setItem('scanner_token', data.token);
+          localStorage.setItem('sabeq_token', data.token);
+          document.cookie = `scanner_token=${encodeURIComponent(data.token)}; path=/; max-age=2592000; SameSite=Lax`;
+          document.cookie = `sabeq_token=${encodeURIComponent(data.token)}; path=/; max-age=2592000; SameSite=Lax`;
+        }
+
+        showAlert(data.message || 'Signed in successfully! Redirecting...', 'success');
+        if (btn) {
+          btn.innerHTML = '<i class="fa-solid fa-circle-check"></i> <span>Success! Redirecting...</span>';
+        }
+
+        setTimeout(() => {
+          const params = new URLSearchParams(window.location.search);
+          const reqRedirect = params.get('redirect');
+          const target = reqRedirect || data.redirect || '/terminal';
+          window.location.href = target;
+        }, 500);
+      } catch (err) {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+        }
+        console.error('Google Sign-In failure:', err);
+        if (err.code === 'auth/popup-closed-by-user') {
+          showAlert('Sign-in cancelled. Please click the button to try again.', 'info');
+        } else if (err.code === 'auth/unauthorized-domain') {
+          showAlert('This domain is being authorized in Firebase. Please try again shortly.', 'error');
+        } else {
+          showAlert(err.message || 'Google authentication failed.', 'error');
+        }
+      }
+    }
+
+    // Auto-forward if already authenticated (with loop-breaker and cookie-sync)
+    window.addEventListener('DOMContentLoaded', async () => {
+      // Check for Google Auth Redirect return
+      try {
+        const auth = await ensureFirebaseAuth(2000);
+        if (auth && typeof auth.getRedirectResult === 'function') {
+          const redirectRes = await auth.getRedirectResult();
+          if (redirectRes && redirectRes.user) {
+            const user = redirectRes.user;
+            const idToken = await user.getIdToken();
+            showAlert('Authorizing Google session...', 'info');
+            const res = await fetch('/api/auth/google', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                idToken,
+                email: user.email,
+                displayName: user.displayName,
+                photoUrl: user.photoURL,
+                uid: user.uid
+              })
+            });
+            const data = await res.json();
+            if (data && data.ok && data.token) {
+              localStorage.setItem('scanner_token', data.token);
+              localStorage.setItem('sabeq_token', data.token);
+              document.cookie = `scanner_token=${encodeURIComponent(data.token)}; path=/; max-age=2592000; SameSite=Lax`;
+              document.cookie = `sabeq_token=${encodeURIComponent(data.token)}; path=/; max-age=2592000; SameSite=Lax`;
+              const params = new URLSearchParams(window.location.search);
+              const reqRedirect = params.get('redirect');
+              window.location.href = reqRedirect || data.redirect || '/terminal';
+              return;
+            }
+          }
+        }
+      } catch (err) {
+        console.warn('Google Redirect auth handler error:', err);
+      }
+
+      // Check if redirected from payment/checkout to display contextual hint
+      const urlParams = new URLSearchParams(window.location.search);
+      const redirectTarget = urlParams.get('redirect') || '';
+      if (redirectTarget.includes('payment') || redirectTarget.includes('checkout') || redirectTarget.includes('pay')) {
+        const banner = document.getElementById('checkoutNoticeBanner');
+        if (banner) {
+          banner.style.display = 'flex';
+          const txt = document.getElementById('txtCheckoutNotice');
+          if (txt) {
+            const isAr = (navigator.language || '').toLowerCase().startsWith('ar') || localStorage.getItem('sabeq_lang') === 'ar';
+            txt.innerText = isAr 
+              ? 'يرجى تسجيل الدخول أو إنشاء حساب جديد أولاً لإتمام الاشتراك وتفعيل حسابك الفوري.'
+              : 'Please sign in or create an account first to complete your subscription.';
+          }
+        }
+      }
+
+      const token = localStorage.getItem('sabeq_token') || localStorage.getItem('scanner_token');
+      if (token) {
+        // Guard against infinite redirect loops
+        const redirectCount = parseInt(sessionStorage.getItem('login_redirect_count') || '0', 10);
+        if (redirectCount >= 2) {
+          sessionStorage.removeItem('login_redirect_count');
+          localStorage.removeItem('sabeq_token');
+          localStorage.removeItem('scanner_token');
+          document.cookie = 'sabeq_token=; path=/; max-age=0; SameSite=Lax';
+          document.cookie = 'scanner_token=; path=/; max-age=0; SameSite=Lax';
+          return;
+        }
+
+        try {
+          const res = await fetch('/api/client-scanner/auth/me', {
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+          const data = await res.json();
+          if (data.ok && data.user) {
+            sessionStorage.setItem('login_redirect_count', String(redirectCount + 1));
+            // Crucial: sync cookies before navigation so server-side requireClientPage receives them
+            document.cookie = `scanner_token=${encodeURIComponent(token)}; path=/; max-age=2592000; SameSite=Lax`;
+            document.cookie = `sabeq_token=${encodeURIComponent(token)}; path=/; max-age=2592000; SameSite=Lax`;
+
+            const params = new URLSearchParams(window.location.search);
+            const reqRedirect = params.get('redirect');
+            const isDev = data.user.role === 'developer' || data.user.isDeveloper === true;
+            const target = reqRedirect || (isDev ? '/dashboard' : '/terminal');
+            window.location.href = target;
+          } else {
+            localStorage.removeItem('sabeq_token');
+            localStorage.removeItem('scanner_token');
+          }
+        } catch (_) {}
+      }
+    });
+  </script>
+</body>
+</html>
