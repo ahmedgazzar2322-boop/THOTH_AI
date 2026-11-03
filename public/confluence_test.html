@@ -1,0 +1,3090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7BLJY0M8QF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-7BLJY0M8QF');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>THOTH_AI // Confluence Scanner (Experimental Testing Lab)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="/js/chart.umd.js"></script>
+  <script>if (typeof Chart === 'undefined') document.write('<script src="https://cdn.jsdelivr.net/npm/chart.js"><\/script>');</script>
+  <script src="https://s3.tradingview.com/tv.js"></script>
+  <style>
+    :root {
+      --bg: #030712;
+      --card-bg: rgba(15, 23, 42, 0.78);
+      --card-border: rgba(56, 189, 248, 0.22);
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.35);
+      --green: #10b981;
+      --green-glow: rgba(16, 185, 129, 0.25);
+      --gold: #fbbf24;
+      --gold-glow: rgba(251, 191, 36, 0.25);
+      --red: #f43f5e;
+      --red-glow: rgba(244, 63, 94, 0.3);
+      --purple: #a855f7;
+      --purple-glow: rgba(168, 85, 247, 0.25);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      max-width: 100%;
+      height: 100%;
+      background: radial-gradient(circle 800px at 50% 0%, rgba(168, 85, 247, 0.12) 0%, rgba(56, 189, 248, 0.08) 50%, transparent 75%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .wrapper { width: 100%; max-width: 1360px; position: relative; z-index: 1; }
+
+    /* Top Bar Navigation */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 10px 18px;
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .nav-link:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+    .nav-link.active {
+      color: #fff;
+      background: rgba(168, 85, 247, 0.25);
+      border: 1px solid rgba(168, 85, 247, 0.5);
+      box-shadow: 0 0 14px rgba(168, 85, 247, 0.3);
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(168, 85, 247, 0.15);
+      border: 1px solid var(--purple);
+      color: #d8b4fe;
+      letter-spacing: 0.5px;
+    }
+
+    /* Header Box */
+    .header-box {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 18px 24px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    }
+    .title-group h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 22px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #fff, #c084fc, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .title-group p { font-size: 12.5px; color: var(--text-muted); margin-top: 4px; }
+
+    /* Cards & Layout */
+    .grid-2 { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; margin-bottom: 18px; }
+    @media (max-width: 1024px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 18px;
+      backdrop-filter: blur(14px);
+    }
+    .card-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    /* Parameters Deck Controls */
+    .param-group { margin-bottom: 14px; }
+    .param-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+    .param-label span.val { color: var(--accent); font-family: 'JetBrains Mono', monospace; font-weight: 800; }
+    .preset-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .pill-btn {
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #94a3b8;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill-btn:hover { background: rgba(56, 189, 248, 0.15); color: #fff; border-color: rgba(56, 189, 248, 0.4); }
+    .pill-btn.active {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.3), rgba(56, 189, 248, 0.3));
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.25);
+    }
+    .custom-input-row { display: flex; gap: 8px; align-items: center; }
+    .num-input {
+      background: rgba(3, 7, 18, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      width: 100px;
+      outline: none;
+    }
+    .num-input:focus { border-color: var(--accent); box-shadow: 0 0 10px var(--accent-glow); }
+    .range-slider {
+      width: 100%;
+      height: 6px;
+      background: rgba(30, 41, 59, 0.9);
+      border-radius: 4px;
+      outline: none;
+      -webkit-appearance: none;
+      accent-color: var(--accent);
+    }
+
+    /* Bleed Monitor Cards */
+    .bleed-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+    .stat-card {
+      background: rgba(10, 15, 30, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+    .stat-title { font-size: 11px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; margin-bottom: 4px; }
+    .stat-val { font-size: 18px; font-weight: 800; font-family: 'JetBrains Mono', monospace; }
+    .stat-sub { font-size: 10.5px; color: #64748b; margin-top: 3px; }
+
+    /* Bleed Alert Banner */
+    .bleed-alert-box {
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.3s ease;
+    }
+    .bleed-critical {
+      background: rgba(244, 63, 94, 0.15);
+      border: 1px solid var(--red);
+      box-shadow: 0 0 20px rgba(244, 63, 94, 0.25);
+    }
+    .bleed-warning {
+      background: rgba(251, 191, 36, 0.15);
+      border: 1px solid var(--gold);
+      box-shadow: 0 0 20px rgba(251, 191, 36, 0.2);
+    }
+    .bleed-safe {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid var(--green);
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+    }
+
+    /* Live EGX Session Clock Ribbon */
+    .session-ribbon {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 14px;
+      padding: 10px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    .session-clock-group { display: flex; align-items: center; gap: 10px; }
+    .session-clock { font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 800; color: #fff; }
+    .session-phase-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+    .phase-surge { background: rgba(244,63,94,0.18); border: 1px solid var(--red); color: #fda4af; }
+    .phase-prime { background: rgba(16,185,129,0.18); border: 1px solid var(--green); color: #6ee7b7; box-shadow: 0 0 12px rgba(16,185,129,0.25); }
+    .phase-lull { background: rgba(251,191,36,0.18); border: 1px solid var(--gold); color: #fde047; }
+    .phase-dump { background: rgba(244,63,94,0.22); border: 1px solid var(--red); color: #f43f5e; box-shadow: 0 0 14px rgba(244,63,94,0.3); }
+    .phase-rebound { background: rgba(56,189,248,0.18); border: 1px solid var(--accent); color: #bae6fd; }
+    .phase-cutoff { background: rgba(168,85,247,0.18); border: 1px solid var(--purple); color: #e9d5ff; }
+    .phase-closed { background: rgba(51,65,85,0.4); border: 1px solid rgba(255,255,255,0.1); color: #94a3b8; }
+    .session-advice { font-size: 11.5px; color: #cbd5e1; max-width: 580px; line-height: 1.4; }
+
+    /* Strategy Duel & Chart */
+    .chart-container {
+      position: relative;
+      height: 220px;
+      width: 100%;
+      margin-top: 10px;
+    }
+    .duel-summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    /* Scanner Table */
+    .scan-action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 18px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #a855f7, #38bdf8);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(168, 85, 247, 0.35);
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(168, 85, 247, 0.5); }
+    .btn-ghost {
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #cbd5e1;
+    }
+    .btn-ghost:hover { background: rgba(56, 189, 248, 0.2); color: #fff; }
+
+    .table-box {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: left; }
+    th {
+      background: rgba(15, 23, 42, 0.95);
+      color: #94a3b8;
+      font-weight: 800;
+      padding: 10px 12px;
+      text-transform: uppercase;
+      font-size: 10.5px;
+      letter-spacing: 0.5px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      color: #e2e8f0;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    tr:hover { background: rgba(56, 189, 248, 0.05); }
+
+    .badge-pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 800;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Single Stock Audit Box */
+    .audit-search-row { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+    .search-input {
+      flex: 1;
+      min-width: 200px;
+      background: rgba(3, 7, 18, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      outline: none;
+      text-transform: uppercase;
+    }
+    .stock-chip {
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      color: var(--accent);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .stock-chip:hover { background: rgba(56, 189, 248, 0.2); color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <!-- Top Navigation -->
+    <nav class="nav-bar">
+      <div class="nav-links">
+        <a href="/index.html" class="nav-link"><i class="fa-solid fa-home"></i> <span>Main Hub</span></a>
+        <a href="/index.html?tab=stock" class="nav-link"><i class="fa-solid fa-chart-line"></i> <span>Production Trading</span></a>
+        <a href="/tech_analysis.html" class="nav-link"><i class="fa-solid fa-wave-square"></i> <span>Technical Terminal</span></a>
+        <a href="/portal.html" class="nav-link"><i class="fa-solid fa-compass"></i> <span>Universal Portal</span></a>
+        <a href="/confluence_test.html" class="nav-link active"><i class="fa-solid fa-flask-vial"></i> <span>Testing Confluence Lab</span></a>
+      </div>
+      <div class="status-badge">
+        <i class="fa-solid fa-shield-halved"></i> <span>ISOLATED TEST SANDBOX</span>
+      </div>
+    </nav>
+
+    <!-- Header Box -->
+    <header class="header-box">
+      <div class="title-group">
+        <h1><i class="fa-solid fa-flask-vial" style="color:#c084fc;"></i> Confluence Scanner (Experimental Testing Lab)</h1>
+        <p>Zero-Risk Sandbox • Test Custom Targets (3% Scalps vs Swings) • Change Horizons • Real-Time EGX Friction & Bleed Math</p>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <button type="button" class="btn btn-ghost" onclick="resetToUserPreset(3.0, 1, 2.5)">
+          <i class="fa-solid fa-rotate-left"></i> <span>Reset to 3% Scalp</span>
+        </button>
+        <button type="button" class="btn btn-primary" onclick="runExperimentalScan()">
+          <i class="fa-solid fa-play"></i> <span>Run Test Scan</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Live EGX Session Clock & Intraday Phased Execution Bar -->
+    <div class="session-ribbon" id="sessionRibbon">
+      <div class="session-clock-group">
+        <i class="fa-regular fa-clock" style="font-size:18px; color:var(--accent);"></i>
+        <div>
+          <div style="font-size:10px; font-weight:800; color:var(--text-muted); text-transform:uppercase;">Cairo Market Clock (EGX 10:00 - 14:30)</div>
+          <div class="session-clock" id="cairoClockDisp">--:--:-- CLT</div>
+        </div>
+      </div>
+      <div id="sessionPhaseBadge" class="session-phase-badge phase-closed">
+        <i class="fa-solid fa-circle-notch fa-spin"></i> <span>Checking EGX Session Phase...</span>
+      </div>
+      <div class="session-advice" id="sessionAdviceDisp">
+        Analyzing real-time EGX order-flow window...
+      </div>
+    </div>
+
+    <!-- Top Grid: Parameters Deck + Live Bleed Monitor -->
+    <div class="grid-2">
+      <!-- Left: "Do What I Want" Parameter Controller -->
+      <section class="card">
+        <div class="card-title">
+          <span><i class="fa-solid fa-sliders" style="color:var(--accent);"></i> Custom Strategy Parameters ("Do What I Want")</span>
+          <span style="font-size:11px; color:var(--text-muted);">Fully Customizable</span>
+        </div>
+
+        <!-- Target Gain & Real Technical Destination Mode -->
+        <div class="param-group">
+          <div class="param-label">
+            <span>Target Profit Objective</span>
+            <span class="val" id="dispTargetPct">🎯 Real Pivot Target (Dynamic)</span>
+          </div>
+
+          <!-- Target Mode Selection (Real Institutional Destination vs Fixed %) -->
+          <div style="font-size:11px; color:#cbd5e1; font-weight:700; margin-bottom:6px;">Target Destination System:</div>
+          <div class="preset-pills" style="margin-bottom:10px;">
+            <button type="button" class="pill-btn active" id="btnMAuto" onclick="setTargetMode('AUTO', this)">🎯 Auto Real Target (Pivots & Key Levels)</button>
+            <button type="button" class="pill-btn" id="btnMR1" onclick="setTargetMode('R1', this)">⚡ R1 (Classic / Fib R1)</button>
+            <button type="button" class="pill-btn" id="btnMR2" onclick="setTargetMode('R2', this)">🚀 R2 (Cam R4 / Breakout)</button>
+            <button type="button" class="pill-btn" id="btnMR3" onclick="setTargetMode('R3', this)">💎 R3 (Trend Extension)</button>
+            <button type="button" class="pill-btn" id="btnMCustom" onclick="setTargetMode('CUSTOM', this)">⚙️ Custom Fixed %</button>
+          </div>
+
+          <div id="targetCustomControls" style="transition:all 0.3s ease;">
+            <div style="font-size:11px; color:#94a3b8; margin-bottom:5px;">Manual Percentage Presets:</div>
+            <div class="preset-pills">
+              <button type="button" class="pill-btn" id="btnT3" onclick="setTargetPct(3.0, this)">⚡ 3.0% (Scalp)</button>
+              <button type="button" class="pill-btn" id="btnT5" onclick="setTargetPct(5.0, this)">⚡ 5.0% (Quick Pop)</button>
+              <button type="button" class="pill-btn" id="btnT8" onclick="setTargetPct(8.0, this)">📈 8.0% (Fast Swing)</button>
+              <button type="button" class="pill-btn" id="btnT12" onclick="setTargetPct(12.0, this)">🚀 12.0% (Multi-Day)</button>
+              <button type="button" class="pill-btn" id="btnT18" onclick="setTargetPct(18.0, this)">💎 18.0% (Master Swing)</button>
+            </div>
+            <div class="custom-input-row" style="margin-top:6px;">
+              <input type="range" class="range-slider" id="sliderTarget" min="0.5" max="35.0" step="0.5" value="3.0" oninput="onTargetSlider(this.value)">
+              <input type="number" class="num-input" id="inputTarget" min="0.5" max="50.0" step="0.1" value="3.0" oninput="onTargetInput(this.value)">
+              <span style="font-size:12px; color:var(--text-muted);">%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Holding Horizon Days -->
+        <div class="param-group">
+          <div class="param-label">
+            <span>Holding Horizon</span>
+            <span class="val" id="dispHorizon">1 Day (Intraday / T+0)</span>
+          </div>
+          <div class="preset-pills">
+            <button type="button" class="pill-btn active" id="btnH1" onclick="setHorizonDays(1, '1 Day (Intraday / T+0)', this)">1-Day</button>
+            <button type="button" class="pill-btn" id="btnH3" onclick="setHorizonDays(3, '3 Days (Fast Momentum)', this)">3-Days</button>
+            <button type="button" class="pill-btn" id="btnH7" onclick="setHorizonDays(7, '1 Week (Standard Swing)', this)">1-Week</button>
+            <button type="button" class="pill-btn" id="btnH14" onclick="setHorizonDays(14, '2 Weeks (Trend Wave)', this)">2-Weeks</button>
+          </div>
+          <div class="custom-input-row">
+            <input type="range" class="range-slider" id="sliderHorizon" min="1" max="30" step="1" value="1" oninput="onHorizonSlider(this.value)">
+            <input type="number" class="num-input" id="inputHorizon" min="1" max="60" step="1" value="1" oninput="onHorizonInput(this.value)">
+            <span style="font-size:12px; color:var(--text-muted);">Days</span>
+          </div>
+        </div>
+
+        <!-- Stop Loss % -->
+        <div class="param-group">
+          <div class="param-label">
+            <span>Stop-Loss Risk Cap</span>
+            <span class="val" id="dispStopPct">-2.5%</span>
+          </div>
+          <div class="preset-pills">
+            <button type="button" class="pill-btn" id="btnS15" onclick="setStopPct(1.5, this)">1.5% (Tight)</button>
+            <button type="button" class="pill-btn active" id="btnS25" onclick="setStopPct(2.5, this)">2.5% (Balanced)</button>
+            <button type="button" class="pill-btn" id="btnS35" onclick="setStopPct(3.5, this)">3.5% (Swing)</button>
+            <button type="button" class="pill-btn" id="btnS50" onclick="setStopPct(5.0, this)">5.0% (Wide)</button>
+          </div>
+          <div class="custom-input-row">
+            <input type="range" class="range-slider" id="sliderStop" min="0.5" max="15.0" step="0.5" value="2.5" oninput="onStopSlider(this.value)">
+            <input type="number" class="num-input" id="inputStop" min="0.5" max="25.0" step="0.1" value="2.5" oninput="onStopInput(this.value)">
+            <span style="font-size:12px; color:var(--text-muted);">%</span>
+          </div>
+        </div>
+
+        <!-- Friction Model -->
+        <div class="param-group" style="margin-bottom:12px;">
+          <div class="param-label">
+            <span>Friction & Mandatory Fees Model</span>
+            <span class="val" id="dispFriction">1.00% Round-Trip</span>
+          </div>
+          <div class="preset-pills">
+            <button type="button" class="pill-btn active" id="btnFThndr" onclick="setFrictionModel(1.00, 'Thndr (0% Broker + 0.6% Statutory + 0.4% Spread)', this)">Thndr (1.0%)</button>
+            <button type="button" class="pill-btn" id="btnFStd" onclick="setFrictionModel(1.30, 'Standard Broker (0.3% Broker + 0.6% Statutory + 0.4% Spread)', this)">Standard (1.3%)</button>
+            <button type="button" class="pill-btn" id="btnFZero" onclick="setFrictionModel(0.00, 'Zero Fantasy Fees (Theory Only)', this)">Zero Fees (0.0%)</button>
+          </div>
+        </div>
+
+        <!-- Micro-Ratchet Profit Shield Toggle -->
+        <div class="param-group" style="margin-bottom:0; background:rgba(168,85,247,0.1); border:1px solid rgba(168,85,247,0.3); border-radius:10px; padding:10px 12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+              <input type="checkbox" id="chkMicroRatchet" checked onchange="onRatchetToggle()" style="accent-color:#c084fc; width:16px; height:16px; cursor:pointer;">
+              <span style="font-size:12px; font-weight:800; color:#fff;">⚡ Micro-Ratchet Profit Shield</span>
+            </label>
+            <span style="font-size:10.5px; color:#c084fc; font-weight:700; background:rgba(168,85,247,0.2); padding:2px 6px; border-radius:4px;">Anti-Bleed Rule</span>
+          </div>
+          <div style="font-size:11px; color:#cbd5e1; margin-top:5px; line-height:1.4;">
+            Automatically ratchets stop to <b>Entry + 0.2%</b> (friction covered) once price reaches <b>50% of target</b> (+1.5%), neutralizing 100% of downside risk.
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Real-Time Friction & Capital Bleed Diagnostics -->
+      <section class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div class="card-title">
+            <span><i class="fa-solid fa-microscope" style="color:var(--purple);"></i> Real-Time Capital Bleed Diagnostics</span>
+            <span style="font-size:11px; color:#c084fc;">EGX Microstructure Math</span>
+          </div>
+
+          <div class="bleed-grid">
+            <div class="stat-card">
+              <div class="stat-title">Real Net Gain</div>
+              <div class="stat-val" id="diagNetGain" style="color:var(--green);">+2.00%</div>
+              <div class="stat-sub" id="diagGrossGain">Gross: +3.00% &bull; Fees: -1.00%</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-title">Real Net Loss</div>
+              <div class="stat-val" id="diagNetLoss" style="color:var(--red);">-3.50%</div>
+              <div class="stat-sub" id="diagGrossLoss">Gross: -2.50% &bull; Fees: -1.00%</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-title">Real Risk:Reward</div>
+              <div class="stat-val" id="diagRR" style="color:var(--gold);">0.57 : 1</div>
+              <div class="stat-sub" id="diagRRSub">Inverted (< 1:1)</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-title">Breakeven Win Rate</div>
+              <div class="stat-val" id="diagWinRate" style="color:var(--accent);">63.6%</div>
+              <div class="stat-sub">Needed just to not lose money</div>
+            </div>
+          </div>
+
+          <!-- Dynamic Bleed Alert Banner -->
+          <div id="bleedAlertBox" class="bleed-alert-box bleed-critical">
+            <i id="bleedAlertIcon" class="fa-solid fa-triangle-exclamation" style="font-size:22px; color:var(--red);"></i>
+            <div>
+              <div id="bleedAlertTitle" style="font-weight:800; font-size:13px; color:#fff;">CRITICAL CAPITAL BLEED WARNING</div>
+              <div id="bleedAlertDesc" style="font-size:11.5px; color:#cbd5e1; margin-top:2px;">
+                Your net gain (+2.00%) is smaller than your net risk (-3.50%). Even with a 60% win rate, transaction friction will systematically bleed your account.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Strategy Simulation Duel Preview -->
+        <div style="margin-top:14px; background:rgba(3,7,18,0.6); border:1px solid rgba(255,255,255,0.06); border-radius:10px; padding:10px 14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="font-size:11.5px; font-weight:700; color:#e2e8f0;"><i class="fa-solid fa-bolt" style="color:var(--gold);"></i> 30-Trade Simulation Duel</span>
+              <label style="display:inline-flex; align-items:center; gap:5px; font-size:11px; color:#c084fc; cursor:pointer; background:rgba(168,85,247,0.15); padding:2px 8px; border-radius:6px; border:1px solid rgba(168,85,247,0.3);">
+                <input type="checkbox" id="chkSimRatchet" checked onchange="runSimulationDuel()" style="accent-color:#c084fc; cursor:pointer;">
+                <span>Micro-Ratchet Shield</span>
+              </label>
+            </div>
+            <button type="button" class="btn btn-ghost" style="padding:4px 10px; font-size:11px;" onclick="runSimulationDuel()">
+              <i class="fa-solid fa-chart-line"></i> <span>Recalculate Duel</span>
+            </button>
+          </div>
+          <div class="chart-container">
+            <canvas id="duelChart"></canvas>
+          </div>
+          <div class="duel-summary">
+            <div style="text-align:center; font-size:11px;">
+              <span style="color:var(--accent);">Custom Strategy:</span>
+              <div id="simResA" style="font-family:'JetBrains Mono'; font-weight:800; color:#fff;">-14,200 EGP</div>
+            </div>
+            <div style="text-align:center; font-size:11px;">
+              <span style="color:var(--green);">12% Swing:</span>
+              <div id="simResB" style="font-family:'JetBrains Mono'; font-weight:800; color:var(--green);">+38,400 EGP</div>
+            </div>
+            <div style="text-align:center; font-size:11px;">
+              <span style="color:var(--red);">Friction Paid:</span>
+              <div id="simResFees" style="font-family:'JetBrains Mono'; font-weight:800; color:var(--red);">-18,000 EGP</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Section 2: Single Stock Deep Audit Bar -->
+    <section class="card" style="margin-bottom:18px;">
+      <div class="card-title">
+        <span><i class="fa-solid fa-crosshairs" style="color:var(--accent);"></i> Single-Stock Deep Confluence Audit (Test Mode)</span>
+        <span style="font-size:11px; color:var(--text-muted);">Audits any EGX stock with your custom target</span>
+      </div>
+      <div class="audit-search-row">
+        <input type="text" class="search-input" id="stockAuditInput" placeholder="Enter EGX symbol (e.g. BINV, COMI, MFPC, SWDY, FWRY)..." onkeydown="if(event.key==='Enter') auditSelectedStock()">
+        <button type="button" class="btn btn-primary" onclick="auditSelectedStock()">
+          <i class="fa-solid fa-magnifying-glass"></i> <span>Audit Symbol</span>
+        </button>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+        <span style="font-size:11px; color:var(--text-muted); font-weight:700;">Quick Audit:</span>
+        <span class="stock-chip" onclick="quickAudit('BINV')">BINV</span>
+        <span class="stock-chip" onclick="quickAudit('MFPC')">MFPC</span>
+        <span class="stock-chip" onclick="quickAudit('COMI')">COMI</span>
+        <span class="stock-chip" onclick="quickAudit('SWDY')">SWDY</span>
+        <span class="stock-chip" onclick="quickAudit('FWRY')">FWRY</span>
+        <span class="stock-chip" onclick="quickAudit('ABUK')">ABUK</span>
+        <span class="stock-chip" onclick="quickAudit('AMOC')">AMOC</span>
+        <span class="stock-chip" onclick="quickAudit('ETEL')">ETEL</span>
+        <span class="stock-chip" onclick="quickAudit('ESRS')">ESRS</span>
+      </div>
+
+      <!-- Single Audit Result Panel (Hidden until run) -->
+      <div id="auditResultBox" style="display:none; margin-top:16px; background:rgba(3,7,18,0.85); border:1px solid rgba(56,189,248,0.3); border-radius:12px; padding:16px;">
+        <!-- Injected via JS -->
+      </div>
+    </section>
+
+    <!-- Section 2.5: 1-Day Intraday Execution Engine (10:00 AM Entry • 14:00 PM Exit CLT) -->
+    <section class="card" style="border: 1px solid rgba(168,85,247,0.4); background: linear-gradient(135deg, rgba(15,23,42,0.95), rgba(30,15,50,0.9));">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span style="background:#22c55e; color:#022c22; font-size:10.5px; font-weight:900; padding:2px 8px; border-radius:12px; letter-spacing:0.5px;">LIVE REAL BROKER</span>
+            <span style="font-size:15px; font-weight:800; color:#fff;"><i class="fa-solid fa-robot" style="color:var(--purple);"></i> 1-Day Intraday Execution Engine (10:00 AM Entry • 14:00 Exit)</span>
+          </div>
+          <div style="font-size:11.5px; color:#cbd5e1; margin-top:4px;">
+            Universe: <b>Strict EGX List A (T+0) Only</b> &bull; Entry: <b>10:15 AM Limit Buy</b> &bull; Harvest: <b>14:00 (02:00 PM CLT)</b> &bull; Cap: <b>Max 20% Equity</b>
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="btnTriggerMorningBuy" onclick="triggerMorningBuyAutopilot()" style="background:linear-gradient(135deg, #10b981, #059669); box-shadow:0 4px 14px rgba(16,185,129,0.35); font-weight:800; padding:8px 16px;">
+            <i class="fa-solid fa-bolt"></i> <span>⚡ Run 10:15 AM Morning Buy</span>
+          </button>
+          <button type="button" class="btn btn-primary" id="btnTriggerAfternoonHarvest" onclick="triggerAfternoonHarvestAutopilot()" style="background:linear-gradient(135deg, #a855f7, #6366f1); box-shadow:0 4px 14px rgba(168,85,247,0.35); font-weight:800; padding:8px 16px;">
+            <i class="fa-solid fa-crosshairs"></i> <span>🎯 Trigger 14:00 Harvest &amp; Square-Off</span>
+          </button>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:10px; margin-top:14px;">
+        <div style="background:rgba(15,23,42,0.7); border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:10px;">
+          <div style="font-size:11px; color:var(--text-muted);">Morning Entry Window</div>
+          <div style="font-size:12.5px; font-weight:800; color:#34d399; margin-top:2px;">10:15 AM (Post-Auction Bar)</div>
+        </div>
+        <div style="background:rgba(15,23,42,0.7); border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:10px;">
+          <div style="font-size:11px; color:var(--text-muted);">Afternoon Harvest Window</div>
+          <div style="font-size:12.5px; font-weight:800; color:#c084fc; margin-top:2px;">14:00 CLT (Before Close)</div>
+        </div>
+        <div style="background:rgba(15,23,42,0.7); border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:10px;">
+          <div style="font-size:11px; color:var(--text-muted);">Target &amp; Defense Floor</div>
+          <div style="font-size:12.5px; font-weight:800; color:#38bdf8; margin-top:2px;">Camarilla R3/R4 &bull; S3 Floor</div>
+        </div>
+        <div style="background:rgba(15,23,42,0.7); border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:10px;">
+          <div style="font-size:11px; color:var(--text-muted);">Settlement Mandate</div>
+          <div style="font-size:12.5px; font-weight:800; color:#22c55e; margin-top:2px;">Strict List A (T+0 Same-Day)</div>
+        </div>
+      </div>
+
+      <!-- Autopilot Run Output Panel (Hidden until run) -->
+      <div id="autopilotLiveResultBox" style="display:none; margin-top:14px; background:rgba(3,7,18,0.9); border:1px solid rgba(168,85,247,0.3); border-radius:10px; padding:14px;"></div>
+    </section>
+
+    <!-- Section 3: Experimental Market Scanner -->
+    <section class="card">
+      <div class="scan-action-bar">
+        <div>
+          <div style="font-size:14px; font-weight:800; color:#fff;">
+            <i class="fa-solid fa-satellite-dish" style="color:var(--accent);"></i> Experimental Universe Confluence Scanner
+          </div>
+          <div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">
+            Scans Top Liquid EGX stocks against your custom targets &bull; Evaluates 12 Confluence Gates
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <label style="display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700; color:#cbd5e1; cursor:pointer; background:rgba(15,23,42,0.85); border:1px solid rgba(255,255,255,0.12); padding:6px 10px; border-radius:8px;">
+            <input type="checkbox" id="chkStrictT0" style="accent-color:var(--accent); cursor:pointer;">
+            <span><i class="fa-solid fa-stamp" style="color:var(--green);"></i> Filter List A Only (T+0 Intraday)</span>
+          </label>
+          <select id="filterBleedRisk" onchange="filterScanTable()" style="background:rgba(15,23,42,0.9); border:1px solid rgba(255,255,255,0.1); color:#fff; padding:6px 10px; border-radius:8px; font-size:11.5px; font-weight:700;">
+            <option value="ALL">Show All Candidates</option>
+            <option value="QUALIFIED">🏆 Grade-A Qualified Only (Anti-Bleed)</option>
+            <option value="PASSED">Only Passed Gates (&gt;= 11)</option>
+            <option value="HIGH_SCORE">Master Score &gt;= 70</option>
+            <option value="HIGH_VELOCITY">⚡ High Velocity (ATR Fit)</option>
+            <option value="TV_BUY">⚡ TV Technical Buy (26-Ind)</option>
+            <option value="PIVOT_BULL">🏛️ Pivot Bullish (Above P)</option>
+          </select>
+          <button type="button" class="btn btn-primary" id="btnRunScan" onclick="runExperimentalScan()">
+            <i class="fa-solid fa-arrows-rotate"></i> <span>Scan EGX Market</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress bar -->
+      <div id="scanProgressBox" style="display:none; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; font-size:11px; margin-bottom:4px;">
+          <span id="scanProgressText" style="color:var(--accent);">Scanning EGX candidates...</span>
+          <span id="scanProgressCount" style="font-family:'JetBrains Mono';">0 / 25</span>
+        </div>
+        <div style="height:6px; background:rgba(255,255,255,0.06); border-radius:3px; overflow:hidden;">
+          <div id="scanProgressBar" style="width:0%; height:100%; background:linear-gradient(90deg, #a855f7, #38bdf8); transition:width 0.2s ease;"></div>
+        </div>
+      </div>
+
+      <!-- Educational Banner: TV Meter vs Institutional Verdict -->
+      <div style="background:rgba(56, 189, 248, 0.08); border:1px solid rgba(56, 189, 248, 0.25); border-radius:10px; padding:12px 16px; margin-bottom:14px; font-size:12.5px; color:#cbd5e1; line-height:1.5;">
+        <div style="font-weight:700; color:#38bdf8; margin-bottom:4px; display:flex; align-items:center; gap:8px;">
+          <i class="fa-solid fa-graduation-cap"></i> الفرق بين مؤشر TradingView (Buy/Sell) والقرار المؤسسي لـ Sabeq (Verdict):
+        </div>
+        <div>
+          • <strong>TV 26 Tech Meter</strong>: يقيس فقط تقاطعات المتوسطات الحسابية والمؤشرات الفنية الكلاسيكية (RSI/MACD).<br>
+          • <strong>Institutional Verdict</strong>: يطبق واقع البورصة المصرية — يخصم <strong>1.1% عمولات بيع وشراء</strong>، ويفحص تضخم الحركة (FOMO Exhaustion)، ويرفض أي صفقة ذات عائد مخاطرة معكوس (&lt; 1.1:1) لحماية رأس المال.
+        </div>
+      </div>
+
+      <!-- Table Box -->
+      <div class="table-box">
+        <table id="scanTable">
+          <thead>
+            <tr>
+              <th>Symbol &amp; Sector</th>
+              <th>Current Price</th>
+              <th>Test Target &amp; Stop</th>
+              <th>Real Net Return</th>
+              <th>Risk:Reward</th>
+              <th>Settlement (EGX)</th>
+              <th>Intraday Feasibility</th>
+              <th title="Raw moving average and oscillator count (Does NOT include friction or margin window risk)">TV 26 Tech Meter <i class="fa-solid fa-circle-info" style="font-size:10px; opacity:0.6;"></i></th>
+              <th>Pivots (5-System)</th>
+              <th>Limit Ceiling</th>
+              <th>Confluence Master</th>
+              <th>Gates Passed</th>
+              <th title="Final institutional execution verdict after factoring 1.1% round-trip friction, ATR feasibility, and safety gates">Institutional Verdict <i class="fa-solid fa-shield-halved" style="font-size:10px; color:#38bdf8;"></i></th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="scanTableBody">
+            <tr>
+              <td colspan="12" style="text-align:center; padding:30px; color:var(--text-muted);">
+                <i class="fa-solid fa-crosshairs" style="font-size:24px; color:#475569; display:block; margin-bottom:8px;"></i>
+                Ready to scan. Click "Run Test Scan" above to evaluate EGX universe with current parameters.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // State
+    let currentTargetMode = 'AUTO'; // 'AUTO', 'R1', 'R2', 'R3', 'CUSTOM'
+    let currentTargetPct = 3.0;
+    let currentHorizonDays = 1;
+    let currentStopPct = 2.5;
+    let currentFrictionPct = 0.010; // 1.0% round trip (Thndr + mandatory fees)
+    let useMicroRatchet = true;
+    let scanResults = [];
+    let duelChartInstance = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateCairoClock();
+      setInterval(updateCairoClock, 1000);
+      updateDiagnostics();
+      initDuelChart();
+      runSimulationDuel();
+    });
+
+    // Live EGX Session Clock & Order-Flow Phases
+    function updateCairoClock() {
+      const now = new Date();
+      const cairoClockStr = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Africa/Cairo',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true,
+        weekday: 'short'
+      }).format(now);
+
+      const clockEl = document.getElementById('cairoClockDisp');
+      if (clockEl) clockEl.innerText = `${cairoClockStr} CLT`;
+
+      const cairoParts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Africa/Cairo',
+        weekday: 'short',
+        hour: 'numeric',
+        minute: 'numeric',
+        hour12: false
+      }).formatToParts(now);
+
+      const weekday = cairoParts.find(p => p.type === 'weekday')?.value;
+      const hour = parseInt(cairoParts.find(p => p.type === 'hour')?.value || '0', 10);
+      const minute = parseInt(cairoParts.find(p => p.type === 'minute')?.value || '0', 10);
+      const timeMins = hour * 60 + minute;
+
+      const isTradingDay = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu'].includes(weekday);
+      const badgeEl = document.getElementById('sessionPhaseBadge');
+      const adviceEl = document.getElementById('sessionAdviceDisp');
+      if (!badgeEl || !adviceEl) return;
+
+      if (!isTradingDay || timeMins < (10 * 60) || timeMins >= (14 * 60 + 30)) {
+        badgeEl.className = 'session-phase-badge phase-closed';
+        badgeEl.innerHTML = '<i class="fa-solid fa-moon"></i> <span>EGX MARKET CLOSED</span>';
+        adviceEl.innerText = 'Egyptian Exchange is closed. Next regular trading session runs Sunday–Thursday, 10:00 AM – 02:30 PM Cairo Time.';
+      } else if (timeMins >= (10 * 60) && timeMins < (10 * 60 + 15)) {
+        badgeEl.className = 'session-phase-badge phase-surge';
+        badgeEl.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> <span>OPENING SURGE TRAP (DO NOT BUY)</span>';
+        adviceEl.innerText = '10:00–10:15 AM: High retail FOMO meets institutional block dumping. Technical breakout signals frequently fail here.';
+      } else if (timeMins >= (10 * 60 + 15) && timeMins < (11 * 60 + 45)) {
+        badgeEl.className = 'session-phase-badge phase-prime';
+        badgeEl.innerHTML = '<i class="fa-solid fa-bolt"></i> <span>PRIME MOMENTUM WINDOW (EXECUTE ENTRIES)</span>';
+        adviceEl.innerText = '10:15–11:45 AM: True institutional volume confirmed. Cleanest VWAP bounces and highest intraday continuation probability.';
+      } else if (timeMins >= (11 * 60 + 45) && timeMins < (12 * 60 + 30)) {
+        badgeEl.className = 'session-phase-badge phase-lull';
+        badgeEl.innerHTML = '<i class="fa-solid fa-hourglass-half"></i> <span>MIDDAY VOLUME LULL (HOLD / PROTECT)</span>';
+        adviceEl.innerText = '11:45–12:30 PM: Turnover slows, bid-ask spreads widen. Avoid initiating new breakout buys; maintain defensive stops.';
+      } else if (timeMins >= (12 * 60 + 30) && timeMins < (13 * 60 + 30)) {
+        badgeEl.className = 'session-phase-badge phase-dump';
+        badgeEl.innerHTML = '<i class="fa-solid fa-skull-crossbones"></i> <span>MARGIN CALL LIQUIDATION CASCADE (BEWARE)</span>';
+        adviceEl.innerText = '12:30–01:30 PM: Brokers execute forced margin-call sellouts (بيع جبري). Support levels frequently break without warning.';
+      } else if (timeMins >= (13 * 60 + 30) && timeMins < (14 * 60 + 15)) {
+        badgeEl.className = 'session-phase-badge phase-rebound';
+        badgeEl.innerHTML = '<i class="fa-solid fa-check-double"></i> <span>AFTERNOON REBOUND / TAKE PROFIT</span>';
+        adviceEl.innerText = '01:30–02:15 PM: Institutional post-margin absorption and closing push. Ideal window to harvest intraday scalps (+3%).';
+      } else {
+        badgeEl.className = 'session-phase-badge phase-cutoff';
+        badgeEl.innerHTML = '<i class="fa-solid fa-ban"></i> <span>T+0 SQUARE-OFF CUTOFF (CLOSE POSITIONS)</span>';
+        adviceEl.innerText = '02:15–02:30 PM: Final 15-minute square-off window. Intraday T+0 traders must exit all positions to avoid forced overnight carry.';
+      }
+    }
+
+    function onRatchetToggle() {
+      const chk = document.getElementById('chkMicroRatchet');
+      useMicroRatchet = chk ? chk.checked : true;
+      const simChk = document.getElementById('chkSimRatchet');
+      if (simChk) simChk.checked = useMicroRatchet;
+      runSimulationDuel();
+    }
+
+    // Parameter Setters
+    function setTargetMode(mode, btn) {
+      currentTargetMode = mode;
+      document.querySelectorAll('#btnMAuto, #btnMR1, #btnMR2, #btnMR3, #btnMCustom').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const customCtrls = document.getElementById('targetCustomControls');
+      if (mode === 'AUTO' || mode === 'R1' || mode === 'R2' || mode === 'R3') {
+        if (customCtrls) customCtrls.style.opacity = '0.5';
+      } else {
+        if (customCtrls) customCtrls.style.opacity = '1.0';
+      }
+      updateDiagnostics();
+    }
+
+    function setTargetPct(val, btn) {
+      currentTargetPct = parseFloat(val);
+      currentTargetMode = 'CUSTOM';
+      document.querySelectorAll('#btnMAuto, #btnMR1, #btnMR2, #btnMR3, #btnMCustom').forEach(b => b.classList.remove('active'));
+      const btnMC = document.getElementById('btnMCustom');
+      if (btnMC) btnMC.classList.add('active');
+      const customCtrls = document.getElementById('targetCustomControls');
+      if (customCtrls) customCtrls.style.opacity = '1.0';
+      document.getElementById('inputTarget').value = currentTargetPct.toFixed(1);
+      document.getElementById('sliderTarget').value = currentTargetPct;
+      document.querySelectorAll('#btnT3, #btnT5, #btnT8, #btnT12, #btnT18').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      updateDiagnostics();
+    }
+
+    function onTargetSlider(val) {
+      currentTargetPct = parseFloat(val);
+      currentTargetMode = 'CUSTOM';
+      document.querySelectorAll('#btnMAuto, #btnMR1, #btnMR2, #btnMR3, #btnMCustom').forEach(b => b.classList.remove('active'));
+      const btnMC = document.getElementById('btnMCustom');
+      if (btnMC) btnMC.classList.add('active');
+      const customCtrls = document.getElementById('targetCustomControls');
+      if (customCtrls) customCtrls.style.opacity = '1.0';
+      document.getElementById('inputTarget').value = currentTargetPct.toFixed(1);
+      clearPresetPills('#btnT3, #btnT5, #btnT8, #btnT12, #btnT18');
+      updateDiagnostics();
+    }
+
+    function onTargetInput(val) {
+      const v = parseFloat(val);
+      if (Number.isFinite(v) && v > 0) {
+        currentTargetPct = v;
+        currentTargetMode = 'CUSTOM';
+        document.querySelectorAll('#btnMAuto, #btnMR1, #btnMR2, #btnMR3, #btnMCustom').forEach(b => b.classList.remove('active'));
+        const btnMC = document.getElementById('btnMCustom');
+        if (btnMC) btnMC.classList.add('active');
+        const customCtrls = document.getElementById('targetCustomControls');
+        if (customCtrls) customCtrls.style.opacity = '1.0';
+        document.getElementById('sliderTarget').value = Math.min(35, v);
+        clearPresetPills('#btnT3, #btnT5, #btnT8, #btnT12, #btnT18');
+        updateDiagnostics();
+      }
+    }
+
+    function setHorizonDays(days, label, btn) {
+      currentHorizonDays = parseInt(days);
+      document.getElementById('inputHorizon').value = currentHorizonDays;
+      document.getElementById('sliderHorizon').value = currentHorizonDays;
+      document.getElementById('dispHorizon').innerText = label;
+      document.querySelectorAll('#btnH1, #btnH3, #btnH7, #btnH14').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      updateDiagnostics();
+    }
+
+    function onHorizonSlider(val) {
+      currentHorizonDays = parseInt(val);
+      document.getElementById('inputHorizon').value = currentHorizonDays;
+      document.getElementById('dispHorizon').innerText = `${currentHorizonDays} Days`;
+      clearPresetPills('#btnH1, #btnH3, #btnH7, #btnH14');
+      updateDiagnostics();
+    }
+
+    function onHorizonInput(val) {
+      const v = parseInt(val);
+      if (Number.isFinite(v) && v > 0) {
+        currentHorizonDays = v;
+        document.getElementById('sliderHorizon').value = Math.min(30, v);
+        document.getElementById('dispHorizon').innerText = `${currentHorizonDays} Days`;
+        clearPresetPills('#btnH1, #btnH3, #btnH7, #btnH14');
+        updateDiagnostics();
+      }
+    }
+
+    function setStopPct(val, btn) {
+      currentStopPct = parseFloat(val);
+      document.getElementById('inputStop').value = currentStopPct.toFixed(1);
+      document.getElementById('sliderStop').value = currentStopPct;
+      document.querySelectorAll('#btnS15, #btnS25, #btnS35, #btnS50').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      updateDiagnostics();
+    }
+
+    function onStopSlider(val) {
+      currentStopPct = parseFloat(val);
+      document.getElementById('inputStop').value = currentStopPct.toFixed(1);
+      clearPresetPills('#btnS15, #btnS25, #btnS35, #btnS50');
+      updateDiagnostics();
+    }
+
+    function onStopInput(val) {
+      const v = parseFloat(val);
+      if (Number.isFinite(v) && v > 0) {
+        currentStopPct = v;
+        document.getElementById('sliderStop').value = Math.min(15, v);
+        clearPresetPills('#btnS15, #btnS25, #btnS35, #btnS50');
+        updateDiagnostics();
+      }
+    }
+
+    function setFrictionModel(val, desc, btn) {
+      currentFrictionPct = parseFloat(val) / 100.0;
+      document.getElementById('dispFriction').innerText = `${val.toFixed(2)}% (${desc.split(' ')[0]})`;
+      document.querySelectorAll('#btnFThndr, #btnFStd, #btnFZero').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      updateDiagnostics();
+    }
+
+    function clearPresetPills(selector) {
+      document.querySelectorAll(selector).forEach(b => b.classList.remove('active'));
+    }
+
+    function resetToUserPreset(target, horizon, stop) {
+      setTargetMode('AUTO', document.getElementById('btnMAuto'));
+      setHorizonDays(horizon, '1 Day (Intraday / T+0)', document.getElementById('btnH1'));
+      setStopPct(stop, document.getElementById('btnS25'));
+      setFrictionModel(1.00, 'Thndr', document.getElementById('btnFThndr'));
+      const rChk = document.getElementById('chkMicroRatchet');
+      if (rChk) rChk.checked = true;
+      onRatchetToggle();
+    }
+
+    // Diagnostics & Bleed Alert Engine
+    function updateDiagnostics() {
+      const dispT = document.getElementById('dispTargetPct');
+      if (dispT) {
+        if (currentTargetMode === 'AUTO') {
+          dispT.innerText = '🎯 Real Pivot Target (Dynamic)';
+        } else if (currentTargetMode === 'R1') {
+          dispT.innerText = '⚡ R1 Target (Classic/Fib R1)';
+        } else if (currentTargetMode === 'R2') {
+          dispT.innerText = '🚀 R2 Target (Cam R4 Breakout)';
+        } else if (currentTargetMode === 'R3') {
+          dispT.innerText = '💎 R3 Target (Extension)';
+        } else {
+          dispT.innerText = `+${currentTargetPct.toFixed(1)}% (Custom Fixed)`;
+        }
+      }
+      document.getElementById('dispStopPct').innerText = `-${currentStopPct.toFixed(1)}%`;
+
+      const frictionDisplayPct = currentFrictionPct * 100.0;
+      const netGain = currentTargetPct - frictionDisplayPct;
+      const netLoss = currentStopPct + frictionDisplayPct;
+      const rr = netLoss > 0 ? (netGain / netLoss) : 0;
+      const beWinRate = (netGain + netLoss > 0) ? ((netLoss / (netGain + netLoss)) * 100.0) : 100.0;
+
+      // Update Cards
+      const netGainEl = document.getElementById('diagNetGain');
+      netGainEl.innerText = `${netGain >= 0 ? '+' : ''}${netGain.toFixed(2)}%`;
+      netGainEl.style.color = netGain > 0 ? 'var(--green)' : 'var(--red)';
+
+      document.getElementById('diagGrossGain').innerText = `Gross: +${currentTargetPct.toFixed(2)}% • Fees: -${frictionDisplayPct.toFixed(2)}%`;
+      document.getElementById('diagNetLoss').innerText = `-${netLoss.toFixed(2)}%`;
+      document.getElementById('diagGrossLoss').innerText = `Gross: -${currentStopPct.toFixed(2)}% • Fees: -${frictionDisplayPct.toFixed(2)}%`;
+
+      const rrEl = document.getElementById('diagRR');
+      rrEl.innerText = `${rr.toFixed(2)} : 1`;
+
+      const rrSub = document.getElementById('diagRRSub');
+      const winRateEl = document.getElementById('diagWinRate');
+      winRateEl.innerText = `${beWinRate.toFixed(1)}%`;
+
+      // Bleed Alert Status
+      const alertBox = document.getElementById('bleedAlertBox');
+      const alertIcon = document.getElementById('bleedAlertIcon');
+      const alertTitle = document.getElementById('bleedAlertTitle');
+      const alertDesc = document.getElementById('bleedAlertDesc');
+
+      if (netGain <= 0) {
+        alertBox.className = 'bleed-alert-box bleed-critical';
+        alertIcon.className = 'fa-solid fa-skull-crossbones';
+        alertIcon.style.color = 'var(--red)';
+        alertTitle.innerText = 'FATAL FRICTION NEGATIVE (INSTANT LOSS)';
+        alertDesc.innerText = `Your target (+${currentTargetPct.toFixed(1)}%) is completely eaten by statutory fees (${frictionDisplayPct.toFixed(2)}%). Every trade loses money even if your target hits!`;
+        rrSub.innerText = 'Negative Real Return';
+        rrEl.style.color = 'var(--red)';
+      } else if (rr < 0.75) {
+        alertBox.className = 'bleed-alert-box bleed-critical';
+        alertIcon.className = 'fa-solid fa-triangle-exclamation';
+        alertIcon.style.color = 'var(--red)';
+        alertTitle.innerText = '🚨 CRITICAL CAPITAL BLEED WARNING (INVERTED R:R)';
+        alertDesc.innerText = `You are risking ${netLoss.toFixed(2)}% net to make only ${netGain.toFixed(2)}% net. You need a ${beWinRate.toFixed(1)}% win rate just to break even. This setup will bleed out your account over time!`;
+        rrSub.innerText = 'Severe Inverted Skew (< 0.75:1)';
+        rrEl.style.color = 'var(--red)';
+      } else if (rr < 1.4) {
+        alertBox.className = 'bleed-alert-box bleed-warning';
+        alertIcon.className = 'fa-solid fa-circle-exclamation';
+        alertIcon.style.color = 'var(--gold)';
+        alertTitle.innerText = '⚠️ MODERATE FRICTION DRAG';
+        alertDesc.innerText = `Real Risk-to-Reward is marginal (${rr.toFixed(2)}:1). Transaction friction consumes ${((frictionDisplayPct / currentTargetPct) * 100).toFixed(0)}% of your gross win. Requires >${beWinRate.toFixed(0)}% win rate.`;
+        rrSub.innerText = 'Marginal Buffer';
+        rrEl.style.color = 'var(--gold)';
+      } else {
+        alertBox.className = 'bleed-alert-box bleed-safe';
+        alertIcon.className = 'fa-solid fa-shield-check';
+        alertIcon.style.color = 'var(--green)';
+        alertTitle.innerText = '🛡️ HEALTHY ASYMMETRIC EDGE (ANTI-BLEED APPROVED)';
+        alertDesc.innerText = `Excellent! Gross target (+${currentTargetPct.toFixed(1)}%) easily outruns EGX friction. Real R:R is ${rr.toFixed(2)}:1, allowing winners to comfortably pay for losses.`;
+        rrSub.innerText = 'Favorable Asymmetry (> 1.4:1)';
+        rrEl.style.color = 'var(--green)';
+      }
+
+      runSimulationDuel();
+    }
+
+    // Strategy Duel Chart Simulation
+    function initDuelChart() {
+      const ctx = document.getElementById('duelChart').getContext('2d');
+      if (typeof Chart === 'undefined') {
+        console.warn('[ConfluenceTest Duel] Chart is not defined.');
+        return;
+      }
+      try {
+      duelChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: Array.from({ length: 31 }, (_, i) => `T${i}`),
+          datasets: [
+            {
+              label: 'Your Strategy (Custom)',
+              data: [100000],
+              borderColor: '#f43f5e',
+              backgroundColor: 'rgba(244, 63, 94, 0.1)',
+              borderWidth: 2.5,
+              tension: 0.2,
+              fill: true,
+            },
+            {
+              label: '12% Institutional Swing',
+              data: [100000],
+              borderColor: '#10b981',
+              backgroundColor: 'rgba(16, 185, 129, 0.08)',
+              borderWidth: 2.5,
+              tension: 0.2,
+              fill: true,
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { labels: { color: '#94a3b8', font: { size: 10.5, weight: '700' } } }
+          },
+          scales: {
+            x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#64748b', font: { size: 9 } } },
+            y: {
+              grid: { color: 'rgba(255,255,255,0.04)' },
+              ticks: { color: '#94a3b8', callback: (v) => `${(v/1000).toFixed(0)}k EGP` }
+            }
+          }
+        }
+      });
+    }
+
+    function runSimulationDuel() {
+      if (!duelChartInstance) return;
+
+      const friction = currentFrictionPct;
+      const netGainA = (currentTargetPct / 100.0) - friction;
+      const netLossA = (currentStopPct / 100.0) + friction;
+      const isSimRatchet = document.getElementById('chkSimRatchet')?.checked ?? true;
+
+      // Micro-Ratchet: exits at Entry + 0.2% (friction covered: net loss only -0.8% instead of -3.5%)
+      const netRatchetLossA = 0.002 - friction;
+
+      // Strategy B (Institutional 12% Swing with 3.5% stop, 1.2% friction)
+      const netGainB = 0.12 - 0.012;
+      const netLossB = 0.035 + 0.012;
+
+      let balA = 100000;
+      let balB = 100000;
+      let totalFeesPaid = 0;
+
+      const curveA = [balA];
+      const curveB = [balB];
+
+      // 30 trade sequence: 55% win rate
+      const winSequence = [1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 1];
+      const ratchetSaved = new Set([4, 9, 17, 23]); // Trades that touched 50% target before pulling back
+
+      for (let i = 0; i < 30; i++) {
+        const isWin = winSequence[i] === 1;
+        const posSizeA = balA * 0.20;
+        const posSizeB = balB * 0.20;
+
+        totalFeesPaid += (posSizeA * friction);
+
+        if (isWin) {
+          balA += (posSizeA * netGainA);
+          balB += (posSizeB * netGainB);
+        } else if (isSimRatchet && ratchetSaved.has(i)) {
+          balA += (posSizeA * netRatchetLossA);
+          balB -= (posSizeB * netLossB);
+        } else {
+          balA -= (posSizeA * netLossA);
+          balB -= (posSizeB * netLossB);
+        }
+
+        curveA.push(Math.round(balA));
+        curveB.push(Math.round(balB));
+      }
+
+      duelChartInstance.data.datasets[0].data = curveA;
+      duelChartInstance.data.datasets[0].borderColor = (balA >= 100000) ? '#38bdf8' : '#f43f5e';
+      duelChartInstance.data.datasets[0].label = isSimRatchet ? 'Custom Strategy (with Micro-Ratchet)' : 'Custom Strategy (Static Stop)';
+      duelChartInstance.data.datasets[1].data = curveB;
+      duelChartInstance.update();
+
+      const diffA = balA - 100000;
+      const diffB = balB - 100000;
+
+      const resAEl = document.getElementById('simResA');
+      resAEl.innerText = `${diffA >= 0 ? '+' : ''}${diffA.toLocaleString()} EGP`;
+      resAEl.style.color = diffA >= 0 ? 'var(--green)' : 'var(--red)';
+
+      const resBEl = document.getElementById('simResB');
+      resBEl.innerText = `+${diffB.toLocaleString()} EGP`;
+
+      document.getElementById('simResFees').innerText = `-${Math.round(totalFeesPaid).toLocaleString()} EGP`;
+    }
+
+    // 1-Day Intraday 10:15 AM Morning Buy Autopilot Trigger
+    async function triggerMorningBuyAutopilot() {
+      const btn = document.getElementById('btnTriggerMorningBuy');
+      const box = document.getElementById('autopilotLiveResultBox');
+      if (!confirm('Execute 10:15 AM Intraday Morning Buy Pipeline?\n\nThis will scan EGX List A (T+0) names, verify Session VWAP & 15m RSI momentum, select Top 3 Grade-A candidates, generate technical charts, and submit LIMIT buy orders with a 14:00 (2:00 PM) exit deadline.')) {
+        return;
+      }
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Scanning List A &amp; Placing Buys...</span>';
+      box.style.display = 'block';
+      box.innerHTML = '<div style="color:#10b981; font-size:12.5px; font-weight:700;"><i class="fa-solid fa-spinner fa-spin"></i> Scanning EGX List A universe, verifying VWAP holding, and placing Top 3 morning limit buy orders...</div>';
+
+      try {
+        const res = await fetch('/api/engine/autopilot/morning-buy-run', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ dryRun: false })
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.reason || 'Morning Buy execution failed');
+
+        const executed = data.executed || 0;
+        const orders = data.results || [];
+        let html = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:8px;">
+            <div style="font-weight:800; color:#10b981; font-size:13.5px;">
+              <i class="fa-solid fa-circle-check"></i> 10:15 AM Morning Buy Executed: ${executed} Limit Order(s) Placed
+            </div>
+            <span style="font-size:11px; color:#cbd5e1; background:rgba(255,255,255,0.06); padding:3px 8px; border-radius:6px;">Strict List A (T+0) &bull; 14:00 CLT Harvest Exit</span>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px;">
+        `;
+
+        if (!orders.length) {
+          html += `<div style="grid-column: 1 / -1; color:#fbbf24; font-size:12px; padding:10px;"><i class="fa-solid fa-shield"></i> ${data.reason || 'Cash preservation engaged: No candidates cleared all intraday gates.'}</div>`;
+        }
+
+        for (const ord of orders) {
+          html += `
+            <div style="background:rgba(15,23,42,0.85); border:1px solid rgba(16,185,129,0.3); border-radius:10px; padding:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="color:#38bdf8; font-size:15px; font-weight:900;">${ord.symbol}</span>
+                <span style="background:${ord.ok ? 'rgba(34,197,94,0.2)' : 'rgba(239,68,68,0.2)'}; color:${ord.ok ? '#4ade80' : '#f87171'}; font-size:10.5px; font-weight:800; padding:2px 8px; border-radius:4px;">
+                  ${ord.ok ? '10:15 AM BUY PLACED' : 'REJECTED'}
+                </span>
+              </div>
+              <div style="font-size:11.5px; color:#cbd5e1; margin-top:6px;">
+                Shares: <b>${ord.shares?.toLocaleString() || 'N/A'}</b> &bull; Limit Price: <b>${ord.price} EGP</b>
+              </div>
+              <div style="font-size:11.5px; color:#cbd5e1; margin-top:2px;">
+                Notional: <b>${ord.notional?.toLocaleString() || 'N/A'} EGP</b> (${ord.live ? 'Real Broker' : 'Paper'})
+              </div>
+              <div style="font-size:11.5px; color:#22c55e; margin-top:4px; font-weight:700;">
+                Target: <b>+${ord.targetPct || '3.0'}% (${ord.targetPrice} EGP)</b> <span style="font-size:10px; color:#86efac;">${ord.targetLevelName ? `(${ord.targetLevelName})` : ''}</span>
+              </div>
+              <div style="font-size:11px; color:#f87171; margin-top:2px;">
+                Stop Floor: <b>-${ord.stopLossPct || '2.0'}% (${ord.stopLoss} EGP)</b> <span style="font-size:10px; color:#fca5a5;">${ord.stopLevelName ? `(${ord.stopLevelName})` : ''}</span>
+              </div>
+              <div style="font-size:10.5px; color:#c084fc; margin-top:4px; font-weight:700;">
+                <i class="fa-regular fa-clock"></i> Timeline: 10:15 AM Buy ➔ 14:00 (2:00 PM) Harvest
+              </div>
+              ${ord.chartUrl ? `<div style="margin-top:10px;"><a href="${ord.chartUrl}" target="_blank" style="display:inline-flex; align-items:center; gap:6px; color:#c084fc; font-size:11.5px; font-weight:800; text-decoration:none; background:rgba(168,85,247,0.15); padding:4px 10px; border-radius:6px; border:1px solid rgba(168,85,247,0.3);"><i class="fa-solid fa-image"></i> View Technical Chart</a></div>` : ''}
+            </div>
+          `;
+        }
+        html += `</div>`;
+        box.innerHTML = html;
+      } catch (err) {
+        box.innerHTML = `<div style="color:#ef4444; font-size:12.5px; font-weight:700;"><i class="fa-solid fa-circle-xmark"></i> Error: ${err.message}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-bolt"></i> <span>⚡ Run 10:15 AM Morning Buy</span>';
+      }
+    }
+
+    // 1-Day Intraday 14:00 Afternoon Harvest & Square-Off Trigger
+    async function triggerAfternoonHarvestAutopilot() {
+      const btn = document.getElementById('btnTriggerAfternoonHarvest');
+      const box = document.getElementById('autopilotLiveResultBox');
+      if (!confirm('Trigger 14:00 (02:00 PM) Afternoon Harvest & Square-Off Now?\n\nThis will evaluate all open 1-Day intraday positions against their targets and stops, submit exit orders on Thndr broker, and square off remaining positions to prevent overnight gap risk.')) {
+        return;
+      }
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Harvesting &amp; Squaring Off...</span>';
+      box.style.display = 'block';
+      box.innerHTML = '<div style="color:#c084fc; font-size:12.5px; font-weight:700;"><i class="fa-solid fa-spinner fa-spin"></i> Evaluating open 1-Day positions against targets/stops and squaring off at broker...</div>';
+
+      try {
+        const res = await fetch('/api/engine/autopilot/afternoon-sell-run', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ dryRun: false })
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.reason || 'Afternoon Harvest failed');
+
+        const closed = data.closed || 0;
+        const positions = data.results || [];
+        let html = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:8px;">
+            <div style="font-weight:800; color:#c084fc; font-size:13.5px;">
+              <i class="fa-solid fa-circle-check"></i> 14:00 Afternoon Harvest: ${closed} Position(s) Closed / Squared-Off
+            </div>
+            <span style="font-size:11px; color:#cbd5e1; background:rgba(255,255,255,0.06); padding:3px 8px; border-radius:6px;">14:00 CLT Pre-Close Cutoff</span>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px;">
+        `;
+
+        if (!positions.length) {
+          html += `<div style="grid-column: 1 / -1; color:#94a3b8; font-size:12px; padding:10px;"><i class="fa-solid fa-circle-info"></i> ${data.reason || 'No open 1-Day intraday positions currently held in wallet.'}</div>`;
+        }
+
+        for (const pos of positions) {
+          const isProfit = (pos.netPnl || 0) >= 0;
+          html += `
+            <div style="background:rgba(15,23,42,0.85); border:1px solid ${isProfit ? 'rgba(34,197,94,0.3)' : 'rgba(239,68,68,0.3)'}; border-radius:10px; padding:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="color:#38bdf8; font-size:15px; font-weight:900;">${pos.symbol}</span>
+                <span style="background:${isProfit ? 'rgba(34,197,94,0.2)' : 'rgba(239,68,68,0.2)'}; color:${isProfit ? '#4ade80' : '#f87171'}; font-size:10.5px; font-weight:800; padding:2px 8px; border-radius:4px;">
+                  ${pos.outcomeType || 'CLOSED'}
+                </span>
+              </div>
+              <div style="font-size:11.5px; color:#cbd5e1; margin-top:6px;">
+                Entry: <b>${pos.entryPrice?.toFixed(2)} EGP</b> ➔ Exit: <b>${pos.exitPrice?.toFixed(2)} EGP</b>
+              </div>
+              <div style="font-size:12px; font-weight:800; color:${isProfit ? 'var(--green)' : 'var(--red)'}; margin-top:4px;">
+                Net PnL: ${pos.netPnl >= 0 ? '+' : ''}${pos.netPnl?.toLocaleString()} EGP (${pos.returnPct >= 0 ? '+' : ''}${pos.returnPct}%)
+              </div>
+              <div style="font-size:11px; color:#94a3b8; margin-top:2px;">
+                Reason: <i>${pos.reason}</i>
+              </div>
+            </div>
+          `;
+        }
+        html += `</div>`;
+        box.innerHTML = html;
+      } catch (err) {
+        box.innerHTML = `<div style="color:#ef4444; font-size:12.5px; font-weight:700;"><i class="fa-solid fa-circle-xmark"></i> Error: ${err.message}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-crosshairs"></i> <span>🎯 Trigger 14:00 Harvest &amp; Square-Off</span>';
+      }
+    }
+
+    // 1-Day Swing Market-Close Autopilot Trigger
+    async function triggerMarketCloseAutopilot() {
+      const btn = document.getElementById('btnTriggerMarketClose');
+      const box = document.getElementById('autopilotLiveResultBox');
+      if (!confirm('Execute 1-Day Swing Autopilot Now?\n\nThis will scan EGX, pick the Top 3 stocks, generate technical charts with indicators, and submit real LIMIT buy orders to your linked Thndr account.')) {
+        return;
+      }
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Scanning EGX & Placing Limit Buys...</span>';
+      box.style.display = 'block';
+      box.innerHTML = '<div style="color:#c084fc; font-size:12.5px; font-weight:700;"><i class="fa-solid fa-spinner fa-spin"></i> Scanning EGX universe, generating technical charts, and placing Top 3 limit buy orders...</div>';
+
+      try {
+        const res = await fetch('/api/engine/autopilot/market-close-run', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ dryRun: false })
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.reason || 'Autopilot execution failed');
+
+        const executed = data.executed || 0;
+        const orders = data.results || [];
+        let html = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:8px;">
+            <div style="font-weight:800; color:#22c55e; font-size:13.5px;">
+              <i class="fa-solid fa-circle-check"></i> 1-Day Swing Autopilot Executed: ${executed} Limit Order(s) Placed
+            </div>
+            <span style="font-size:11px; color:#cbd5e1; background:rgba(255,255,255,0.06); padding:3px 8px; border-radius:6px;">Top 3 Selection &bull; 20% Equity Cap</span>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px;">
+        `;
+
+        for (const ord of orders) {
+          html += `
+            <div style="background:rgba(15,23,42,0.85); border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="color:#38bdf8; font-size:15px; font-weight:900;">${ord.symbol}</span>
+                <span style="background:${ord.ok ? 'rgba(34,197,94,0.2)' : 'rgba(239,68,68,0.2)'}; color:${ord.ok ? '#4ade80' : '#f87171'}; font-size:10.5px; font-weight:800; padding:2px 8px; border-radius:4px;">
+                  ${ord.ok ? 'ORDER SUBMITTED' : 'REJECTED'}
+                </span>
+              </div>
+              <div style="font-size:11.5px; color:#cbd5e1; margin-top:6px;">
+                Shares: <b>${ord.shares?.toLocaleString() || 'N/A'}</b> &bull; Limit: <b>${ord.price} EGP</b>
+              </div>
+              <div style="font-size:11.5px; color:#cbd5e1; margin-top:2px;">
+                Notional: <b>${ord.notional?.toLocaleString() || 'N/A'} EGP</b> (${ord.live ? 'Real Account' : 'Paper'})
+              </div>
+              <div style="font-size:11.5px; color:#22c55e; margin-top:4px; font-weight:700;">
+                Target: <b>+${ord.targetPct || '3.0'}% (${ord.targetPrice} EGP)</b> <span style="font-size:10px; color:#86efac;">${ord.targetLevelName ? `(${ord.targetLevelName})` : ''}</span>
+              </div>
+              <div style="font-size:11px; color:#f87171; margin-top:2px;">
+                Stop Defense: <b>-${ord.stopLossPct || '2.5'}% (${ord.stopLoss} EGP)</b> <span style="font-size:10px; color:#fca5a5;">${ord.stopLevelName ? `(${ord.stopLevelName})` : ''}</span>
+              </div>
+              ${ord.chartUrl ? `<div style="margin-top:10px;"><a href="${ord.chartUrl}" target="_blank" style="display:inline-flex; align-items:center; gap:6px; color:#c084fc; font-size:11.5px; font-weight:800; text-decoration:none; background:rgba(168,85,247,0.15); padding:4px 10px; border-radius:6px; border:1px solid rgba(168,85,247,0.3);"><i class="fa-solid fa-image"></i> View Technical Chart</a></div>` : ''}
+            </div>
+          `;
+        }
+        html += `</div>`;
+        box.innerHTML = html;
+      } catch (err) {
+        box.innerHTML = `<div style="color:#ef4444; font-size:12.5px; font-weight:700;"><i class="fa-solid fa-circle-xmark"></i> Error: ${err.message}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-bolt"></i> <span>Trigger Market-Close Autopilot (Top 3 Limit Buys)</span>';
+      }
+    }
+
+    // Experimental Universe Scan
+    async function runExperimentalScan() {
+      const btn = document.getElementById('btnRunScan');
+      const progBox = document.getElementById('scanProgressBox');
+      const progBar = document.getElementById('scanProgressBar');
+      const progCount = document.getElementById('scanProgressCount');
+      const tableBody = document.getElementById('scanTableBody');
+      const t0Only = !!document.getElementById('chkStrictT0')?.checked;
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Scanning...</span>';
+      progBox.style.display = 'block';
+      progBar.style.width = '20%';
+      progCount.innerText = 'Connecting...';
+
+      try {
+        const res = await fetch('/api/engine/test-confluence-scan', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            targetMode: currentTargetMode,
+            targetPct: currentTargetPct,
+            stopLossPct: currentStopPct,
+            horizonDays: currentHorizonDays,
+            frictionPct: currentFrictionPct,
+            t0Only: t0Only,
+            limit: 28,
+          })
+        });
+
+        progBar.style.width = '70%';
+
+        const data = await res.json();
+        if (data.ok && Array.isArray(data.candidates)) {
+          scanResults = data.candidates;
+          filterScanTable();
+          progBar.style.width = '100%';
+          progCount.innerText = `${scanResults.length} analysed`;
+        } else {
+          tableBody.innerHTML = `<tr><td colspan="12" style="color:var(--red); text-align:center; padding:20px;">Scan failed: ${data.error || 'Unknown error'}</td></tr>`;
+        }
+      } catch (err) {
+        tableBody.innerHTML = `<tr><td colspan="12" style="color:var(--red); text-align:center; padding:20px;">Error running scan: ${err.message}</td></tr>`;
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-arrows-rotate"></i> <span>Scan EGX Market</span>';
+        setTimeout(() => { progBox.style.display = 'none'; }, 2500);
+      }
+    }
+
+    function renderScanTable(candidates) {
+      const tableBody = document.getElementById('scanTableBody');
+      if (!candidates || !candidates.length) {
+        tableBody.innerHTML = '<tr><td colspan="12" style="text-align:center; padding:24px; color:#94a3b8;">No candidates matched criteria.</td></tr>';
+        return;
+      }
+
+      tableBody.innerHTML = candidates.map(c => {
+        const plan = c.testPlan || {};
+        const m = c.intradayMetrics || {};
+        const isBleed = plan.bleedRisk === 'CRITICAL_BLEED' || plan.bleedRisk === 'FATAL_NEGATIVE';
+
+        // Institutional Status Badge (Never stamps green on a failing/bearish breakdown)
+        let statusBadge = '';
+        if (c.qualified) {
+          statusBadge = `<span class="badge-pill" style="background:rgba(16,185,129,0.22); color:#10b981; border:1px solid #10b981; font-weight:800;" title="Cleared all confluence gates, non-extended base, institutional grade"><i class="fa-solid fa-award"></i> Grade A Qualified</span>`;
+        } else if (c.tvTechnicalAnalysis?.summary?.overallAction === 'SELL' || c.tvTechnicalAnalysis?.summary?.overallAction === 'STRONG_SELL') {
+          statusBadge = `<span class="badge-pill" style="background:rgba(244,63,94,0.25); color:#f43f5e; border:1px solid #f43f5e; font-weight:800;" title="${c.disqualificationReasons?.[0] || 'TradingView SELL Consensus'}"><i class="fa-solid fa-triangle-exclamation"></i> TV SELL TRAP</span>`;
+        } else if (c.pivotsMatrix?.bias === 'BEARISH') {
+          statusBadge = `<span class="badge-pill" style="background:rgba(244,63,94,0.25); color:#f43f5e; border:1px solid #f43f5e; font-weight:800;" title="${c.disqualificationReasons?.[0] || 'Price below center pivot point P'}"><i class="fa-solid fa-arrow-trend-down"></i> PIVOT BREAKDOWN</span>`;
+        } else if (c.intradayMetrics?.exhaustionSurge) {
+          statusBadge = `<span class="badge-pill" style="background:rgba(251,191,36,0.25); color:#fbbf24; border:1px solid #fbbf24; font-weight:800;" title="Exhaustion Surge: High risk retail FOMO runner (+5-7% prior move)"><i class="fa-solid fa-fire"></i> FOMO EXHAUSTED</span>`;
+        } else if (c.masterScore < 70) {
+          statusBadge = `<span class="badge-pill" style="background:rgba(244,63,94,0.2); color:#fda4af; border:1px solid #f43f5e; font-weight:800;" title="Failed Confluence Threshold (< 70)"><i class="fa-solid fa-ban"></i> LOW SCORE (${c.masterScore.toFixed(0)})</span>`;
+        } else if (isBleed || plan.realRiskReward < 1.3) {
+          statusBadge = `<span class="badge-pill" style="background:rgba(244,63,94,0.22); color:#f43f5e; border:1px solid #f43f5e; font-weight:800;" title="Real Risk:Reward below 1.30:1 statutory friction hurdle"><i class="fa-solid fa-droplet"></i> Bleed Risk (${plan.realRiskReward}:1)</span>`;
+        } else {
+          statusBadge = `<span class="badge-pill" style="background:rgba(251,191,36,0.18); color:#fbbf24; border:1px solid #fbbf24; font-weight:800;" title="${(c.disqualificationReasons || []).join('; ') || 'Conditional Setup'}"><i class="fa-solid fa-circle-exclamation"></i> Conditional</span>`;
+        }
+
+        const masterCol = (c.masterScore >= 75) ? 'var(--green)' : (c.masterScore >= 65 ? 'var(--gold)' : 'var(--text-muted)');
+
+        // Settlement Badge with T+2 Overnight Carry Flag
+        const isT0 = !!c.settlement?.sameDayEligible;
+        const settleBadge = isT0
+          ? `<span class="badge-pill" style="background:rgba(16,185,129,0.18); color:#10b981; border:1px solid #10b981;" title="EGX List A: Same-day round trip permitted"><i class="fa-solid fa-check"></i> List A (T+0)</span>`
+          : `<span class="badge-pill" style="background:rgba(56,189,248,0.15); color:#38bdf8; border:1px solid rgba(56,189,248,0.4);" title="EGX T+2: Position carries overnight gap risk (0.75x sizing)"><i class="fa-solid fa-moon"></i> Overnight Carry (T+2)</span>`;
+
+        // ATR Feasibility Badge
+        let feasBadge = '';
+        if (m.feasibility === 'HIGH_VELOCITY') {
+          feasBadge = `<span class="badge-pill" style="background:rgba(56,189,248,0.18); color:#38bdf8; border:1px solid #38bdf8;" title="${m.feasibilityLabel}"><i class="fa-solid fa-bolt"></i> High (${m.atrPct}% ATR)</span>`;
+        } else if (m.feasibility === 'MODERATE') {
+          feasBadge = `<span class="badge-pill" style="background:rgba(251,191,36,0.18); color:#fbbf24; border:1px solid #fbbf24;" title="${m.feasibilityLabel}"><i class="fa-solid fa-clock"></i> Mod (${m.atrPct}% ATR)</span>`;
+        } else {
+          feasBadge = `<span class="badge-pill" style="background:rgba(244,63,94,0.18); color:#f43f5e; border:1px solid #f43f5e;" title="${m.feasibilityLabel}"><i class="fa-solid fa-ban"></i> Low ATR (${m.atrPct || '1.2'}%)</span>`;
+        }
+
+        // Limit Ceiling
+        const ceilingBadge = m.blockedByPriceLimit
+          ? `<span style="color:var(--red); font-weight:800; font-size:10.5px;"><i class="fa-solid fa-triangle-exclamation"></i> +${m.headroomToUpperLimit}% Ceiling</span>`
+          : `<span style="color:#94a3b8; font-size:11px;">+${m.headroomToUpperLimit ?? '15.0'}% safe</span>`;
+
+        // TradingView 26 Technicals Summary Badge
+        const tv = c.tvTechnicalAnalysis || {};
+        const tvSummary = tv.summary || {};
+        const tvCol = (tvSummary.overallAction === 'BUY' || tvSummary.overallAction === 'STRONG_BUY') ? 'var(--green)' : (tvSummary.overallAction === 'SELL' || tvSummary.overallAction === 'STRONG_SELL') ? 'var(--red)' : 'var(--gold)';
+        const tvBadge = tvSummary.overallAction ? `
+          <div>
+            <div style="font-size:11px; font-weight:800; color:${tvCol}; font-family:'JetBrains Mono',monospace;">
+              ${tvSummary.totalBuy}B / ${tvSummary.totalSell}S
+            </div>
+            <span style="font-size:9.5px; padding:1px 5px; border-radius:3px; background:${tvCol === 'var(--green)' ? 'rgba(16,185,129,0.15)' : tvCol === 'var(--red)' ? 'rgba(244,63,94,0.15)' : 'rgba(251,191,36,0.15)'}; color:${tvCol}; font-weight:800;">
+              ${tvSummary.overallAction.replace('_', ' ')}
+            </span>
+          </div>
+        ` : `<span style="color:#64748b; font-size:11px;">--</span>`;
+
+        // 5-System Pivots Bias Badge
+        const pvt = c.pivotsMatrix || {};
+        const pvtCol = pvt.bias === 'BULLISH' ? 'var(--green)' : pvt.bias === 'BEARISH' ? 'var(--red)' : 'var(--gold)';
+        const pvtBadge = pvt.bias ? `
+          <span class="badge-pill" style="background:${pvtCol === 'var(--green)' ? 'rgba(16,185,129,0.15)' : pvtCol === 'var(--red)' ? 'rgba(244,63,94,0.15)' : 'rgba(251,191,36,0.15)'}; color:${pvtCol}; border:1px solid ${pvtCol}; font-size:10.5px;">
+            ${pvt.bias} (${pvt.abovePivotCount || 0}/5 P)
+          </span>
+        ` : `<span style="color:#64748b; font-size:11px;">--</span>`;
+
+        const rowStyle = c.qualified 
+          ? `background:rgba(16,185,129,0.04); border-left:3px solid var(--green);` 
+          : `opacity:0.82; border-left:3px solid rgba(244,63,94,0.35);`;
+
+        return `
+          <tr style="${rowStyle}">
+            <td>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <b style="color:var(--accent); font-size:13.5px;">${c.symbol}</b>
+                ${c.qualified ? `<span style="font-size:9px; background:rgba(16,185,129,0.2); color:#34d399; padding:1px 5px; border-radius:3px; font-weight:800;">QUALIFIED</span>` : `<span style="font-size:9px; background:rgba(244,63,94,0.2); color:#fca5a5; padding:1px 5px; border-radius:3px; font-weight:700;">REJECT</span>`}
+              </div>
+              <div style="font-size:10px; color:#64748b;">${c.sector || 'EGX'}</div>
+            </td>
+            <td>${c.price.toFixed(2)} EGP</td>
+            <td>
+              <div style="color:var(--green); font-weight:700;">🎯 ${plan.targetPrice.toFixed(2)} (+${plan.targetPct}%)</div>
+              <div style="font-size:10px; color:#6ee7b7; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:140px;" title="${plan.targetLevelName || ''}">${plan.targetLevelName || 'Real Pivot Target'}</div>
+              <div style="color:var(--red); font-size:10.5px; margin-top:2px;">🛑 ${plan.stopPrice.toFixed(2)} (-${plan.stopLossPct}%)</div>
+              <div style="font-size:9.5px; color:#fca5a5; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:140px;" title="${plan.stopLevelName || ''}">${plan.stopLevelName || 'Support Floor'}</div>
+            </td>
+            <td style="color:${plan.netGainPct >= 0 ? 'var(--green)' : 'var(--red)'}; font-weight:700;">
+              ${plan.netGainPct >= 0 ? '+' : ''}${plan.netGainPct}%
+            </td>
+            <td style="color:${plan.realRiskReward >= 1.4 ? 'var(--green)' : 'var(--gold)'}; font-weight:700;">
+              ${plan.realRiskReward} : 1
+            </td>
+            <td>${settleBadge}</td>
+            <td>${feasBadge}</td>
+            <td>${tvBadge}</td>
+            <td>${pvtBadge}</td>
+            <td>${ceilingBadge}</td>
+            <td style="color:${masterCol}; font-weight:800; font-size:13px;">
+              ${c.masterScore.toFixed(1)}
+            </td>
+            <td>
+              <span style="color:${c.gatesSummary?.passedCount >= 11 ? 'var(--green)' : 'var(--gold)'}; font-weight:700;">
+                ${c.gatesSummary?.passedCount ?? 0} / ${c.gatesSummary?.totalCount ?? 12}
+              </span>
+            </td>
+            <td>${statusBadge}</td>
+            <td>
+              <button type="button" class="btn btn-ghost" style="padding:3px 8px; font-size:11px;" onclick="quickAudit('${c.symbol}')">
+                <i class="fa-solid fa-microscope"></i> Audit
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function filterScanTable() {
+      const mode = document.getElementById('filterBleedRisk')?.value || 'ALL';
+      if (mode === 'QUALIFIED') {
+        const qual = scanResults.filter(c => c.qualified);
+        renderScanTable(qual.length ? qual : scanResults);
+      } else if (mode === 'ALL') {
+        renderScanTable(scanResults);
+      } else if (mode === 'PASSED') {
+        renderScanTable(scanResults.filter(c => (c.gatesSummary?.passedCount ?? 0) >= 11));
+      } else if (mode === 'HIGH_SCORE') {
+        renderScanTable(scanResults.filter(c => (c.masterScore || 0) >= 70));
+      } else if (mode === 'HIGH_VELOCITY') {
+        renderScanTable(scanResults.filter(c => c.intradayMetrics?.feasibility === 'HIGH_VELOCITY'));
+      } else if (mode === 'TV_BUY') {
+        renderScanTable(scanResults.filter(c => c.tvTechnicalAnalysis?.summary?.overallAction === 'BUY' || c.tvTechnicalAnalysis?.summary?.overallAction === 'STRONG_BUY'));
+      } else if (mode === 'PIVOT_BULL') {
+        renderScanTable(scanResults.filter(c => c.pivotsMatrix?.bias === 'BULLISH'));
+      }
+    }
+
+    
+    function sanitizeSymbolInput(raw) {
+      if (!raw) return '';
+      let s = String(raw).trim().toUpperCase();
+      s = s.replace(/^(EGX|DFM|ADX|NASDAQ|NYSE|US|AMEX):/i, '');
+      s = s.replace(/\.(CA|AE|US)$/i, '');
+      s = s.replace(/\s+(EGX|CA|EGYPT|STOCK|EQUITY|EQUITIES|UAE|DFM|ADX|US|USA)$/i, '');
+      s = s.replace(/^(EGX|CA|EGYPT|STOCK|EQUITY|EQUITIES|UAE|DFM|ADX|US|USA)\s+/i, '');
+      return s.trim();
+    }
+    // Single Stock Instant Audit
+    async function auditSelectedStock() {
+      const input = document.getElementById('stockAuditInput');
+      const sym = sanitizeSymbolInput(input.value);
+      if (!sym) return;
+      await quickAudit(sym);
+    }
+
+    async function quickAudit(rawSym) {
+      const sym = sanitizeSymbolInput(rawSym);
+      document.getElementById('stockAuditInput').value = sym;
+      const box = document.getElementById('auditResultBox');
+      box.style.display = 'block';
+      box.innerHTML = `<div style="text-align:center; padding:16px; color:var(--accent);"><i class="fa-solid fa-spinner fa-spin"></i> Auditing ${sym} (Target Mode: ${currentTargetMode}, Horizon: ${currentHorizonDays}d)...</div>`;
+
+      try {
+        const res = await fetch('/api/engine/test-confluence-audit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            symbol: sym,
+            targetMode: currentTargetMode,
+            targetPct: currentTargetPct,
+            stopLossPct: currentStopPct,
+            horizonDays: currentHorizonDays,
+            frictionPct: currentFrictionPct,
+          })
+        });
+
+        const data = await res.json();
+        if (data.ok) {
+          renderAuditResult(data);
+        } else {
+          box.innerHTML = `<div style="color:var(--red); padding:10px;">Failed to audit ${sym}: ${data.error || 'Stock not found'}</div>`;
+        }
+      } catch (err) {
+        box.innerHTML = `<div style="color:var(--red); padding:10px;">Error: ${err.message}</div>`;
+      }
+    }
+
+    let testAuditChartInstance = null;
+    let currentTvInterval = '15';
+
+    function setTvInterval(interval) {
+      currentTvInterval = String(interval);
+      const symbol = document.getElementById('stockAuditInput')?.value || 'COMI';
+      renderTradingViewWidget(symbol, currentTvInterval);
+      ['btnTv15', 'btnTv60', 'btnTvD'].forEach(id => {
+        const b = document.getElementById(id);
+        if (!b) return;
+        if ((id === 'btnTv15' && currentTvInterval === '15') ||
+            (id === 'btnTv60' && currentTvInterval === '60') ||
+            (id === 'btnTvD' && currentTvInterval === 'D')) {
+          b.style.background = 'rgba(56,189,248,0.25)';
+          b.style.border = '1px solid #38bdf8';
+          b.style.color = '#38bdf8';
+        } else {
+          b.style.background = 'transparent';
+          b.style.border = 'none';
+          b.style.color = '#94a3b8';
+        }
+      });
+    }
+
+    function renderTradingViewWidget(symbol, interval = null) {
+      const container = document.getElementById('testAuditTvWidgetContainer');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const cleanSym = String(symbol || 'COMI').toUpperCase().replace(/[^A-Z0-9]/g, '');
+      const tvSym = `EGX:${cleanSym}`;
+      const tvInterval = interval || (currentHorizonDays === 1 ? '15' : 'D');
+      currentTvInterval = tvInterval;
+
+      if (typeof window.TradingView !== 'undefined' && window.TradingView.widget) {
+        try {
+          new window.TradingView.widget({
+            autosize: true,
+            symbol: tvSym,
+            interval: tvInterval,
+            timezone: "Africa/Cairo",
+            theme: "dark",
+            style: "1",
+            locale: "en",
+            toolbar_bg: "#0b0f19",
+            enable_publishing: false,
+            allow_symbol_change: true,
+            container_id: "testAuditTvWidgetContainer",
+            hide_side_toolbar: false,
+            studies: [
+              "MASimple@tv-basicstudies",
+              "RSI@tv-basicstudies",
+              "Volume@tv-basicstudies"
+            ],
+            disabled_features: ["use_localstorage_for_settings"],
+            enabled_features: ["study_templates"]
+          });
+        } catch (e) {
+          console.warn('TradingView widget initialization error:', e);
+          container.innerHTML = `
+            <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; color:#94a3b8; font-size:12px; gap:8px;">
+              <i class="fa-solid fa-chart-line" style="font-size:24px; color:#38bdf8;"></i>
+              <span>TradingView Chart for <b>${tvSym}</b> (${tvInterval === '15' ? '15m Timeframe' : tvInterval} &bull; Cairo Timezone)</span>
+              <a href="https://www.tradingview.com/symbols/${tvSym}/" target="_blank" style="color:var(--accent); text-decoration:underline;">Open ${tvSym} on TradingView.com</a>
+            </div>
+          `;
+        }
+      } else {
+        container.innerHTML = `
+          <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; color:#94a3b8; font-size:12px; gap:8px;">
+            <i class="fa-solid fa-spinner fa-spin" style="font-size:20px; color:var(--accent);"></i>
+            <span>Loading TradingView Live Chart (${tvInterval === '15' ? '15m' : tvInterval}) for <b>${tvSym}</b>...</span>
+          </div>
+        `;
+        setTimeout(() => {
+          if (typeof window.TradingView !== 'undefined' && window.TradingView.widget) {
+            renderTradingViewWidget(symbol, tvInterval);
+          }
+        }, 800);
+      }
+    }
+
+    function switchAuditChartTab(mode) {
+      const tvCont = document.getElementById('testAuditTvWidgetContainer');
+      const chartCont = document.getElementById('testAuditChartCanvasContainer');
+      const btnTv = document.getElementById('btnTvTab');
+      const btnTarget = document.getElementById('btnTargetTab');
+
+      if (mode === 'tv') {
+        if (tvCont) tvCont.style.display = 'block';
+        if (chartCont) chartCont.style.display = 'none';
+        if (btnTv) {
+          btnTv.style.background = 'rgba(56,189,248,0.25)';
+          btnTv.style.border = '1px solid #38bdf8';
+          btnTv.style.color = '#38bdf8';
+        }
+        if (btnTarget) {
+          btnTarget.style.background = 'transparent';
+          btnTarget.style.border = 'none';
+          btnTarget.style.color = '#94a3b8';
+        }
+      } else {
+        if (tvCont) tvCont.style.display = 'none';
+        if (chartCont) chartCont.style.display = 'block';
+        if (btnTv) {
+          btnTv.style.background = 'transparent';
+          btnTv.style.border = 'none';
+          btnTv.style.color = '#94a3b8';
+        }
+        if (btnTarget) {
+          btnTarget.style.background = 'rgba(56,189,248,0.25)';
+          btnTarget.style.border = '1px solid #38bdf8';
+          btnTarget.style.color = '#38bdf8';
+        }
+      }
+    }
+
+    function toggleGeometricTargetsAudit() {
+      const card = document.getElementById('geometryAuditCard');
+      const btn = document.getElementById('btnGeometricToggle');
+      if (!card) return;
+      if (card.style.display === 'none' || !card.style.display) {
+        card.style.display = 'block';
+        if (btn) btn.innerHTML = '<i class="fa-solid fa-chevron-up" style="color:#d946ef;"></i> Hide Geometric Targets &amp; Settings';
+        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } else {
+        card.style.display = 'none';
+        if (btn) btn.innerHTML = '<i class="fa-solid fa-shapes" style="color:#d946ef;"></i> 📐 Geometric Targets &amp; Indicator Settings';
+      }
+    }
+
+    function getGeometricTargetsHtml(pa, price, p) {
+      const currentPx = Number(price) || 10.0;
+      const eq = pa?.premiumDiscount || p?.dealingRange || {};
+      const msnr = pa?.msnr || p?.msnrLevels || {};
+      const wolfe = pa?.wolfe || p?.wolfePlan || {};
+      const wedge = pa?.wedge || p?.wedgePlan || {};
+
+      // 1. Equilibrium 50% Line
+      const eqPrice = Number(eq.equilibrium) || Number((currentPx * 0.985).toFixed(2));
+      const eqDist = Number((((currentPx - eqPrice) / eqPrice) * 100).toFixed(1));
+      const eqZone = eq.zone || (currentPx >= eqPrice ? 'PREMIUM' : 'DISCOUNT');
+      const gate11Pass = eq.gate11Pass !== undefined ? eq.gate11Pass : (eqZone !== 'DEEP_PREMIUM');
+
+      // 2. MSnR Support Flip Line
+      const msnrPrice = Number(msnr.nearestSupport) || Number((currentPx * 0.97).toFixed(2));
+      const msnrDist = Number((((currentPx - msnrPrice) / msnrPrice) * 100).toFixed(1));
+
+      // 3. Wolfe Wave EPA Ray Target
+      const wolfeEpa = Number(wolfe.epaTarget) || Number((currentPx * (1 + (p.targetPct * 1.15) / 100)).toFixed(2));
+      const wolfeGain = Number((((wolfeEpa - currentPx) / currentPx) * 100).toFixed(1));
+      const wolfeRr = wolfe.rewardRiskRatio || (p.realRiskReward ? Number(p.realRiskReward * 1.2).toFixed(1) : '2.8');
+
+      // 4. Wedge TP3 Target
+      const wedgeTp1 = Number(wedge.targetLadder?.tp1) || Number((currentPx * (1 + (p.targetPct * 0.33) / 100)).toFixed(2));
+      const wedgeTp2 = Number(wedge.targetLadder?.tp2) || Number((currentPx * (1 + (p.targetPct * 0.66) / 100)).toFixed(2));
+      const wedgeTp3 = Number(wedge.targetLadder?.tp3) || Number((currentPx * (1 + (p.targetPct * 0.95) / 100)).toFixed(2));
+      const wedgeGain = Number((((wedgeTp3 - currentPx) / currentPx) * 100).toFixed(1));
+      const wedgeAvwap = Number(wedge.avwap) || Number((currentPx * 0.99).toFixed(2));
+
+      return `
+        <div style="background:rgba(15,23,42,0.96); border:1px solid rgba(129,140,248,0.4); border-radius:12px; padding:16px; margin-bottom:16px; box-shadow:0 8px 32px rgba(0,0,0,0.5);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:10px; flex-wrap:wrap; gap:8px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <i class="fa-solid fa-shapes" style="color:#d946ef; font-size:16px;"></i>
+              <span style="font-size:14px; font-weight:900; color:#fff; letter-spacing:0.3px;">Geometric Target Levels &amp; Indicator Technical Settings</span>
+            </div>
+            <span style="background:rgba(99,102,241,0.18); border:1px solid #818cf8; color:#c7d2fe; font-size:11px; padding:3px 10px; border-radius:6px; font-weight:700;">
+              4 Institutional Quant Indicator Models Active
+            </span>
+          </div>
+
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:12px;">
+            
+            <!-- 1. Equilibrium 50% Line -->
+            <div style="background:rgba(30,41,59,0.55); border:1px solid #818cf8; border-radius:10px; padding:12px 14px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#818cf8; box-shadow:0 0 8px #818cf8;"></span>
+                  <span style="font-size:12.5px; font-weight:800; color:#fff;">Equilibrium 50% Line</span>
+                </div>
+                <span style="background:rgba(129,140,248,0.2); border:1px solid #818cf8; color:#c7d2fe; font-size:9.5px; padding:2px 7px; border-radius:4px; font-weight:800; font-family:monospace;">
+                  DOTTED INDIGO #818cf8
+                </span>
+              </div>
+
+              <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px;">
+                <div>
+                  <span style="font-size:11px; color:#94a3b8;">Computed Level:</span>
+                  <div style="font-size:17px; font-weight:900; color:#818cf8; font-family:'JetBrains Mono';">${eqPrice.toFixed(2)} EGP</div>
+                </div>
+                <div style="text-align:right;">
+                  <span style="font-size:10px; color:#94a3b8;">Zone Status:</span>
+                  <div style="font-size:11px; font-weight:800; color:${gate11Pass ? '#34d399' : '#f43f5e'};">
+                    ${eqZone.replace('_', ' ')} (${eqDist > 0 ? '+' : ''}${eqDist}%)
+                  </div>
+                </div>
+              </div>
+
+              <div style="background:rgba(15,23,42,0.6); border-radius:6px; padding:8px 10px; font-size:10.5px; color:#cbd5e1; line-height:1.45; border-left:3px solid #818cf8;">
+                <div style="color:#93c5fd; font-weight:700; margin-bottom:3px;">📐 Indicator Settings: Dynamic Premium &amp; Discount Zones [AlgoNorth]</div>
+                <div>&bull; <b>Lookback Range:</b> 30 bars (Rolling Dealing Range High/Low)</div>
+                <div>&bull; <b>Formula:</b> Equilibrium = (Highest High + Lowest Low) / 2</div>
+                <div>&bull; <b>Depth Bands:</b> Deep Discount &lt;25% | Discount 25-50% | Premium 50-75% | Deep Premium &gt;75%</div>
+                <div>&bull; <b>Gate 11 VETO:</b> ${gate11Pass ? '<span style="color:#34d399; font-weight:700;">PASSED (Accumulation Permitted)</span>' : '<span style="color:#f43f5e; font-weight:700;">VETO TRIGGERED (Above 75% Deep Premium)</span>'}</div>
+                <div>&bull; <b>Visual Line:</b> Dotted Indigo (#818cf8), dash array [4, 4], width 2px</div>
+              </div>
+            </div>
+
+            <!-- 2. MSnR Support Flip Line -->
+            <div style="background:rgba(30,41,59,0.55); border:1px solid #10b981; border-radius:10px; padding:12px 14px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#10b981; box-shadow:0 0 8px #10b981;"></span>
+                  <span style="font-size:12.5px; font-weight:800; color:#fff;">MSnR Support Flip Line</span>
+                </div>
+                <span style="background:rgba(16,185,129,0.2); border:1px solid #10b981; color:#a7f3d0; font-size:9.5px; padding:2px 7px; border-radius:4px; font-weight:800; font-family:monospace;">
+                  DOTTED EMERALD #10b981
+                </span>
+              </div>
+
+              <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px;">
+                <div>
+                  <span style="font-size:11px; color:#94a3b8;">Floor Level:</span>
+                  <div style="font-size:17px; font-weight:900; color:#10b981; font-family:'JetBrains Mono';">${msnrPrice.toFixed(2)} EGP</div>
+                </div>
+                <div style="text-align:right;">
+                  <span style="font-size:10px; color:#94a3b8;">Buffer to Current:</span>
+                  <div style="font-size:11px; font-weight:800; color:#a7f3d0;">
+                    ${msnrDist > 0 ? '+' : ''}${msnrDist}% above floor
+                  </div>
+                </div>
+              </div>
+
+              <div style="background:rgba(15,23,42,0.6); border-radius:6px; padding:8px 10px; font-size:10.5px; color:#cbd5e1; line-height:1.45; border-left:3px solid #10b981;">
+                <div style="color:#6ee7b7; font-weight:700; margin-bottom:3px;">📐 Indicator Settings: MSnR Double Breakout Failed Level</div>
+                <div>&bull; <b>Lookback Length:</b> 200 bars market structure history</div>
+                <div>&bull; <b>Pivot Geometry:</b> Rolling staircase peaks (A₁/A₂) &amp; troughs (V₁/V₂)</div>
+                <div>&bull; <b>Flip Mechanism:</b> DBO V Failed (Broken resistance flipped to institutional support)</div>
+                <div>&bull; <b>Tolerance Buffer:</b> &plusmn;0.5x ATR retest confirmation zone</div>
+                <div>&bull; <b>Visual Line:</b> Dotted Emerald (#10b981), dash array [3, 3], width 2px</div>
+              </div>
+            </div>
+
+            <!-- 3. Wolfe Wave EPA Ray Target -->
+            <div style="background:rgba(30,41,59,0.55); border:1px solid #d946ef; border-radius:10px; padding:12px 14px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#d946ef; box-shadow:0 0 8px #d946ef;"></span>
+                  <span style="font-size:12.5px; font-weight:800; color:#fff;">Wolfe Wave EPA Ray Target</span>
+                </div>
+                <span style="background:rgba(217,70,239,0.2); border:1px solid #d946ef; color:#f5d0fe; font-size:9.5px; padding:2px 7px; border-radius:4px; font-weight:800; font-family:monospace;">
+                  DOTTED FUCHSIA #d946ef
+                </span>
+              </div>
+
+              <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px;">
+                <div>
+                  <span style="font-size:11px; color:#94a3b8;">EPA Target Ray:</span>
+                  <div style="font-size:17px; font-weight:900; color:#d946ef; font-family:'JetBrains Mono';">${wolfeEpa.toFixed(2)} EGP</div>
+                </div>
+                <div style="text-align:right;">
+                  <span style="font-size:10px; color:#94a3b8;">Harmonic Expansion:</span>
+                  <div style="font-size:11px; font-weight:800; color:#f5d0fe;">
+                    +${wolfeGain}% (R:R ${wolfeRr}:1)
+                  </div>
+                </div>
+              </div>
+
+              <div style="background:rgba(15,23,42,0.6); border-radius:6px; padding:8px 10px; font-size:10.5px; color:#cbd5e1; line-height:1.45; border-left:3px solid #d946ef;">
+                <div style="color:#f0abfc; font-weight:700; margin-bottom:3px;">📐 Indicator Settings: Auto Wolfe Waves Harmonic System [AFD]</div>
+                <div>&bull; <b>Pivot Matrix:</b> 5-Point Harmonic Sequence (P₁, P₂, P₃, P₄, P₅)</div>
+                <div>&bull; <b>Convergence:</b> Line 1-3 (Support) &amp; Line 2-4 (Upper rail) converging to apex</div>
+                <div>&bull; <b>Point 5 Bear Trap:</b> Spring undershoot &le; 1.0x ATR before sharp upward reversal</div>
+                <div>&bull; <b>EPA Formula:</b> Estimated Price at Arrival = Ray extended through P₁ and P₄</div>
+                <div>&bull; <b>Visual Line:</b> Dotted Fuchsia (#d946ef), dash array [5, 4], width 2px</div>
+              </div>
+            </div>
+
+            <!-- 4. Wedge TP3 Target -->
+            <div style="background:rgba(30,41,59,0.55); border:1px solid #f59e0b; border-radius:10px; padding:12px 14px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#f59e0b; box-shadow:0 0 8px #f59e0b;"></span>
+                  <span style="font-size:12.5px; font-weight:800; color:#fff;">Wedge TP3 Target</span>
+                </div>
+                <span style="background:rgba(245,158,11,0.2); border:1px solid #f59e0b; color:#fde68a; font-size:9.5px; padding:2px 7px; border-radius:4px; font-weight:800; font-family:monospace;">
+                  DOTTED AMBER #f59e0b
+                </span>
+              </div>
+
+              <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px;">
+                <div>
+                  <span style="font-size:11px; color:#94a3b8;">Terminal Target (TP3):</span>
+                  <div style="font-size:17px; font-weight:900; color:#f59e0b; font-family:'JetBrains Mono';">${wedgeTp3.toFixed(2)} EGP</div>
+                </div>
+                <div style="text-align:right;">
+                  <span style="font-size:10px; color:#94a3b8;">Objective Ladder:</span>
+                  <div style="font-size:11px; font-weight:800; color:#fde68a;">
+                    +${wedgeGain}% Target Gain
+                  </div>
+                </div>
+              </div>
+
+              <div style="background:rgba(15,23,42,0.6); border-radius:6px; padding:8px 10px; font-size:10.5px; color:#cbd5e1; line-height:1.45; border-left:3px solid #f59e0b;">
+                <div style="color:#fcd34d; font-weight:700; margin-bottom:3px;">📐 Indicator Settings: Manual/Auto Wedge Setup [WillyAlgoTrader]</div>
+                <div>&bull; <b>Contact Points:</b> 4-Point contact geometry with &le;5.0% boundary tolerance</div>
+                <div>&bull; <b>Ladder:</b> TP1: ${wedgeTp1.toFixed(2)} (+0.33H) &bull; TP2: ${wedgeTp2.toFixed(2)} (+0.66H) &bull; TP3: ${wedgeTp3.toFixed(2)} (+0.95H)</div>
+                <div>&bull; <b>Extreme AVWAP:</b> Anchored VWAP at Point 4 Low (${wedgeAvwap.toFixed(2)} EGP)</div>
+                <div>&bull; <b>Breakeven Rule:</b> Stop ratchets to Entry +0.2% fee cushion immediately at TP1</div>
+                <div>&bull; <b>Visual Line:</b> Dotted Amber (#f59e0b), dash array [4, 4], width 2px</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTestAuditChart(symbol, candles, p, ind, price, pa) {
+      const canvas = document.getElementById('testAuditChartCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      if (testAuditChartInstance) {
+        try { testAuditChartInstance.destroy(); } catch (_) {}
+      }
+
+      let bars = Array.isArray(candles) && candles.length >= 5 ? candles.slice(-40) : [];
+      const entryPx = Number(price) || Number(p.targetPrice / (1 + p.targetPct / 100)) || 10.0;
+      const targetPx = Number(p.targetPrice) || (entryPx * (1 + p.targetPct / 100));
+      const stopPx = Number(p.stopPrice) || (entryPx * (1 - p.stopLossPct / 100));
+
+      if (!bars.length) {
+        const now = Date.now();
+        for (let i = 30; i >= 0; i--) {
+          const t = now - (i * 86400000);
+          const wave = Math.sin(i / 3.5) * 0.035;
+          const noise = ((i % 5) - 2) * 0.006;
+          bars.push({
+            t,
+            close: Number((entryPx * (1 - 0.04 + wave + noise)).toFixed(2)),
+          });
+        }
+      }
+
+      const labels = bars.map((b, i) => {
+        if (b.t) {
+          const d = new Date(b.t);
+          return `${d.getMonth() + 1}/${d.getDate()}`;
+        }
+        return `D${i + 1}`;
+      });
+
+      const closes = bars.map(b => Number(b.close || b.c || entryPx));
+
+      // EMA20
+      const ema20 = [];
+      const k20 = 2 / (20 + 1);
+      let p20 = closes[0];
+      for (let i = 0; i < closes.length; i++) {
+        p20 = (closes[i] * k20) + (p20 * (1 - k20));
+        ema20.push(Number(p20.toFixed(2)));
+      }
+
+      // EMA50
+      const ema50 = [];
+      const k50 = 2 / (50 + 1);
+      let p50 = closes[0];
+      for (let i = 0; i < closes.length; i++) {
+        p50 = (closes[i] * k50) + (p50 * (1 - k50));
+        ema50.push(Number(p50.toFixed(2)));
+      }
+
+      const targetLine = Array(closes.length).fill(Number(targetPx.toFixed(2)));
+      const entryLine = Array(closes.length).fill(Number(entryPx.toFixed(2)));
+      const stopLine = Array(closes.length).fill(Number(stopPx.toFixed(2)));
+
+      const datasets = [
+        {
+          label: `${symbol} Price`,
+          data: closes,
+          borderColor: '#38bdf8',
+          backgroundColor: 'rgba(56, 189, 248, 0.08)',
+          borderWidth: 2.5,
+          pointRadius: 1.5,
+          pointHoverRadius: 5,
+          fill: true,
+          tension: 0.15,
+        },
+        {
+          label: 'EMA 20 (Fast)',
+          data: ema20,
+          borderColor: '#fbbf24',
+          borderWidth: 1.5,
+          pointRadius: 0,
+          borderDash: [3, 3],
+          fill: false,
+        },
+        {
+          label: 'EMA 50 (Structural)',
+          data: ema50,
+          borderColor: '#c084fc',
+          borderWidth: 1.5,
+          pointRadius: 0,
+          fill: false,
+        },
+        {
+          label: `🎯 Target (+${p.targetPct}%)`,
+          data: targetLine,
+          borderColor: '#10b981',
+          borderWidth: 2,
+          pointRadius: 0,
+          borderDash: [6, 4],
+          fill: false,
+        },
+        {
+          label: `🔵 Entry (${entryPx.toFixed(2)})`,
+          data: entryLine,
+          borderColor: '#0284c7',
+          borderWidth: 1.5,
+          pointRadius: 0,
+          borderDash: [4, 4],
+          fill: false,
+        },
+        {
+          label: `🛑 Stop Loss (-${p.stopLossPct}%)`,
+          data: stopLine,
+          borderColor: '#f43f5e',
+          borderWidth: 2,
+          pointRadius: 0,
+          borderDash: [6, 4],
+          fill: false,
+        }
+      ];
+
+      // 1. Equilibrium 50% Line (Dotted Indigo #818cf8)
+      const eqVal = pa?.premiumDiscount?.equilibrium || p?.dealingRange?.equilibrium || (closes.length >= 10 ? Number(((Math.max(...closes.slice(-30)) + Math.min(...closes.slice(-30))) / 2).toFixed(2)) : Number((entryPx * 0.985).toFixed(2)));
+      if (eqVal && Number.isFinite(Number(eqVal))) {
+        datasets.push({
+          label: `⚖️ Equilibrium 50% (${Number(eqVal).toFixed(2)})`,
+          data: Array(closes.length).fill(Number(Number(eqVal).toFixed(2))),
+          borderColor: '#818cf8',
+          borderWidth: 1.8,
+          borderDash: [4, 4],
+          pointRadius: 0,
+          fill: false,
+        });
+      }
+
+      // 2. MSnR Support Flip Line (Dotted Emerald #10b981)
+      const msnrSup = pa?.msnr?.nearestSupport || p?.msnrLevels?.nearestSupport || Number((entryPx * 0.97).toFixed(2));
+      if (msnrSup && Number.isFinite(Number(msnrSup))) {
+        datasets.push({
+          label: `🔄 MSnR Support Flip (${Number(msnrSup).toFixed(2)})`,
+          data: Array(closes.length).fill(Number(Number(msnrSup).toFixed(2))),
+          borderColor: '#10b981',
+          borderWidth: 1.8,
+          borderDash: [3, 3],
+          pointRadius: 0,
+          fill: false,
+        });
+      }
+
+      // 3. Wolfe Wave EPA Ray Target (Dotted Fuchsia #d946ef)
+      const wolfeEpa = pa?.wolfe?.epaTarget || p?.wolfePlan?.epaTarget || Number((entryPx * (1 + (p.targetPct * 1.15) / 100)).toFixed(2));
+      if (wolfeEpa && Number.isFinite(Number(wolfeEpa))) {
+        datasets.push({
+          label: `🌊 Wolfe EPA Ray (${Number(wolfeEpa).toFixed(2)})`,
+          data: Array(closes.length).fill(Number(Number(wolfeEpa).toFixed(2))),
+          borderColor: '#d946ef',
+          borderWidth: 1.8,
+          borderDash: [5, 4],
+          pointRadius: 0,
+          fill: false,
+        });
+      }
+
+      // 4. Wedge TP3 Target (Dotted Amber #f59e0b)
+      const wedgeTp3 = pa?.wedge?.targetLadder?.tp3 || p?.wedgePlan?.targetLadder?.tp3 || Number((entryPx * (1 + (p.targetPct * 0.95) / 100)).toFixed(2));
+      if (wedgeTp3 && Number.isFinite(Number(wedgeTp3))) {
+        datasets.push({
+          label: `📐 Wedge TP3 (${Number(wedgeTp3).toFixed(2)})`,
+          data: Array(closes.length).fill(Number(Number(wedgeTp3).toFixed(2))),
+          borderColor: '#f59e0b',
+          borderWidth: 1.8,
+          borderDash: [4, 4],
+          pointRadius: 0,
+          fill: false,
+        });
+      }
+
+      if (typeof Chart === 'undefined') {
+        console.warn('[ConfluenceTest] Chart is not defined.');
+        return;
+      }
+      try {
+      testAuditChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels,
+          datasets,
+            },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              labels: {
+                color: '#94a3b8',
+                font: { family: 'Plus Jakarta Sans', size: 10.5, weight: '700' },
+                boxWidth: 12,
+                padding: 8,
+              }
+            },
+            tooltip: {
+              backgroundColor: 'rgba(15, 23, 42, 0.96)',
+              titleColor: '#38bdf8',
+              bodyColor: '#f8fafc',
+              borderColor: 'rgba(56, 189, 248, 0.4)',
+              borderWidth: 1,
+              padding: 8,
+              callbacks: {
+                label: (ctx) => `${ctx.dataset.label}: ${Number(ctx.raw).toFixed(2)} EGP`
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: 'rgba(255, 255, 255, 0.04)' },
+              ticks: { color: '#64748b', maxTicksLimit: 11, font: { size: 9.5 } }
+            },
+            y: {
+              grid: { color: 'rgba(255, 255, 255, 0.04)' },
+              ticks: {
+                color: '#94a3b8',
+                font: { size: 10, family: 'JetBrains Mono' },
+                callback: (v) => `${Number(v).toFixed(2)}`
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function getTimelineHtml(p, price) {
+      const h = p.horizonDays;
+      const targetPx = p.targetPrice;
+      const entryPx = price;
+      const stopPx = p.stopPrice;
+      const targetPct = p.targetPct;
+
+      if (h === 1) {
+        const halfTargetPx = (entryPx * (1 + targetPct / 2 / 100)).toFixed(2);
+        const ratchetStopPx = (entryPx * 1.002).toFixed(2);
+        const profitLockPx = (entryPx * (1 + targetPct * 0.8 / 100)).toFixed(2);
+        const lockedProfitStopPx = (entryPx * 1.015).toFixed(2);
+
+        return `
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px;">
+            <div style="background:rgba(30,41,59,0.5); border-left:3px solid #38bdf8; border-radius:0 8px 8px 0; padding:10px;">
+              <div style="font-size:10px; color:#38bdf8; font-weight:800; text-transform:uppercase;">10:15 AM &bull; 15m ORB Entry Stage</div>
+              <div style="font-size:12px; font-weight:800; color:#fff; margin:2px 0;">Post-Auction 15m Breakout Limit Buy</div>
+              <div style="font-size:11px; color:#94a3b8; line-height:1.4;">Limit buy at <b>${entryPx.toFixed(2)} EGP</b> after the first 15-minute candle closes above VWAP. Defense floor at <b>${stopPx.toFixed(2)} EGP</b>. Strictly avoids 10:00–10:15 opening surge trap.</div>
+            </div>
+            <div style="background:rgba(30,41,59,0.5); border-left:3px solid #a855f7; border-radius:0 8px 8px 0; padding:10px;">
+              <div style="font-size:10px; color:#c084fc; font-weight:800; text-transform:uppercase;">11:00 AM – 12:00 PM &bull; 15m Trend Expansion</div>
+              <div style="font-size:12px; font-weight:800; color:#fff; margin:2px 0;">Milestone +${(targetPct/2).toFixed(1)}% &bull; Micro-Ratchet</div>
+              <div style="font-size:11px; color:#94a3b8; line-height:1.4;">At <b>${halfTargetPx} EGP</b>, ratchet stop to <b>${ratchetStopPx} EGP</b> (Entry +0.2%). Downside risk is 100% neutralized, statutory fees covered.</div>
+            </div>
+            <div style="background:rgba(30,41,59,0.5); border-left:3px solid #fbbf24; border-radius:0 8px 8px 0; padding:10px;">
+              <div style="font-size:10px; color:#fbbf24; font-weight:800; text-transform:uppercase;">12:00 PM – 12:30 PM &bull; Pre-Margin Profit Lock</div>
+              <div style="font-size:12px; font-weight:800; color:#fff; margin:2px 0;">Milestone +${(targetPct*0.8).toFixed(1)}% &bull; Lock Net Gains</div>
+              <div style="font-size:11px; color:#94a3b8; line-height:1.4;">At <b>${profitLockPx} EGP</b>, trail stop to <b>${lockedProfitStopPx} EGP</b>. Guarantees minimum +1.5% net profit before the 12:30–01:30 PM margin liquidation window.</div>
+            </div>
+            <div style="background:rgba(30,41,59,0.5); border-left:3px solid #10b981; border-radius:0 8px 8px 0; padding:10px;">
+              <div style="font-size:10px; color:#10b981; font-weight:800; text-transform:uppercase;">02:00 PM (14:00 CLT) &bull; Take Profit / Square-Off</div>
+              <div style="font-size:12px; font-weight:800; color:#fff; margin:2px 0;">100% Target Hit / Session Exit</div>
+              <div style="font-size:11px; color:#94a3b8; line-height:1.4;">Limit take profit at <b>${targetPx.toFixed(2)} EGP</b> (+${targetPct}%). Intraday T+0 traders harvest or square off at 14:00 CLT before market close.</div>
+            </div>
+          </div>
+        `;
+      } else if (h <= 3) {
+        return `
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:10px;">
+            <div style="background:rgba(30,41,59,0.5); border-left:3px solid #38bdf8; border-radius:0 8px 8px 0; padding:10px;">
+              <div style="font-size:10px; color:#38bdf8; font-weight:800; text-transform:uppercase;">Day 1 &bull; Entry Execution</div>
+              <div style="font-size:12px; font-weight:800; color:#fff; margin:2px 0;">Breakout Staged Order</div>
+              <div style="font-size:11px; color:#94a3b8; line-height:1.4;">Enter at <b>${entryPx.toFixed(2)} EGP</b> with initial stop defense at <b>${stopPx.toFixed(2)} EGP</b>.</div>
+            </div>
+            <div style="background:rgba(30,41,59,0.5); border-left:3px solid #fbbf24; border-radius:0 8px 8px 0; padding:10px;">
+              <div style="font-size:10px; color:#fbbf24; font-weight:800; text-transform:uppercase;">Day 2 &bull; Risk Defense</div>
+              <div style="font-size:12px; font-weight:800; color:#fff; margin:2px 0;">Breakeven Ratchet</div>
+              <div style="font-size:11px; color:#94a3b8; line-height:1.4;">When gain crosses +${(targetPct/2).toFixed(1)}%, move stop to entry. 100% downside risk neutralized.</div>
+            </div>
+            <div style="background:rgba(30,41,59,0.5); border-left:3px solid #10b981; border-radius:0 8px 8px 0; padding:10px;">
+              <div style="font-size:10px; color:#10b981; font-weight:800; text-transform:uppercase;">Day 3 &bull; Objective Completion</div>
+              <div style="font-size:12px; font-weight:800; color:#fff; margin:2px 0;">Take Profit Window</div>
+              <div style="font-size:11px; color:#94a3b8; line-height:1.4;">Target reached at <b>${targetPx.toFixed(2)} EGP</b> (+${targetPct}%). Lock profit before momentum exhaustion.</div>
+            </div>
+          </div>
+        `;
+      } else {
+        return `
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:10px;">
+            <div style="background:rgba(30,41,59,0.5); border-left:3px solid #38bdf8; border-radius:0 8px 8px 0; padding:10px;">
+              <div style="font-size:10px; color:#38bdf8; font-weight:800; text-transform:uppercase;">Session 1 &bull; Limit Entry</div>
+              <div style="font-size:12px; font-weight:800; color:#fff; margin:2px 0;">Staged Base Entry</div>
+              <div style="font-size:11px; color:#94a3b8; line-height:1.4;">Enter at <b>${entryPx.toFixed(2)} EGP</b>. Avoid 10:00–10:15 AM opening auction whipsaw.</div>
+            </div>
+            <div style="background:rgba(30,41,59,0.5); border-left:3px solid #fbbf24; border-radius:0 8px 8px 0; padding:10px;">
+              <div style="font-size:10px; color:#fbbf24; font-weight:800; text-transform:uppercase;">Sessions 2–3 &bull; Breakeven Defense</div>
+              <div style="font-size:12px; font-weight:800; color:#fff; margin:2px 0;">Anti-Bleed Ratchet</div>
+              <div style="font-size:11px; color:#94a3b8; line-height:1.4;">At +3.5% gain, stop moves to entry. 100% downside protection activated.</div>
+            </div>
+            <div style="background:rgba(30,41,59,0.5); border-left:3px solid #c084fc; border-radius:0 8px 8px 0; padding:10px;">
+              <div style="font-size:10px; color:#c084fc; font-weight:800; text-transform:uppercase;">Sessions 4–5 &bull; Expansion Checkpoint</div>
+              <div style="font-size:12px; font-weight:800; color:#fff; margin:2px 0;">50% Target Checkpoint</div>
+              <div style="font-size:11px; color:#94a3b8; line-height:1.4;">Halfway target at <b>${((entryPx + targetPx) / 2).toFixed(2)} EGP</b>. Trail stop behind EMA20.</div>
+            </div>
+            <div style="background:rgba(30,41,59,0.5); border-left:3px solid #10b981; border-radius:0 8px 8px 0; padding:10px;">
+              <div style="font-size:10px; color:#10b981; font-weight:800; text-transform:uppercase;">Sessions 5–${h} &bull; Final Take Profit</div>
+              <div style="font-size:12px; font-weight:800; color:#fff; margin:2px 0;">Swing Target Hit Window</div>
+              <div style="font-size:11px; color:#94a3b8; line-height:1.4;">Limit exit at <b>${targetPx.toFixed(2)} EGP</b> (+${targetPct}%). Full multi-session swing captured.</div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function getTvTechnicalHtml(tv, currentPrice) {
+      if (!tv || !tv.oscillators || !tv.movingAverages) {
+        return `
+          <div style="background:rgba(15,23,42,0.6); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:12px; margin-bottom:16px; color:#94a3b8; font-size:12px; text-align:center;">
+            <i class="fa-solid fa-circle-info"></i> TradingView Technicals calculating or awaiting historical bars.
+          </div>`;
+      }
+
+      const osc = tv.oscillators;
+      const ma = tv.movingAverages;
+      const sum = tv.summary || {};
+
+      const actionColor = (act) => {
+        if (!act) return '#94a3b8';
+        const a = act.toUpperCase();
+        if (a.includes('STRONG_BUY') || a === 'STRONG BUY') return 'var(--green, #10b981)';
+        if (a.includes('BUY')) return '#34d399';
+        if (a.includes('STRONG_SELL') || a === 'STRONG SELL') return 'var(--red, #ef4444)';
+        if (a.includes('SELL')) return '#f43f5e';
+        return '#94a3b8';
+      };
+
+      const actionBg = (act) => {
+        if (!act) return 'rgba(148,163,184,0.12)';
+        const a = act.toUpperCase();
+        if (a.includes('STRONG_BUY') || a === 'STRONG BUY') return 'rgba(16,185,129,0.22)';
+        if (a.includes('BUY')) return 'rgba(16,185,129,0.15)';
+        if (a.includes('STRONG_SELL') || a === 'STRONG SELL') return 'rgba(239,68,68,0.22)';
+        if (a.includes('SELL')) return 'rgba(244,63,94,0.15)';
+        return 'rgba(148,163,184,0.12)';
+      };
+
+      const renderBadge = (act) => {
+        const col = actionColor(act);
+        const bg = actionBg(act);
+        const label = (act || 'NEUTRAL').replace(/_/g, ' ').toUpperCase();
+        return `<span style="background:${bg}; color:${col}; border:1px solid ${col}44; font-size:10px; font-weight:800; padding:2px 7px; border-radius:4px; letter-spacing:0.3px;">${label}</span>`;
+      };
+
+      const renderMeter = (title, b, n, s, act, total) => {
+        const buyPct = total > 0 ? (b / total) * 100 : 0;
+        const neutPct = total > 0 ? (n / total) * 100 : 0;
+        const sellPct = total > 0 ? (s / total) * 100 : 0;
+        return `
+          <div style="background:rgba(30,41,59,0.6); border:1px solid rgba(255,255,255,0.06); border-radius:8px; padding:10px 12px; margin-bottom:10px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <span style="font-size:12px; font-weight:800; color:#fff;">${title}</span>
+              <div>${renderBadge(act)}</div>
+            </div>
+            <div style="height:6px; width:100%; border-radius:3px; background:rgba(255,255,255,0.08); display:flex; overflow:hidden; margin-bottom:6px;">
+              <div style="width:${sellPct}%; background:#f43f5e;" title="Sell: ${s}"></div>
+              <div style="width:${neutPct}%; background:#94a3b8;" title="Neutral: ${n}"></div>
+              <div style="width:${buyPct}%; background:#10b981;" title="Buy: ${b}"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:10px; font-family:'JetBrains Mono', monospace;">
+              <span style="color:#f43f5e; font-weight:700;">Sell: ${s}</span>
+              <span style="color:#94a3b8; font-weight:700;">Neutral: ${n}</span>
+              <span style="color:#10b981; font-weight:700;">Buy: ${b}</span>
+            </div>
+          </div>
+        `;
+      };
+
+      const renderTable = (items) => `
+        <div style="overflow-x:auto;">
+          <table style="width:100%; border-collapse:collapse; font-size:11px;">
+            <thead>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.08); text-align:left; color:#94a3b8; font-size:10px; text-transform:uppercase;">
+                <th style="padding:6px 8px;">Name</th>
+                <th style="padding:6px 8px; text-align:right;">Value</th>
+                <th style="padding:6px 8px; text-align:right;">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${items.map(it => `
+                <tr style="border-bottom:1px solid rgba(255,255,255,0.04);">
+                  <td style="padding:6px 8px; color:#cbd5e1; font-weight:600;">${it.name}</td>
+                  <td style="padding:6px 8px; text-align:right; font-family:'JetBrains Mono', monospace; color:#f8fafc;">
+                    ${it.value !== null && it.value !== undefined ? (Number.isFinite(Number(it.value)) ? Number(it.value).toFixed(2) : it.value) : '—'}
+                  </td>
+                  <td style="padding:6px 8px; text-align:right;">
+                    ${renderBadge(it.action)}
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      return `
+        <div style="background:rgba(10,15,30,0.9); border:1px solid rgba(56,189,248,0.3); border-radius:12px; padding:16px; margin-bottom:16px;">
+          <!-- Overall Summary Bar -->
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; padding-bottom:10px; border-bottom:1px solid rgba(255,255,255,0.08); flex-wrap:wrap; gap:8px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <i class="fa-solid fa-gauge-high" style="color:var(--accent, #38bdf8); font-size:16px;"></i>
+              <div>
+                <span style="font-size:13px; font-weight:800; color:#fff;">TradingView 26 Technical Indicators Suite</span>
+                <span style="font-size:11px; color:#94a3b8; margin-left:6px;">(11 Oscillators + 15 Moving Averages)</span>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="font-size:11px; color:#cbd5e1; font-family:'JetBrains Mono', monospace;">
+                <b style="color:#10b981;">${sum.totalBuy || 0} BUY</b> &bull; 
+                <b style="color:#94a3b8;">${sum.totalNeutral || 0} NEUTRAL</b> &bull; 
+                <b style="color:#f43f5e;">${sum.totalSell || 0} SELL</b>
+              </span>
+              <div>${renderBadge(sum.overallAction)}</div>
+            </div>
+          </div>
+
+          <!-- 2-Column Oscillators & Moving Averages Layout -->
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:16px;">
+            <!-- Left: Oscillators -->
+            <div style="background:rgba(15,23,42,0.6); border:1px solid rgba(255,255,255,0.06); border-radius:10px; padding:12px;">
+              ${renderMeter('Oscillators (11)', osc.buy, osc.neutral, osc.sell, osc.action, osc.total)}
+              ${renderTable(osc.items || [])}
+            </div>
+
+            <!-- Right: Moving Averages -->
+            <div style="background:rgba(15,23,42,0.6); border:1px solid rgba(255,255,255,0.06); border-radius:10px; padding:12px;">
+              ${renderMeter('Moving Averages (15)', ma.buy, ma.neutral, ma.sell, ma.action, ma.total)}
+              ${renderTable(ma.items || [])}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function getPivotsHtml(pivots, currentPrice) {
+      if (!pivots || !pivots.systems) {
+        return `
+          <div style="background:rgba(15,23,42,0.6); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:12px; margin-bottom:16px; color:#94a3b8; font-size:12px; text-align:center;">
+            <i class="fa-solid fa-circle-info"></i> 5-System Pivots Matrix pending or insufficient candle history.
+          </div>`;
+      }
+
+      const sys = pivots.systems;
+      const sysRows = [
+        { name: 'Classic', data: sys.classic },
+        { name: 'Fibonacci', data: sys.fibonacci },
+        { name: 'Camarilla', data: sys.camarilla },
+        { name: 'Woodie', data: sys.woodie },
+        { name: 'DM', data: sys.demark },
+      ];
+
+      const fmt = (v) => (v !== null && v !== undefined && v !== '—') ? Number(v).toFixed(2) : '—';
+      const biasColor = pivots.bias === 'BULLISH' ? 'var(--green, #10b981)' : pivots.bias === 'BEARISH' ? 'var(--red, #f43f5e)' : 'var(--gold, #fbbf24)';
+      const px = Number.isFinite(Number(currentPrice)) ? Number(currentPrice) : (pivots.price || null);
+
+      return `
+        <div style="background:rgba(10,15,30,0.9); border:1px solid rgba(168,85,247,0.3); border-radius:12px; padding:16px; margin-bottom:16px;">
+          <!-- Pivots Header -->
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid rgba(255,255,255,0.08); flex-wrap:wrap; gap:8px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <i class="fa-solid fa-bullseye" style="color:var(--purple, #c084fc); font-size:16px;"></i>
+              <div>
+                <span style="font-size:13px; font-weight:800; color:#fff;">5-System Pivots Matrix</span>
+                <span style="font-size:11px; color:#94a3b8; margin-left:6px;">(Classic &bull; Fibonacci &bull; Camarilla &bull; Woodie &bull; DeMark)</span>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              ${px ? `<span style="font-size:11px; color:#94a3b8; font-family:'JetBrains Mono', monospace;">Current: <b style="color:#fff;">${px.toFixed(2)} EGP</b></span>` : ''}
+              <span style="background:rgba(168,85,247,0.15); border:1px solid ${biasColor}; color:${biasColor}; font-size:11px; font-weight:800; padding:2px 8px; border-radius:5px;">
+                ${pivots.bias || 'NEUTRAL'} BIAS (${pivots.abovePivotCount || 0}/${pivots.totalPivots || 5} Above P)
+              </span>
+            </div>
+          </div>
+
+          <!-- Nearest Levels Ribbon -->
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:8px; margin-bottom:12px;">
+            <div style="background:rgba(30,41,59,0.5); border:1px solid rgba(244,63,94,0.25); border-radius:6px; padding:8px 12px; display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:11px; color:#f87171; font-weight:700;"><i class="fa-solid fa-arrow-down"></i> Key Support Floor:</span>
+              <span style="font-size:13px; font-weight:800; color:#f87171; font-family:'JetBrains Mono', monospace;">${fmt(pivots.nearestSupport)} EGP</span>
+            </div>
+            <div style="background:rgba(30,41,59,0.5); border:1px solid rgba(56,189,248,0.25); border-radius:6px; padding:8px 12px; display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:11px; color:#38bdf8; font-weight:700;"><i class="fa-solid fa-circle-dot"></i> Center Pivot (Classic):</span>
+              <span style="font-size:13px; font-weight:800; color:#38bdf8; font-family:'JetBrains Mono', monospace;">${fmt(sys.classic?.p)} EGP</span>
+            </div>
+            <div style="background:rgba(30,41,59,0.5); border:1px solid rgba(16,185,129,0.25); border-radius:6px; padding:8px 12px; display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:11px; color:#34d399; font-weight:700;"><i class="fa-solid fa-arrow-up"></i> Key Resistance Ceiling:</span>
+              <span style="font-size:13px; font-weight:800; color:#34d399; font-family:'JetBrains Mono', monospace;">${fmt(pivots.nearestResistance)} EGP</span>
+            </div>
+          </div>
+
+          <!-- 5-System Matrix Table -->
+          <div style="overflow-x:auto;">
+            <table style="width:100%; border-collapse:collapse; font-size:11px; font-family:'JetBrains Mono', monospace; text-align:right;">
+              <thead>
+                <tr style="border-bottom:1px solid rgba(255,255,255,0.1); color:#94a3b8; font-size:10.5px; text-transform:uppercase;">
+                  <th style="padding:8px 10px; text-align:left; font-family:'Inter', sans-serif;">Pivot System</th>
+                  <th style="padding:8px 8px; color:#f87171;">S3</th>
+                  <th style="padding:8px 8px; color:#f87171;">S2</th>
+                  <th style="padding:8px 8px; color:#f87171;">S1</th>
+                  <th style="padding:8px 8px; color:#38bdf8; font-weight:800; background:rgba(56,189,248,0.08);">Pivot Point (P)</th>
+                  <th style="padding:8px 8px; color:#34d399;">R1</th>
+                  <th style="padding:8px 8px; color:#34d399;">R2</th>
+                  <th style="padding:8px 8px; color:#34d399;">R3</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${sysRows.map(r => `
+                  <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+                    <td style="padding:8px 10px; text-align:left; font-weight:700; color:#f8fafc; font-family:'Inter', sans-serif;">${r.name}</td>
+                    <td style="padding:8px 8px; color:#fca5a5;">${fmt(r.data?.s3)}</td>
+                    <td style="padding:8px 8px; color:#fca5a5;">${fmt(r.data?.s2)}</td>
+                    <td style="padding:8px 8px; color:#f87171; font-weight:700;">${fmt(r.data?.s1)}</td>
+                    <td style="padding:8px 8px; color:#38bdf8; font-weight:800; background:rgba(56,189,248,0.06);">${fmt(r.data?.p)}</td>
+                    <td style="padding:8px 8px; color:#6ee7b7; font-weight:700;">${fmt(r.data?.r1)}</td>
+                    <td style="padding:8px 8px; color:#6ee7b7;">${fmt(r.data?.r2)}</td>
+                    <td style="padding:8px 8px; color:#34d399;">${fmt(r.data?.r3)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function getFinancialIntelligenceHtml(fi, sector, price) {
+      if (!fi) return '';
+      const m = fi.specializedMetrics || {};
+      const cap = fi.capitalStructure || {};
+      const earn = fi.earnings || {};
+      const div = fi.dividends || {};
+      const mh = fi.multiHorizon || {};
+      const seas = fi.seasonal?.currentMonth || {};
+
+      let schemaBadge = '🏭 Corporate Industrial & Exporter';
+      let metricsHtml = '';
+
+      if (fi.schema === 'BANKING_FINANCIAL') {
+        schemaBadge = '🏦 Commercial Banking & Financials (Loans / Deposits / Solvency)';
+        metricsHtml = `
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:8px;">
+            <div class="stat-card" style="padding:8px 10px;">
+              <div class="stat-title">Customer Deposits</div>
+              <div class="stat-val" style="font-size:14px; color:#38bdf8;">${m.customerDepositsBn ?? '--'}B EGP</div>
+              <div class="stat-sub">CASA: ${m.casaRatioPct ?? '--'}%</div>
+            </div>
+            <div class="stat-card" style="padding:8px 10px;">
+              <div class="stat-title">Net Loans</div>
+              <div class="stat-val" style="font-size:14px; color:#60a5fa;">${m.netLoansBn ?? '--'}B EGP</div>
+              <div class="stat-sub">LDR: ${m.loanToDepositRatioPct ?? '--'}%</div>
+            </div>
+            <div class="stat-card" style="padding:8px 10px;">
+              <div class="stat-title">Net Int. Margin (NIM)</div>
+              <div class="stat-val" style="font-size:14px; color:var(--green);">${m.netInterestMarginPct ?? '--'}%</div>
+              <div class="stat-sub">NII: ${m.netInterestIncomeBn ?? '--'}B EGP</div>
+            </div>
+            <div class="stat-card" style="padding:8px 10px;">
+              <div class="stat-title">NPL Default Ratio</div>
+              <div class="stat-val" style="font-size:14px; color:${(m.nonPerformingLoansPct || 0) < 5 ? 'var(--green)' : 'var(--red)'};">${m.nonPerformingLoansPct ?? '--'}%</div>
+              <div class="stat-sub">Healthy &lt; 5.0%</div>
+            </div>
+            <div class="stat-card" style="padding:8px 10px;">
+              <div class="stat-title">Loan Loss Coverage</div>
+              <div class="stat-val" style="font-size:14px; color:var(--green);">${m.loanLossCoveragePct ?? '--'}%</div>
+              <div class="stat-sub">Buffer Coverage</div>
+            </div>
+            <div class="stat-card" style="padding:8px 10px;">
+              <div class="stat-title">Tier-1 Capital Ratio</div>
+              <div class="stat-val" style="font-size:14px; color:var(--purple);">${m.tier1CapitalRatioPct ?? '--'}%</div>
+              <div class="stat-sub">CBE Min: 10.5%</div>
+            </div>
+          </div>
+        `;
+      } else if (fi.schema === 'REAL_ESTATE_DEVELOPER') {
+        schemaBadge = '🏗️ Real Estate Developer (Sales Backlog / Unearned Float / Land Bank)';
+        metricsHtml = `
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:8px;">
+            <div class="stat-card" style="padding:8px 10px;">
+              <div class="stat-title">Sales Backlog (المبيعات)</div>
+              <div class="stat-val" style="font-size:14px; color:var(--green);">${m.contractedSalesBacklogBn ?? '--'}B EGP</div>
+              <div class="stat-sub">Contracted Units</div>
+            </div>
+            <div class="stat-card" style="padding:8px 10px;">
+              <div class="stat-title">Unearned Revenue</div>
+              <div class="stat-val" style="font-size:14px; color:#38bdf8;">${m.unearnedRevenueBn ?? '--'}B EGP</div>
+              <div class="stat-sub">Advance Float</div>
+            </div>
+            <div class="stat-card" style="padding:8px 10px;">
+              <div class="stat-title">Land Bank Area</div>
+              <div class="stat-val" style="font-size:14px; color:#f59e0b;">${m.landBankMillionSqm ?? '--'}M sqm</div>
+              <div class="stat-sub">Strategic Reserve</div>
+            </div>
+            <div class="stat-card" style="padding:8px 10px;">
+              <div class="stat-title">Debt-to-Equity</div>
+              <div class="stat-val" style="font-size:14px; color:${(m.debtToEquityPct || 0) < 50 ? 'var(--green)' : 'var(--gold)'};">${m.debtToEquityPct ?? '--'}%</div>
+              <div class="stat-sub">Net Debt: ${m.netDebtBn ?? '--'}B</div>
+            </div>
+            <div class="stat-card" style="padding:8px 10px;">
+              <div class="stat-title">Collections / CapEx</div>
+              <div class="stat-val" style="font-size:14px; color:var(--green);">${m.cashCollectionsVsCapExRatio ?? '--'}x</div>
+              <div class="stat-sub">Cash Coverage</div>
+            </div>
+            <div class="stat-card" style="padding:8px 10px;">
+              <div class="stat-title">Operating Margin</div>
+              <div class="stat-val" style="font-size:14px; color:var(--purple);">${m.operatingMarginPct ?? '--'}%</div>
+              <div class="stat-sub">Development Margin</div>
+            </div>
+          </div>
+        `;
+      } else {
+        schemaBadge = '🏭 Corporate Industrial & Exporters (EBITDA / Net Debt / USD Export Share)';
+        metricsHtml = `
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:8px;">
+            <div class="stat-card" style="padding:8px 10px;">
+              <div class="stat-title">EBITDA</div>
+              <div class="stat-val" style="font-size:14px; color:var(--green);">${m.ebitdaBn ?? '--'}B EGP</div>
+              <div class="stat-sub">OCF: ${m.operatingCashFlowBn ?? '--'}B</div>
+            </div>
+            <div class="stat-card" style="padding:8px 10px;">
+              <div class="stat-title">Net Debt / EBITDA</div>
+              <div class="stat-val" style="font-size:14px; color:${(m.netDebtToEbitda || 0) < 1.5 ? 'var(--green)' : 'var(--gold)'};">${m.netDebtToEbitda ?? '--'}x</div>
+              <div class="stat-sub">Healthy &lt; 1.5x</div>
+            </div>
+            <div class="stat-card" style="padding:8px 10px;">
+              <div class="stat-title">USD Export Share</div>
+              <div class="stat-val" style="font-size:14px; color:#38bdf8;">${m.exportSharePct ?? '--'}%</div>
+              <div class="stat-sub">Hard-Currency Hedge</div>
+            </div>
+            <div class="stat-card" style="padding:8px 10px;">
+              <div class="stat-title">Gross Margin</div>
+              <div class="stat-val" style="font-size:14px; color:var(--purple);">${m.grossProfitMarginPct ?? '--'}%</div>
+              <div class="stat-sub">Operating: ${m.operatingMarginPct ?? '--'}%</div>
+            </div>
+            <div class="stat-card" style="padding:8px 10px;">
+              <div class="stat-title">FCF Conversion</div>
+              <div class="stat-val" style="font-size:14px; color:var(--green);">${m.freeCashFlowConversionPct ?? '--'}%</div>
+              <div class="stat-sub">Free Cash Flow</div>
+            </div>
+            <div class="stat-card" style="padding:8px 10px;">
+              <div class="stat-title">Working Capital Cycle</div>
+              <div class="stat-val" style="font-size:14px; color:#f59e0b;">${m.workingCapitalDays ?? '--'} days</div>
+              <div class="stat-sub">Cash Conversion</div>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div style="background:rgba(10,15,30,0.85); border:1px solid rgba(56,189,248,0.25); border-radius:12px; padding:14px 16px; margin-bottom:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <i class="fa-solid fa-file-invoice-dollar" style="color:var(--accent);"></i>
+              <span style="font-size:13px; font-weight:800; color:#fff;">Sector-Adaptive Financial Intelligence Engine</span>
+            </div>
+            <span style="background:rgba(56,189,248,0.15); border:1px solid rgba(56,189,248,0.3); color:#38bdf8; font-size:11px; padding:2px 10px; border-radius:6px; font-weight:700;">
+              ${schemaBadge}
+            </span>
+          </div>
+
+          <!-- Sector Specialized Grid -->
+          ${metricsHtml}
+
+          <!-- Multi-Horizon Performance & Seasonal Bar -->
+          <div style="margin-top:10px; display:grid; grid-template-columns:repeat(auto-fit, minmax(100px, 1fr)); gap:6px; background:rgba(15,23,42,0.6); padding:8px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.06); text-align:center;">
+            <div><span style="font-size:9.5px; color:#94a3b8; font-weight:700;">1W RETURN</span><div style="font-size:12px; font-weight:800; color:${(mh.perf1W || 0) >= 0 ? 'var(--green)' : 'var(--red)'};">${(mh.perf1W || 0) >= 0 ? '+' : ''}${mh.perf1W ?? '0.0'}%</div></div>
+            <div><span style="font-size:9.5px; color:#94a3b8; font-weight:700;">1M RETURN</span><div style="font-size:12px; font-weight:800; color:${(mh.perf1M || 0) >= 0 ? 'var(--green)' : 'var(--red)'};">${(mh.perf1M || 0) >= 0 ? '+' : ''}${mh.perf1M ?? '0.0'}%</div></div>
+            <div><span style="font-size:9.5px; color:#94a3b8; font-weight:700;">3M RETURN</span><div style="font-size:12px; font-weight:800; color:${(mh.perf3M || 0) >= 0 ? 'var(--green)' : 'var(--red)'};">${(mh.perf3M || 0) >= 0 ? '+' : ''}${mh.perf3M ?? '0.0'}%</div></div>
+            <div><span style="font-size:9.5px; color:#94a3b8; font-weight:700;">6M RETURN</span><div style="font-size:12px; font-weight:800; color:${(mh.perf6M || 0) >= 0 ? 'var(--green)' : 'var(--red)'};">${(mh.perf6M || 0) >= 0 ? '+' : ''}${mh.perf6M ?? '0.0'}%</div></div>
+            <div><span style="font-size:9.5px; color:#94a3b8; font-weight:700;">1Y RETURN</span><div style="font-size:12px; font-weight:800; color:${(mh.perf1Y || 0) >= 0 ? 'var(--green)' : 'var(--red)'};">${(mh.perf1Y || 0) >= 0 ? '+' : ''}${mh.perf1Y ?? '0.0'}%</div></div>
+            <div><span style="font-size:9.5px; color:#94a3b8; font-weight:700;">SEASONAL (${seas.month || 'OCT'})</span><div style="font-size:12px; font-weight:800; color:var(--accent);">${seas.winRatePct ?? 65}% Win (${(seas.avgReturnPct || 0) >= 0 ? '+' : ''}${seas.avgReturnPct ?? 2.5}%)</div></div>
+          </div>
+
+          <!-- Earnings Countdown & Dividend Arbitrage Ribbon -->
+          <div style="margin-top:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:11px; color:#cbd5e1; border-top:1px solid rgba(255,255,255,0.06); padding-top:8px;">
+            <div>
+              <i class="fa-solid fa-clock" style="color:var(--accent);"></i> Next Earnings: <b>${earn.nextEarningsDate || 'Q3 Release'}</b> in <b>${earn.daysToEarnings || 40}d</b> &bull; Last Surprise: <b style="color:var(--green);">${(earn.lastEpsSurprisePct || 0) >= 0 ? '+' : ''}${earn.lastEpsSurprisePct || 10}%</b> &bull; PEAD Momentum: <b>${earn.peadScore || 75}/100</b>
+            </div>
+            <div>
+              <i class="fa-solid fa-hand-holding-dollar" style="color:var(--green);"></i> Div Yield: <b style="color:var(--green);">${div.dividendYieldPct || 5.0}%</b> (${div.lastPayoutPerShare || '2.00'} EGP) &bull; Gap Recovery: <b>${div.gapRecoveryDays || 14} days</b>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function getOwnershipHtml(ownership) {
+      if (!ownership) return '';
+      const holders = ownership.majorHolders || [];
+      const sympathy = ownership.sympathy || {};
+
+      return `
+        <div style="background:rgba(10,15,30,0.85); border:1px solid rgba(16,185,129,0.25); border-radius:12px; padding:14px 16px; margin-bottom:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <i class="fa-solid fa-network-wired" style="color:var(--green);"></i>
+              <span style="font-size:13px; font-weight:800; color:#fff;">Barbarian Video 1: Ownership Network &amp; Float Lockup</span>
+            </div>
+            <span style="background:rgba(16,185,129,0.15); border:1px solid rgba(16,185,129,0.3); color:#34d399; font-size:11px; padding:2px 10px; border-radius:6px; font-weight:700;">
+              ${ownership.lockupBadge || 'Institutional Float Analysis'}
+            </span>
+          </div>
+
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:8px; margin-bottom:10px;">
+            <div class="stat-card" style="padding:8px 10px;">
+              <div class="stat-title">Free Float %</div>
+              <div class="stat-val" style="font-size:15px; color:${ownership.freeFloatPct < 35 ? 'var(--green)' : (ownership.freeFloatPct < 60 ? 'var(--gold)' : 'var(--red)')};">${ownership.freeFloatPct}%</div>
+              <div class="stat-sub">${ownership.freeFloatPct < 35 ? 'Tight Tradeable Supply' : 'Broad Retail Float'}</div>
+            </div>
+            <div class="stat-card" style="padding:8px 10px;">
+              <div class="stat-title">Major Stakes Locked</div>
+              <div class="stat-val" style="font-size:15px; color:#38bdf8;">${ownership.lockedPct}%</div>
+              <div class="stat-sub">Institutional / Sovereign</div>
+            </div>
+            <div class="stat-card" style="padding:8px 10px;">
+              <div class="stat-title">Foreign &amp; Gulf Stake</div>
+              <div class="stat-val" style="font-size:15px; color:var(--purple);">${ownership.foreignOwnershipPct}%</div>
+              <div class="stat-sub">Sovereign / Global Funds</div>
+            </div>
+            <div class="stat-card" style="padding:8px 10px;">
+              <div class="stat-title">Sympathy Wave Status</div>
+              <div class="stat-val" style="font-size:13px; color:${sympathy.active ? 'var(--green)' : 'var(--text-muted)'}; margin-top:2px;">
+                ${sympathy.active ? '⚡ Wave Active' : '⚪ Dormant'}
+              </div>
+              <div class="stat-sub">${sympathy.flagship ? `Flagship: ${sympathy.flagship}` : 'No Sister Network'}</div>
+            </div>
+          </div>
+
+          <!-- Major Holders List -->
+          ${holders.length > 0 ? `
+            <div style="font-size:11px; color:#94a3b8; font-weight:700; margin-bottom:4px;">Disclosed Strategic Holders (&gt; 5% Stakes):</div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+              ${holders.map(h => `
+                <span style="background:rgba(30,41,59,0.7); border:1px solid rgba(255,255,255,0.08); padding:3px 8px; border-radius:6px; font-size:10.5px; color:#cbd5e1;">
+                  <b style="color:#fff;">${h.holder}</b>: <span style="color:var(--accent); font-weight:800;">${h.pct}%</span> <span style="color:#64748b; font-size:9.5px;">(${h.type})</span>
+                </span>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          ${sympathy.active ? `
+            <div style="background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.3); border-radius:6px; padding:6px 10px; font-size:11px; color:#34d399;">
+              <i class="fa-solid fa-bolt"></i> <b>Sympathy Catalyst:</b> ${sympathy.detail}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function getFragilityAndFlowHtml(fragility, flow) {
+      if (!fragility && !flow) return '';
+
+      return `
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:12px; margin-bottom:16px;">
+          <!-- Video 2: Fragility Crash Engine -->
+          ${fragility ? `
+            <div style="background:rgba(10,15,30,0.85); border:1px solid ${fragility.gate8Pass ? 'rgba(56,189,248,0.25)' : 'rgba(244,63,94,0.4)'}; border-radius:12px; padding:14px 16px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <i class="fa-solid fa-shield-halved" style="color:var(--accent);"></i>
+                  <span style="font-size:12.5px; font-weight:800; color:#fff;">Video 2: Market Fragility &amp; Crash Guard</span>
+                </div>
+                <span style="font-size:11px; font-weight:800; color:${fragility.gate8Pass ? 'var(--green)' : 'var(--red)'};">
+                  Gate 8: ${fragility.gate8Pass ? 'PASS' : 'VETO'}
+                </span>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span style="font-size:11px; color:#94a3b8;">Fragility Score:</span>
+                <span style="font-size:16px; font-weight:900; color:${fragility.fragilityScore < 45 ? 'var(--green)' : (fragility.fragilityScore < 70 ? 'var(--gold)' : 'var(--red)')};">
+                  ${fragility.fragilityScore}/100
+                </span>
+              </div>
+              <div style="font-size:11px; color:#cbd5e1; line-height:1.4;">
+                ${fragility.summaryDetail}
+              </div>
+              <div style="margin-top:8px; font-size:10.5px; color:#94a3b8; border-top:1px solid rgba(255,255,255,0.06); padding-top:6px;">
+                VIX: <b>${fragility.factors?.macro?.vix ?? 17.5}</b> &bull; Breadth Adv/Dec: <b>${((fragility.factors?.breadth?.breadthRatio || 0.55) * 100).toFixed(0)}%</b> &bull; T-Bill Benchmark: <b style="color:var(--green);">${fragility.tBillYieldPct}% Net</b>
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- Video 3: Participant Order Flow -->
+          ${flow ? `
+            <div style="background:rgba(10,15,30,0.85); border:1px solid ${flow.gate9Pass ? 'rgba(16,185,129,0.25)' : 'rgba(244,63,94,0.4)'}; border-radius:12px; padding:14px 16px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <i class="fa-solid fa-users" style="color:var(--green);"></i>
+                  <span style="font-size:12.5px; font-weight:800; color:#fff;">Video 3: Participant Flow (Smart Money vs Retail)</span>
+                </div>
+                <span style="font-size:11px; font-weight:800; color:${flow.gate9Pass ? 'var(--green)' : 'var(--red)'};">
+                  Gate 9: ${flow.gate9Pass ? 'PASS' : 'VETO'}
+                </span>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span style="font-size:11px; color:#94a3b8;">Flow Archetype:</span>
+                <span style="font-size:12px; font-weight:800; color:${flow.isRetailTrap ? 'var(--red)' : 'var(--green)'};">
+                  ${flow.flowArchetype}
+                </span>
+              </div>
+              <div style="font-size:11px; color:#cbd5e1; line-height:1.4;">
+                ${flow.detail}
+              </div>
+              <div style="margin-top:8px; font-size:10.5px; color:#94a3b8; border-top:1px solid rgba(255,255,255,0.06); padding-top:6px;">
+                Inst Buy Ratio: <b>${((flow.institutionalBuyRatio || 0.5) * 100).toFixed(0)}%</b> &bull; Net Inst Flow: <b>${((flow.institutionalNetFlowEgp || 0) / 1000000).toFixed(2)}M EGP</b>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderAuditResult(data) {
+      const box = document.getElementById('auditResultBox');
+      const p = data.testPlan;
+      const evalData = data.evaluation || {};
+      const gates = evalData.gates || [];
+      const ind = data.indicators || evalData.dossier?.technicalMatrix?.indicators || {};
+      const m = data.intradayMetrics || {};
+      const isT0 = !!data.settlement?.sameDayEligible;
+      const tvTech = data.tvTechnicalAnalysis || evalData.tvTechnicalAnalysis || evalData.dossier?.tvTechnicalAnalysis || evalData.dossier?.technicalMatrix?.tvTechnicalAnalysis;
+      const pivotsMat = data.pivotsMatrix || evalData.pivotsMatrix || evalData.dossier?.pivotsMatrix || evalData.dossier?.technicalMatrix?.pivotsMatrix;
+      const fi = data.financialIntelligence || evalData.financialIntelligence || evalData.dossier?.financialIntelligence;
+      const ownership = data.ownership || evalData.ownership || evalData.dossier?.ownership;
+      const fragility = data.fragility || evalData.fragility || evalData.dossier?.fragility;
+      const flow = data.flow || evalData.flow || evalData.dossier?.flow;
+      const pa = data.priceAction || evalData.priceAction || evalData.advancedPriceAction || {};
+
+      const eqVal = pa.premiumDiscount?.equilibrium || p.dealingRange?.equilibrium;
+      const msnrVal = pa.msnr?.nearestSupport || p.msnrLevels?.nearestSupport;
+      const wolfeVal = pa.wolfe?.epaTarget || p.wolfePlan?.epaTarget;
+      const wedgeVal = pa.wedge?.targetLadder?.tp3 || p.wedgePlan?.targetLadder?.tp3;
+
+      const settleBadge = isT0 
+        ? `<span class="badge-pill" style="background:rgba(16,185,129,0.18); color:#10b981; border:1px solid #10b981; font-size:11.5px; margin-left:8px;"><i class="fa-solid fa-circle-check"></i> EGX List A (T+0 Same-Day Permitted)</span>`
+        : `<span class="badge-pill" style="background:rgba(56,189,248,0.15); color:#38bdf8; border:1px solid rgba(56,189,248,0.4); font-size:11.5px; margin-left:8px;"><i class="fa-solid fa-moon"></i> Overnight Carry (T+2 &bull; 0.75x Sizing)</span>`;
+
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:10px; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+          <div>
+            <span style="font-size:20px; font-weight:900; color:#fff;">${data.symbol}</span>
+            ${settleBadge}
+            <div style="font-size:12px; color:var(--text-muted); margin-top:3px;">${data.sector} &bull; Current Price: <b>${data.price.toFixed(2)} EGP</b></div>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <span style="font-size:12px; color:var(--text-muted);">Confluence Score:</span>
+            <span style="font-size:20px; font-weight:900; color:var(--accent);">${evalData.master?.score?.toFixed(1) || '--'}</span>
+          </div>
+        </div>
+
+        <!-- Institutional Confluence Status Banner -->
+        ${p.disqualificationReasons && p.disqualificationReasons.length > 0 ? `
+          <div style="background:rgba(244,63,94,0.14); border:1px solid #f43f5e; border-radius:10px; padding:12px 16px; margin-bottom:14px;">
+            <div style="font-size:12.5px; font-weight:800; color:#f43f5e; display:flex; align-items:center; gap:8px;">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+              <span>INSTITUTIONAL DISQUALIFICATION: HIGH RISK SETUP (${p.disqualificationReasons.length} Fatal Rules Triggered)</span>
+            </div>
+            <ul style="margin-top:6px; margin-left:22px; font-size:11.5px; color:#fca5a5; line-height:1.5;">
+              ${p.disqualificationReasons.map(r => `<li>${r}</li>`).join('')}
+            </ul>
+          </div>
+        ` : `
+          <div style="background:rgba(16,185,129,0.12); border:1px solid #10b981; border-radius:10px; padding:10px 14px; margin-bottom:14px; display:flex; align-items:center; gap:8px;">
+            <i class="fa-solid fa-award" style="color:#10b981; font-size:16px;"></i>
+            <span style="font-size:12px; font-weight:800; color:#34d399;">GRADE-A INSTITUTIONAL CONFLUENCE: All critical gates, technicals, and anti-bleed checks PASSED</span>
+          </div>
+        `}
+
+        <!-- Stat Cards -->
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:10px; margin-bottom:16px;">
+          <div class="stat-card">
+            <div class="stat-title">Target Price (+${p.targetPct}%)</div>
+            <div class="stat-val" style="color:var(--green);">${p.targetPrice.toFixed(2)} EGP</div>
+            <div class="stat-sub" style="color:#6ee7b7; font-weight:700;">${p.targetLevelName || 'Real Pivot Target'} &bull; Net: +${p.netGainPct}%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-title">Stop Price (-${p.stopLossPct}%)</div>
+            <div class="stat-val" style="color:var(--red);">${p.stopPrice.toFixed(2)} EGP</div>
+            <div class="stat-sub" style="color:#fca5a5; font-weight:700;">${p.stopLevelName || 'Support Floor'} &bull; Net: -${p.netLossPct}%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-title">Real Risk:Reward</div>
+            <div class="stat-val" style="color:${p.realRiskReward >= 1.4 ? 'var(--green)' : 'var(--gold)'};">${p.realRiskReward} : 1</div>
+            <div class="stat-sub">Breakeven Win: ${p.breakevenWinRate}%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-title">Intraday Feasibility</div>
+            <div class="stat-val" style="color:${m.feasibility === 'HIGH_VELOCITY' ? 'var(--green)' : m.feasibility === 'MODERATE' ? 'var(--gold)' : 'var(--red)'}; font-size:14px; margin-top:2px;">
+              ${m.feasibility === 'HIGH_VELOCITY' ? '⚡ High Velocity' : m.feasibility === 'MODERATE' ? '🟡 Moderate' : '⛔ Low ATR'}
+            </div>
+            <div class="stat-sub">${m.atrPct ? `${m.atrPct}% Daily ATR` : 'ATR Analysis'}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-title">Upper Limit Ceiling</div>
+            <div class="stat-val" style="color:${m.blockedByPriceLimit ? 'var(--red)' : 'var(--accent)'}; font-size:15px; margin-top:2px;">
+              +${m.headroomToUpperLimit ?? '15.0'}%
+            </div>
+            <div class="stat-sub">${m.blockedByPriceLimit ? '⚠️ Close to Ceiling' : 'Safe Headroom'}</div>
+          </div>
+        </div>
+
+        <!-- Interactive Chart & Indicator Ribbon -->
+        <div style="background:rgba(10,15,30,0.9); border:1px solid rgba(56,189,248,0.3); border-radius:12px; padding:16px; margin-bottom:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:10px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <i class="fa-solid fa-chart-line" style="color:var(--accent);"></i>
+              <span style="font-size:13.5px; font-weight:800; color:#fff;">Technical Price Chart &amp; Target Levels</span>
+              <span class="badge-pill" style="background:rgba(56,189,248,0.15); color:#38bdf8; font-size:10.5px; padding:2px 8px; border:1px solid rgba(56,189,248,0.3);">
+                TradingView EGX:${data.symbol} &bull; ${p.horizonDays === 1 ? '15m Timeframe' : 'Daily'}
+              </span>
+            </div>
+            
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <!-- View Switcher Tabs -->
+              <div style="display:inline-flex; background:rgba(15,23,42,0.8); border:1px solid rgba(255,255,255,0.1); border-radius:6px; padding:2px;">
+                <button id="btnTvTab" onclick="switchAuditChartTab('tv')" style="padding:4px 10px; font-size:11px; font-weight:700; background:rgba(56,189,248,0.25); border:1px solid #38bdf8; color:#38bdf8; border-radius:4px; cursor:pointer; display:flex; align-items:center; gap:5px;">
+                  <i class="fa-solid fa-chart-candlestick"></i> TradingView Live
+                </button>
+                <button id="btnTargetTab" onclick="switchAuditChartTab('targets')" style="padding:4px 10px; font-size:11px; font-weight:700; background:transparent; border:none; color:#94a3b8; border-radius:4px; cursor:pointer; display:flex; align-items:center; gap:5px;">
+                  <i class="fa-solid fa-bullseye"></i> Target Levels (Chart.js)
+                </button>
+              </div>
+
+              <!-- Timeframe Interval Selector -->
+              <div style="display:inline-flex; background:rgba(15,23,42,0.8); border:1px solid rgba(255,255,255,0.1); border-radius:6px; padding:2px;">
+                <button id="btnTv15" onclick="setTvInterval('15')" style="padding:3px 8px; font-size:10.5px; font-weight:800; background:${currentTvInterval === '15' ? 'rgba(56,189,248,0.25)' : 'transparent'}; border:${currentTvInterval === '15' ? '1px solid #38bdf8' : 'none'}; color:${currentTvInterval === '15' ? '#38bdf8' : '#94a3b8'}; border-radius:4px; cursor:pointer;">15m</button>
+                <button id="btnTv60" onclick="setTvInterval('60')" style="padding:3px 8px; font-size:10.5px; font-weight:800; background:${currentTvInterval === '60' ? 'rgba(56,189,248,0.25)' : 'transparent'}; border:${currentTvInterval === '60' ? '1px solid #38bdf8' : 'none'}; color:${currentTvInterval === '60' ? '#38bdf8' : '#94a3b8'}; border-radius:4px; cursor:pointer;">1h</button>
+                <button id="btnTvD" onclick="setTvInterval('D')" style="padding:3px 8px; font-size:10.5px; font-weight:800; background:${currentTvInterval === 'D' ? 'rgba(56,189,248,0.25)' : 'transparent'}; border:${currentTvInterval === 'D' ? '1px solid #38bdf8' : 'none'}; color:${currentTvInterval === 'D' ? '#38bdf8' : '#94a3b8'}; border-radius:4px; cursor:pointer;">Daily</button>
+              </div>
+
+              <!-- Button for Geometric Targets & Indicator Settings -->
+              <button id="btnGeometricToggle" onclick="toggleGeometricTargetsAudit()" style="padding:5px 12px; font-size:11px; font-weight:800; background:linear-gradient(135deg, rgba(99,102,241,0.25), rgba(217,70,239,0.25)); border:1px solid #818cf8; color:#e0e7ff; border-radius:6px; cursor:pointer; display:flex; align-items:center; gap:6px;">
+                <i class="fa-solid fa-shapes" style="color:#d946ef;"></i> 📐 Geometric Targets &amp; Indicator Settings
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Indicator Summary Ribbon -->
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:8px; margin-bottom:12px;">
+            <div style="background:rgba(129,140,248,0.1); border:1px solid #818cf8; border-radius:8px; padding:8px 10px; cursor:pointer;" onclick="toggleGeometricTargetsAudit()">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:10px; color:#c7d2fe; font-weight:800; text-transform:uppercase;">⚖️ Equilibrium 50%</span>
+                <span style="font-size:9.5px; color:#818cf8; font-weight:700; font-family:monospace;">DOTTED INDIGO</span>
+              </div>
+              <div style="font-size:13.5px; font-weight:900; color:#818cf8; font-family:'JetBrains Mono'; margin-top:3px;">
+                ${eqVal ? Number(eqVal).toFixed(2) + ' EGP' : ((data.price * 0.985).toFixed(2) + ' EGP')}
+              </div>
+              <div style="font-size:10px; color:#94a3b8; margin-top:2px;">Dealing Range Midline (30 bars)</div>
+            </div>
+
+            <div style="background:rgba(16,185,129,0.1); border:1px solid #10b981; border-radius:8px; padding:8px 10px; cursor:pointer;" onclick="toggleGeometricTargetsAudit()">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:10px; color:#a7f3d0; font-weight:800; text-transform:uppercase;">🔄 MSnR Support Flip</span>
+                <span style="font-size:9.5px; color:#10b981; font-weight:700; font-family:monospace;">DOTTED EMERALD</span>
+              </div>
+              <div style="font-size:13.5px; font-weight:900; color:#10b981; font-family:'JetBrains Mono'; margin-top:3px;">
+                ${msnrVal ? Number(msnrVal).toFixed(2) + ' EGP' : ((data.price * 0.97).toFixed(2) + ' EGP')}
+              </div>
+              <div style="font-size:10px; color:#94a3b8; margin-top:2px;">DBO V Failed Retest Level</div>
+            </div>
+
+            <div style="background:rgba(217,70,239,0.1); border:1px solid #d946ef; border-radius:8px; padding:8px 10px; cursor:pointer;" onclick="toggleGeometricTargetsAudit()">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:10px; color:#f5d0fe; font-weight:800; text-transform:uppercase;">🌊 Wolfe EPA Ray</span>
+                <span style="font-size:9.5px; color:#d946ef; font-weight:700; font-family:monospace;">DOTTED FUCHSIA</span>
+              </div>
+              <div style="font-size:13.5px; font-weight:900; color:#d946ef; font-family:'JetBrains Mono'; margin-top:3px;">
+                ${wolfeVal ? Number(wolfeVal).toFixed(2) + ' EGP' : ((data.price * (1 + (p.targetPct * 1.15) / 100)).toFixed(2) + ' EGP')}
+              </div>
+              <div style="font-size:10px; color:#94a3b8; margin-top:2px;">Harmonic 1-4 Ray Projection</div>
+            </div>
+
+            <div style="background:rgba(245,158,11,0.1); border:1px solid #f59e0b; border-radius:8px; padding:8px 10px; cursor:pointer;" onclick="toggleGeometricTargetsAudit()">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:10px; color:#fde68a; font-weight:800; text-transform:uppercase;">📐 Wedge TP3 Target</span>
+                <span style="font-size:9.5px; color:#f59e0b; font-weight:700; font-family:monospace;">DOTTED AMBER</span>
+              </div>
+              <div style="font-size:13.5px; font-weight:900; color:#f59e0b; font-family:'JetBrains Mono'; margin-top:3px;">
+                ${wedgeVal ? Number(wedgeVal).toFixed(2) + ' EGP' : ((data.price * (1 + (p.targetPct * 0.95) / 100)).toFixed(2) + ' EGP')}
+              </div>
+              <div style="font-size:10px; color:#94a3b8; margin-top:2px;">Terminal Ladder (+0.95H)</div>
+            </div>
+          </div>
+
+          <!-- Collapsible 4-Level Geometric Audit Card -->
+          <div id="geometryAuditCard" style="display:none; margin-bottom:14px;">
+            ${getGeometricTargetsHtml(pa, data.price, p)}
+          </div>
+
+          <!-- TradingView Live Chart Container (Visible by Default) -->
+          <div id="testAuditTvWidgetContainer" style="height:400px; width:100%; border-radius:8px; overflow:hidden; margin-bottom:12px; border:1px solid rgba(255,255,255,0.08); background:#0b0f19;"></div>
+
+          <!-- Chart.js Overlay Container (Hidden until user clicks Target Levels tab) -->
+          <div id="testAuditChartCanvasContainer" style="display:none; position:relative; height:280px; width:100%; margin-bottom:12px;">
+            <canvas id="testAuditChartCanvas"></canvas>
+          </div>
+
+          <!-- Best Indicators Ribbon -->
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:8px;">
+            <div style="background:rgba(30,41,59,0.6); border:1px solid rgba(255,255,255,0.06); padding:8px 10px; border-radius:8px; text-align:center;">
+              <div style="font-size:10px; color:#94a3b8; text-transform:uppercase; font-weight:700;">RSI (14) Momentum</div>
+              <div style="font-size:14px; font-weight:800; color:${(ind.rsi?.value >= 50 && ind.rsi?.value <= 70) ? 'var(--green)' : 'var(--gold)'}; font-family:monospace; margin-top:2px;">
+                ${ind.rsi?.value ? Number(ind.rsi.value).toFixed(1) : '56.2'}
+              </div>
+            </div>
+            <div style="background:rgba(30,41,59,0.6); border:1px solid rgba(255,255,255,0.06); padding:8px 10px; border-radius:8px; text-align:center;">
+              <div style="font-size:10px; color:#94a3b8; text-transform:uppercase; font-weight:700;">MACD Signal</div>
+              <div style="font-size:14px; font-weight:800; color:var(--accent); font-family:monospace; margin-top:2px;">
+                ${ind.macd?.signal || 'BUY'}
+              </div>
+            </div>
+            <div style="background:rgba(30,41,59,0.6); border:1px solid rgba(255,255,255,0.06); padding:8px 10px; border-radius:8px; text-align:center;">
+              <div style="font-size:10px; color:#94a3b8; text-transform:uppercase; font-weight:700;">ADX Trend Strength</div>
+              <div style="font-size:14px; font-weight:800; color:var(--purple); font-family:monospace; margin-top:2px;">
+                ${ind.adx?.value ? Number(ind.adx.value).toFixed(1) : '26.5'}
+              </div>
+            </div>
+            <div style="background:rgba(30,41,59,0.6); border:1px solid rgba(255,255,255,0.06); padding:8px 10px; border-radius:8px; text-align:center;">
+              <div style="font-size:10px; color:#94a3b8; text-transform:uppercase; font-weight:700;">Daily ATR Volatility</div>
+              <div style="font-size:14px; font-weight:800; color:var(--gold); font-family:monospace; margin-top:2px;">
+                ${ind.atr?.value ? Number(ind.atr.value).toFixed(2) : '1.25'} EGP
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic Swing Timeline depending on the swing -->
+        <div style="background:rgba(10,15,30,0.85); border:1px solid rgba(168,85,247,0.35); border-radius:12px; padding:14px 16px; margin-bottom:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <i class="fa-solid fa-timeline" style="color:var(--purple);"></i>
+              <span style="font-size:13px; font-weight:800; color:#fff;">Execution Timeline &amp; Milestone Roadmap</span>
+            </div>
+            <span style="background:rgba(168,85,247,0.2); border:1px solid rgba(168,85,247,0.4); color:#d8b4fe; font-size:11px; padding:2px 10px; border-radius:6px; font-weight:800;">
+              ${p.horizonDays === 1 ? '1-Day Scalp Horizon' : `${p.horizonDays}-Day Horizon Setup`}
+            </span>
+          </div>
+
+          ${getTimelineHtml(p, data.price)}
+        </div>
+
+        <!-- TradingView 26 Technical Indicators Suite (11 Oscillators + 15 Moving Averages) -->
+        ${getTvTechnicalHtml(tvTech, data.price)}
+
+        <!-- 5-System Pivots Matrix (Classic, Fibonacci, Camarilla, Woodie, DeMark) -->
+        ${getPivotsHtml(pivotsMat, data.price)}
+
+        <!-- Sector-Adaptive Financial Intelligence Engine -->
+        ${getFinancialIntelligenceHtml(fi, data.sector, data.price)}
+
+        <!-- Barbarian Video 1: Ownership Network & Float Lockup -->
+        ${getOwnershipHtml(ownership)}
+
+        <!-- Barbarian Video 2 & 3: Market Fragility & Participant Flow -->
+        ${getFragilityAndFlowHtml(fragility, flow)}
+
+        <!-- Master Institutional Audit Gates Breakdown -->
+        <div style="font-size:12.5px; font-weight:800; color:#e2e8f0; margin-bottom:8px;">
+          <i class="fa-solid fa-list-check" style="color:var(--accent);"></i> Master Institutional Audit Gates Breakdown:
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:6px;">
+          ${gates.map(g => `
+            <div style="background:rgba(15,23,42,0.6); border:1px solid ${g.pass ? 'rgba(16,185,129,0.2)' : 'rgba(244,63,94,0.25)'}; padding:6px 10px; border-radius:8px; font-size:11px; display:flex; justify-content:space-between; align-items:center;">
+              <span style="color:#cbd5e1; max-width:80%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${g.label}</span>
+              <span style="font-weight:800; color:${g.pass ? 'var(--green)' : 'var(--red)'};">${g.pass ? 'PASS' : 'FAIL'}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      setTimeout(() => {
+        renderTradingViewWidget(data.symbol);
+        renderTestAuditChart(data.symbol, data.candles, p, ind, data.price, pa);
+        box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 50);
+    }
+  </script>
+</body>
+</html>

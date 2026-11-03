@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7BLJY0M8QF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-7BLJY0M8QF');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>THOTH // Wealth, Capital &amp; Expenses Command Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --bg: #030712;
+      --panel: rgba(15, 23, 42, 0.8);
+      --panel-border: rgba(56, 189, 248, 0.2);
+      --border-light: rgba(255, 255, 255, 0.08);
+      --accent: #38bdf8;
+      --green: #10b981;
+      --green-glow: rgba(16, 185, 129, 0.4);
+      --red: #ef4444;
+      --red-glow: rgba(239, 68, 68, 0.4);
+      --gold: #f59e0b;
+      --purple: #a855f7;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --font: 'Plus Jakarta Sans', sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font); }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+    }
+    /* Ambient Glow */
+    .glow-orb {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(140px);
+      z-index: 0;
+    }
+    .orb-1 { top: -100px; left: 15%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(16, 185, 129, 0.12), transparent 70%); }
+    .orb-2 { bottom: -100px; right: 15%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(56, 189, 248, 0.1), transparent 70%); }
+
+    .main-wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Top Navigation Header */
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(56, 189, 248, 0.2));
+      border: 1px solid var(--panel-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: var(--green);
+      box-shadow: 0 0 16px var(--green-glow);
+    }
+    .brand-text h1 {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #ffffff, #94a3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .brand-text p {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .user-pill {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--panel-border);
+      padding: 8px 14px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .btn-nav {
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid var(--border-light);
+      padding: 8px 14px;
+      border-radius: 10px;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .btn-nav:hover {
+      background: rgba(30, 41, 59, 1);
+      color: #ffffff;
+      border-color: var(--panel-border);
+    }
+
+    /* KPI Deck */
+    .kpi-deck {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 16px;
+      padding: 20px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card.hero {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(6, 78, 59, 0.3));
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+    .kpi-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+    .kpi-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+    }
+    .kpi-val {
+      font-size: 30px;
+      font-weight: 900;
+      font-family: var(--mono);
+      color: #ffffff;
+      margin-bottom: 6px;
+      letter-spacing: -0.5px;
+    }
+    .kpi-val.green { color: var(--green); }
+    .kpi-val.red { color: var(--red); }
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Action Deck Buttons */
+    .action-deck {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .btn-action-big {
+      flex: 1;
+      min-width: 180px;
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      transition: all 0.2s;
+    }
+    .btn-deposit {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      box-shadow: 0 8px 20px -4px rgba(16, 185, 129, 0.4);
+    }
+    .btn-deposit:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .btn-withdraw {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      color: #ffffff;
+      box-shadow: 0 8px 20px -4px rgba(239, 68, 68, 0.4);
+    }
+    .btn-withdraw:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .btn-capital {
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid var(--panel-border);
+      color: var(--accent);
+    }
+    .btn-capital:hover { background: rgba(56, 189, 248, 0.15); }
+
+    /* Layout Columns */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 20px;
+    }
+    @media (max-width: 900px) {
+      .content-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Ledger Card */
+    .panel-card {
+      background: var(--panel);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 20px;
+      backdrop-filter: blur(16px);
+      margin-bottom: 20px;
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .panel-head h2 {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .panel-head h2 i { color: var(--accent); }
+
+    /* Transactions Table */
+    .tx-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tx-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      background: rgba(30, 41, 59, 0.4);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      transition: all 0.2s;
+    }
+    .tx-row:hover {
+      background: rgba(30, 41, 59, 0.7);
+      border-color: var(--panel-border);
+    }
+    .tx-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .tx-icon-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+    .tx-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 2px;
+    }
+    .tx-meta {
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+    .tx-right {
+      text-align: right;
+    }
+    .tx-amount {
+      font-size: 15px;
+      font-weight: 800;
+      font-family: var(--mono);
+    }
+    .tx-amount.income { color: var(--green); }
+    .tx-amount.expense { color: var(--red); }
+    .btn-delete-tx {
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      font-size: 11px;
+      cursor: pointer;
+      margin-left: 8px;
+      padding: 4px;
+    }
+    .btn-delete-tx:hover { color: var(--red); }
+
+    /* Accounts & Categories Sidebar */
+    .account-tile {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      background: rgba(30, 41, 59, 0.4);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+    .account-info { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; }
+    .account-balance { font-size: 13px; font-weight: 800; font-family: var(--mono); color: #ffffff; }
+
+    /* Category progress bar */
+    .cat-row {
+      margin-bottom: 12px;
+    }
+    .cat-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+    .cat-bar-wrap {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .cat-bar-fill {
+      height: 100%;
+      border-radius: 3px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 20px;
+    }
+    .modal-box {
+      background: #0f172a;
+      border: 1px solid var(--panel-border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 440px;
+      padding: 24px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.9);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .modal-header h3 { font-size: 16px; font-weight: 800; }
+    .btn-close { background: transparent; border: none; color: var(--text-muted); cursor: pointer; font-size: 16px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 6px; }
+    .form-input {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: #ffffff;
+      font-size: 14px;
+      outline: none;
+    }
+    .form-input:focus { border-color: var(--accent); }
+    .form-select {
+      width: 100%;
+      background: #1e293b;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: #ffffff;
+      font-size: 13px;
+      outline: none;
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+    .btn-cancel { background: transparent; border: 1px solid var(--border-light); color: var(--text-muted); padding: 10px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    .btn-submit { padding: 10px 20px; border-radius: 8px; font-weight: 800; cursor: pointer; border: none; }
+  </style>
+</head>
+<body>
+
+<div class="glow-orb orb-1"></div>
+<div class="glow-orb orb-2"></div>
+
+<div class="main-wrap">
+  <!-- Top Navigation Header -->
+  <header class="top-header">
+    <div class="brand-section">
+      <div class="brand-icon"><i class="fa-solid fa-vault"></i></div>
+      <div class="brand-text">
+        <h1>THOTH WEALTH &amp; EXPENSES</h1>
+        <p>Capital Inflows, Withdrawals &amp; Multi-Account Liquidity Vault</p>
+      </div>
+    </div>
+
+    <div class="header-actions" style="flex-wrap: wrap;">
+      <a href="/portal" class="btn-nav"><i class="fa-solid fa-users"></i> Users</a>
+      <a href="/" class="btn-nav"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+      <a href="/analytics" class="btn-nav"><i class="fa-solid fa-chart-line"></i> Analytics</a>
+      <a href="/nas" class="btn-nav"><i class="fa-solid fa-hard-drive"></i> NAS</a>
+      <a href="/connect" class="btn-nav"><i class="fa-solid fa-plug"></i> Thndr</a>
+      <div class="user-pill" id="btn-switch-user" title="Switch Trader Profile" onclick="window.location.href='/portal'">
+        <i class="fa-solid fa-circle-user" style="color:var(--accent);"></i>
+        <span id="active-user-name">Ahmed</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- KPI Deck -->
+  <section class="kpi-deck">
+    <div class="kpi-card hero">
+      <div class="kpi-header">
+        <span class="kpi-label">Net Available Liquidity</span>
+        <span class="kpi-badge"><i class="fa-solid fa-wallet"></i> Cash Reserve</span>
+      </div>
+      <div class="kpi-val green" id="val-net-balance">0.00 EGP</div>
+      <div class="kpi-sub">
+        <span>Initial Capital:</span> <strong id="val-initial-capital" style="color:#ffffff;">0.00 EGP</strong>
+      </div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-header">
+        <span class="kpi-label">Total Deposits (Inflows)</span>
+        <span class="kpi-badge" style="color:var(--green);"><i class="fa-solid fa-arrow-down-left"></i> Added</span>
+      </div>
+      <div class="kpi-val green" id="val-total-income">+0.00 EGP</div>
+      <div class="kpi-sub">
+        <span>Savings Rate:</span> <strong id="val-savings-rate" style="color:var(--green);">0%</strong>
+      </div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-header">
+        <span class="kpi-label">Total Withdrawals (Outflows)</span>
+        <span class="kpi-badge" style="color:var(--red);"><i class="fa-solid fa-arrow-up-right"></i> Spent</span>
+      </div>
+      <div class="kpi-val red" id="val-total-expenses">-0.00 EGP</div>
+      <div class="kpi-sub">
+        <span>Daily Burn Rate:</span> <strong id="val-daily-burn" style="color:#ffffff;">0.00 EGP/day</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- Action Deck -->
+  <section class="action-deck">
+    <button type="button" class="btn-action-big btn-deposit" id="btn-open-deposit">
+      <i class="fa-solid fa-plus-circle"></i> Add Money / Deposit
+    </button>
+    <button type="button" class="btn-action-big btn-withdraw" id="btn-open-withdraw">
+      <i class="fa-solid fa-minus-circle"></i> Withdraw / Expense
+    </button>
+    <button type="button" class="btn-action-big btn-capital" id="btn-open-capital">
+      <i class="fa-solid fa-sliders"></i> Set Starting Capital
+    </button>
+    <button type="button" class="btn-action-big" id="btn-export-pdf" style="background: linear-gradient(135deg, #0284c7, #0369a1); color: #ffffff; box-shadow: 0 8px 20px -4px rgba(2, 132, 199, 0.4);">
+      <i class="fa-solid fa-file-pdf"></i> Export PDF Statement
+    </button>
+  </section>
+
+  <!-- Main Grid -->
+  <div class="content-grid">
+    <!-- Left Column: Transaction Ledger -->
+    <div class="left-col">
+      <div class="panel-card">
+        <div class="panel-head">
+          <h2><i class="fa-solid fa-receipt"></i> Transaction &amp; Capital Ledger</h2>
+          <span class="kpi-badge" id="stat-tx-count">0 Records</span>
+        </div>
+
+        <div class="tx-list" id="tx-list">
+          <div style="text-align:center; padding:30px; color:var(--text-dim);">
+            <i class="fa-solid fa-folder-open" style="font-size:32px; margin-bottom:10px;"></i>
+            <p>No transactions recorded yet. Click "Add Money" or "Withdraw" to record your cash flow.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Accounts & Category Breakdown -->
+    <div class="right-col">
+      <!-- Accounts Liquidity -->
+      <div class="panel-card">
+        <div class="panel-head">
+          <h2><i class="fa-solid fa-building-columns"></i> Account Liquidity</h2>
+        </div>
+        <div id="accounts-list">
+          <!-- Filled dynamically -->
+        </div>
+      </div>
+
+      <!-- Categories Breakdown -->
+      <div class="panel-card">
+        <div class="panel-head">
+          <h2><i class="fa-solid fa-chart-pie"></i> Spending by Category</h2>
+        </div>
+        <div id="categories-breakdown">
+          <div style="text-align:center; padding:20px; color:var(--text-dim); font-size:12px;">
+            No categorized expenses yet.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: ADD MONEY / DEPOSIT -->
+<div id="modal-deposit" class="modal-backdrop" style="display:none;">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 style="color:var(--green);"><i class="fa-solid fa-circle-plus"></i> Add Money / Deposit</h3>
+      <button type="button" class="btn-close" onclick="$('modal-deposit').style.display='none';"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form id="form-deposit">
+      <div class="form-group">
+        <label>Amount (EGP)</label>
+        <input type="number" step="0.01" min="0.01" class="form-input" id="dep-amount" placeholder="e.g. 5000" required>
+      </div>
+      <div class="form-group">
+        <label>Destination Account</label>
+        <select class="form-select" id="dep-account">
+          <option value="main_bank">Primary Bank (CIB/QNB)</option>
+          <option value="cash_wallet">Physical Cash</option>
+          <option value="instapay">InstaPay / Digital</option>
+          <option value="thndr_wallet">Thndr Stock Wallet</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Income Source / Category</label>
+        <select class="form-select" id="dep-category">
+          <option value="income_salary">Salary &amp; Income</option>
+          <option value="income_freelance">Freelance &amp; Business</option>
+          <option value="income_dividends">Stock Dividends &amp; Profits</option>
+          <option value="other">Other Inflow</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Note / Reference</label>
+        <input type="text" class="form-input" id="dep-note" placeholder="e.g. Monthly salary, project payment">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" onclick="$('modal-deposit').style.display='none';">Cancel</button>
+        <button type="submit" class="btn-submit" style="background:#10b981; color:#ffffff;">Add Deposit</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: WITHDRAW / EXPENSE -->
+<div id="modal-withdraw" class="modal-backdrop" style="display:none;">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 style="color:var(--red);"><i class="fa-solid fa-circle-minus"></i> Withdraw / Expense</h3>
+      <button type="button" class="btn-close" onclick="$('modal-withdraw').style.display='none';"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form id="form-withdraw">
+      <div class="form-group">
+        <label>Amount (EGP)</label>
+        <input type="number" step="0.01" min="0.01" class="form-input" id="wth-amount" placeholder="e.g. 750" required>
+      </div>
+      <div class="form-group">
+        <label>Source Account</label>
+        <select class="form-select" id="wth-account">
+          <option value="main_bank">Primary Bank (CIB/QNB)</option>
+          <option value="cash_wallet">Physical Cash</option>
+          <option value="instapay">InstaPay / Digital</option>
+          <option value="thndr_wallet">Thndr Stock Wallet</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Category</label>
+        <select class="form-select" id="wth-category">
+          <option value="food">Food &amp; Dining</option>
+          <option value="housing">Housing &amp; Rent</option>
+          <option value="trading">Stock Trading Capital Transfer</option>
+          <option value="tech">Tech &amp; Hardware</option>
+          <option value="transport">Transport &amp; Fuel</option>
+          <option value="bills">Utilities &amp; Bills</option>
+          <option value="healthcare">Healthcare &amp; Medical</option>
+          <option value="entertainment">Entertainment &amp; Leisure</option>
+          <option value="shopping">Shopping &amp; Apparel</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Note / Description</label>
+        <input type="text" class="form-input" id="wth-note" placeholder="e.g. Groceries, electricity bill, dinner">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" onclick="$('modal-withdraw').style.display='none';">Cancel</button>
+        <button type="submit" class="btn-submit" style="background:#ef4444; color:#ffffff;">Record Expense</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: SET INITIAL CAPITAL -->
+<div id="modal-capital" class="modal-backdrop" style="display:none;">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 style="color:var(--accent);"><i class="fa-solid fa-sliders"></i> Set Initial Capital</h3>
+      <button type="button" class="btn-close" onclick="$('modal-capital').style.display='none';"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form id="form-capital">
+      <div class="form-group">
+        <label>Total Starting Capital / Net Worth (EGP)</label>
+        <input type="number" step="0.01" min="0" class="form-input" id="cap-amount" placeholder="e.g. 100000" required>
+      </div>
+      <div class="form-group">
+        <label>Currency</label>
+        <select class="form-select" id="cap-currency">
+          <option value="EGP">Egyptian Pound (EGP)</option>
+          <option value="USD">US Dollar (USD)</option>
+          <option value="EUR">Euro (EUR)</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" onclick="$('modal-capital').style.display='none';">Cancel</button>
+        <button type="submit" class="btn-submit" style="background:#0284c7; color:#ffffff;">Save Starting Capital</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="/expenses.js"></script>
+</body>
+</html>

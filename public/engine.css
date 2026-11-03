@@ -1,0 +1,642 @@
+/* ==================================================================
+   engine.css — Hybrid Engine panels (Trading Hub -> Engine subtab)
+
+   Uses only the existing theme.css tokens so the engine reads as part
+   of the dashboard rather than bolted on. Kept in its own file because
+   theme.css is the shared design system and this is one feature's skin.
+   ================================================================== */
+
+.engine-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.engine-cell {
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 8px 10px;
+  background: var(--surface-01);
+  border: 1px solid var(--border-glass);
+  border-left: 3px solid var(--cyan-dim);
+  border-radius: var(--radius-sm);
+}
+/* Status-cell modifiers. Deliberately NOT named .engine-warn: that class
+   is the standalone amber alert box below, and sharing the name made
+   every "warn" status cell inherit the alert's background and padding. */
+.engine-cell.is-warn { border-left-color: var(--amber); }
+.engine-cell.is-live { border-left-color: var(--red); }
+.engine-cell.is-ok   { border-left-color: var(--green); }
+.engine-k { font-size: .68rem; text-transform: uppercase; letter-spacing: .06em; color: var(--text-dim); }
+.engine-v { font-size: .92rem; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+.engine-v.pos { color: var(--green); }
+.engine-v.neg { color: var(--red); }
+
+.engine-warn {
+  display: flex; gap: 8px; align-items: flex-start;
+  padding: 8px 10px; margin-top: 6px;
+  background: color-mix(in srgb, var(--amber) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--amber) 35%, transparent);
+  border-radius: var(--radius-sm);
+  font-size: .78rem; line-height: 1.45; color: var(--text-secondary);
+}
+.engine-warn i { color: var(--amber); margin-top: 2px; flex-shrink: 0; }
+
+.engine-mode-chip {
+  margin-left: auto; margin-right: 8px;
+  padding: 2px 9px; border-radius: var(--radius-pill);
+  font-size: .66rem; font-weight: 700; letter-spacing: .08em;
+}
+.engine-mode-chip.is-paper { background: color-mix(in srgb, var(--cyan) 18%, transparent); color: var(--cyan); }
+.engine-mode-chip.is-live  { background: color-mix(in srgb, var(--red) 20%, transparent); color: var(--red); }
+
+.engine-progress { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+.engine-progress-bar { flex: 1; height: 4px; background: var(--surface-02); border-radius: 2px; overflow: hidden; }
+.engine-progress-bar span { display: block; height: 100%; width: 0; background: var(--cyan); transition: width .25s var(--ease-out); }
+.engine-progress-label { font-size: .72rem; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+
+.engine-scan-summary { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.es-chip { padding: 3px 10px; border-radius: var(--radius-pill); font-size: .72rem; font-weight: 600; }
+.es-chip.es-exec { background: color-mix(in srgb, var(--green) 18%, transparent); color: var(--green); }
+.es-chip.es-adv  { background: color-mix(in srgb, var(--amber) 18%, transparent); color: var(--amber); }
+.es-chip.es-rej  { background: var(--surface-02); color: var(--text-dim); }
+.es-meta { font-size: .72rem; color: var(--text-dim); margin-left: auto; }
+
+/* Wide tables scroll inside their own panel; the page body never does. */
+.engine-table { width: 100%; border-collapse: collapse; font-size: .8rem; }
+.engine-table th {
+  text-align: left; padding: 6px 8px; white-space: nowrap;
+  font-size: .68rem; text-transform: uppercase; letter-spacing: .05em;
+  color: var(--text-dim); border-bottom: 1px solid var(--border-glass);
+}
+.engine-table td { padding: 6px 8px; border-bottom: 1px solid color-mix(in srgb, var(--border-glass) 45%, transparent); vertical-align: middle; }
+.engine-table td.sym { font-weight: 700; color: var(--text-primary); }
+.engine-table td.horizon, .engine-table .dim { color: var(--text-dim); font-size: .74rem; }
+.engine-table .pos { color: var(--green); }
+.engine-table .neg { color: var(--red); }
+.engine-table .na  { color: var(--amber); font-size: .72rem; font-style: italic; }
+.engine-table tbody tr:hover { background: var(--surface-01); }
+
+.dec-badge { padding: 2px 8px; border-radius: var(--radius-pill); font-size: .65rem; font-weight: 700; letter-spacing: .05em; }
+.dec-badge.dec-execute  { background: color-mix(in srgb, var(--green) 20%, transparent); color: var(--green); }
+.dec-badge.dec-advisory { background: color-mix(in srgb, var(--amber) 20%, transparent); color: var(--amber); }
+.dec-badge.dec-reject   { background: var(--surface-02); color: var(--text-dim); }
+
+.sc-good { color: var(--green); font-variant-numeric: tabular-nums; }
+.sc-mid  { color: var(--amber); font-variant-numeric: tabular-nums; }
+.sc-bad  { color: var(--text-dim); font-variant-numeric: tabular-nums; }
+.sc-na   { color: var(--text-dim); opacity: .6; }
+
+.gate-chip {
+  display: inline-block; margin: 1px 2px; padding: 1px 6px;
+  border-radius: var(--radius-pill); font-size: .6rem; white-space: nowrap;
+}
+.gate-chip.g-pass  { background: color-mix(in srgb, var(--green) 16%, transparent); color: var(--green); }
+.gate-chip.g-fail  { background: color-mix(in srgb, var(--red) 16%, transparent); color: var(--red); }
+.gate-chip.g-na    { background: color-mix(in srgb, var(--amber) 14%, transparent); color: var(--amber); }
+.gate-chip.g-waive { background: color-mix(in srgb, var(--indigo) 18%, transparent); color: var(--indigo); }
+
+.engine-why { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border-glass); }
+.engine-why h4 { font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; color: var(--text-dim); margin: 0 0 8px; }
+.why-row { margin-bottom: 8px; font-size: .78rem; }
+.why-row strong { color: var(--text-primary); }
+.why-row ul { margin: 4px 0 0; padding-left: 16px; color: var(--text-secondary); }
+.why-row li { margin-bottom: 3px; line-height: 1.4; }
+.why-status { font-size: .62rem; text-transform: uppercase; padding: 0 5px; border-radius: 3px; margin-right: 4px; }
+.why-status.why-fail { background: color-mix(in srgb, var(--red) 18%, transparent); color: var(--red); }
+.why-status.why-unavailable { background: color-mix(in srgb, var(--amber) 18%, transparent); color: var(--amber); }
+
+.engine-cash-row { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
+.engine-cash-row label { font-size: .72rem; color: var(--text-dim); }
+.engine-cash-row input, .engine-symbol-input {
+  background: var(--surface-01); border: 1px solid var(--border-glass);
+  border-radius: var(--radius-sm); color: var(--text-primary);
+  padding: 5px 9px; font-size: .82rem; max-width: 150px;
+}
+.engine-symbol-input { max-width: 100px; margin-left: auto; text-transform: uppercase; }
+
+.act { font-size: .66rem; font-weight: 700; padding: 2px 7px; border-radius: var(--radius-pill); }
+.act-hold { background: var(--surface-02); color: var(--text-dim); }
+.act-exit { background: color-mix(in srgb, var(--red) 20%, transparent); color: var(--red); }
+.act-exit_blocked { background: color-mix(in srgb, var(--amber) 22%, transparent); color: var(--amber); }
+
+.matrix-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; margin-bottom: 10px; font-size: .85rem; }
+.matrix-comp { padding: 2px 9px; border-radius: var(--radius-pill); background: var(--surface-02); font-weight: 700; }
+.matrix-group { margin-bottom: 12px; }
+.matrix-group h5 {
+  font-size: .7rem; text-transform: uppercase; letter-spacing: .07em;
+  color: var(--text-dim); margin: 0 0 6px; padding-bottom: 3px;
+  border-bottom: 1px solid var(--border-glass);
+}
+.matrix-cells { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 5px; }
+.matrix-cell {
+  display: grid; grid-template-columns: 18px 1fr auto;
+  grid-template-areas: "n label score" "n val score";
+  gap: 0 6px; padding: 5px 8px; align-items: center;
+  background: var(--surface-01); border: 1px solid var(--border-glass);
+  border-radius: var(--radius-sm); font-size: .72rem;
+}
+.matrix-cell.sc-na { opacity: .5; }
+.mc-n { grid-area: n; font-size: .6rem; color: var(--text-dim); }
+.mc-label { grid-area: label; color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mc-val { grid-area: val; color: var(--text-primary); font-variant-numeric: tabular-nums; font-size: .7rem; }
+.mc-score { grid-area: score; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* ---------- capital pools / rumble calls ---------- */
+
+/* Used for the rejected-calls list and the capital event ledger. Both
+   are read as "scan the reasons", not "read every line", so the list
+   is capped in height and scrolls inside itself rather than pushing
+   the rest of the Engine tab off screen when a bad parse rejects 40
+   calls at once. */
+.engine-list {
+  list-style: none; margin: 6px 0 0; padding: 0;
+  max-height: 220px; overflow-y: auto;
+  font-size: .74rem; line-height: 1.45;
+}
+.engine-list li {
+  padding: 4px 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border-glass) 45%, transparent);
+  color: var(--text-secondary);
+}
+.engine-list li:last-child { border-bottom: 0; }
+.engine-list li strong { color: var(--text-primary); }
+.engine-list li.sc-bad { color: var(--red); }
+
+/* The disclosure that holds them. Collapsed by default: the rejects
+   matter when you go looking for them, not on every render. */
+.engine-rumble-panel details,
+.engine-capital-panel details { margin-top: 8px; }
+.engine-rumble-panel summary,
+.engine-capital-panel summary {
+  cursor: pointer; font-size: .72rem; color: var(--text-dim);
+  text-transform: uppercase; letter-spacing: .05em; padding: 4px 0;
+}
+.engine-rumble-panel summary:hover,
+.engine-capital-panel summary:hover { color: var(--cyan); }
+
+/* The one irreversible control in the dashboard, styled so it cannot be
+   mistaken for the ghost buttons beside it. */
+.engine-danger-panel { border-color: color-mix(in srgb, var(--red) 35%, var(--border-glass)); }
+#btn-emergency-liquidate {
+  width: 100%; justify-content: center; gap: 8px;
+  font-weight: 700; letter-spacing: .06em;
+}
+#engine-liquidate-body:not(:empty) { margin-top: 10px; }
+
+@media (max-width: 720px) {
+  .engine-grid { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+  .matrix-cells { grid-template-columns: 1fr 1fr; }
+  .es-meta { margin-left: 0; width: 100%; }
+  .engine-symbol-input { margin-left: 0; }
+  /* Six columns of currency do not fit a phone; let the table scroll
+     inside its panel instead of widening the page. */
+  .engine-capital-panel .engine-table,
+  .engine-rumble-panel .engine-table { display: block; overflow-x: auto; white-space: nowrap; }
+  .engine-list { max-height: 160px; }
+}
+
+/* Smoke-test panel. The action buttons sit on one row and wrap on a
+   phone rather than overflowing the panel. */
+.engine-test-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.engine-test-actions .btn { flex: 1 1 160px; justify-content: center; }
+.engine-test-actions .btn-danger-ghost {
+  border-color: rgba(255, 75, 75, 0.35);
+  color: #ff7b7b;
+}
+.engine-test-actions .btn-danger-ghost:hover {
+  background: rgba(255, 75, 75, 0.18);
+  border-color: #ff5e5e;
+  color: #fff;
+}
+#engine-test-body:not(:empty) { margin-top: 10px; }
+#test-symbol-input { width: 90px; text-transform: uppercase; }
+#test-shares-input { width: 80px; }
+
+/* ==================================================================
+   THNDR WORKSPACE
+   The panel is a setup ladder followed by broker data followed by a
+   ticket, and the visual order matches the dependency order: you read
+   downwards and each section is only meaningful once the one above it
+   is green.
+   ================================================================== */
+.thndr-steps {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0;
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md, 10px);
+  overflow: hidden;
+}
+.thndr-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  background: var(--surface-00);
+  border-bottom: 1px solid var(--border-glass);
+  font-size: .78rem;
+}
+.thndr-step:last-child { border-bottom: 0; }
+
+.thndr-step-dot {
+  flex: 0 0 auto;
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--text-dim);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, .04);
+}
+.thndr-step-dot.is-ok   { background: var(--green); box-shadow: 0 0 8px var(--green); }
+.thndr-step-dot.is-bad  { background: var(--red);   box-shadow: 0 0 8px var(--red); }
+.thndr-step-dot.is-wait { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+
+.thndr-step-label { flex: 0 0 auto; color: var(--text-primary); font-weight: 600; min-width: 130px; }
+/* The detail carries the reason a rung is red, so it gets the room and
+   is allowed to wrap rather than being clipped to one line. */
+.thndr-step-detail { flex: 1 1 auto; color: var(--text-secondary); word-break: break-word; }
+.thndr-step .btn { flex: 0 0 auto; }
+
+.thndr-banner {
+  padding: 9px 12px;
+  border-radius: var(--radius-md, 10px);
+  font-size: .78rem;
+  margin-bottom: 10px;
+  border: 1px solid var(--border-glass);
+  background: var(--surface-00);
+}
+.thndr-banner.sc-bad { color: var(--red); border-color: color-mix(in srgb, var(--red) 40%, transparent); background: color-mix(in srgb, var(--red) 10%, transparent); }
+.thndr-banner.sc-live { color: var(--amber); border-color: color-mix(in srgb, var(--amber) 40%, transparent); background: color-mix(in srgb, var(--amber) 10%, transparent); }
+.thndr-banner.muted { color: var(--text-dim); }
+
+.thndr-section { margin-top: 12px; }
+.thndr-section-head {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+  font-size: .74rem; text-transform: uppercase; letter-spacing: .08em;
+  color: var(--text-dim); margin-bottom: 6px;
+  border-bottom: 1px solid var(--border-glass); padding-bottom: 4px;
+}
+.thndr-section-head em { font-style: normal; text-transform: none; letter-spacing: 0; opacity: .75; }
+.thndr-cash { color: var(--cyan); font-variant-numeric: tabular-nums; letter-spacing: 0; text-transform: none; }
+
+/* The holdings table is the one element that genuinely cannot shrink to
+   a phone width, so it scrolls inside its own box instead of pushing the
+   whole panel sideways. */
+.thndr-table { width: 100%; border-collapse: collapse; font-size: .78rem; display: block; overflow-x: auto; white-space: nowrap; }
+.thndr-table th {
+  text-align: left; padding: 6px 10px 6px 0;
+  color: var(--text-dim); font-weight: 600; font-size: .7rem;
+  text-transform: uppercase; letter-spacing: .06em;
+  border-bottom: 1px solid var(--border-glass);
+}
+.thndr-table td { padding: 7px 10px 7px 0; border-bottom: 1px solid rgba(120, 200, 255, .07); font-variant-numeric: tabular-nums; }
+.thndr-table tr:last-child td { border-bottom: 0; }
+
+.thndr-ticket { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.thndr-ticket label { font-size: .72rem; color: var(--text-dim); }
+.thndr-ticket input, .thndr-ticket select {
+  background: var(--surface-02);
+  border: 1px solid var(--border-glass);
+  border-radius: 8px;
+  color: var(--text-primary);
+  padding: 6px 8px;
+  font-size: .8rem;
+  font-family: inherit;
+}
+.thndr-ticket input:disabled { opacity: .4; }
+#thndr-symbol { width: 100px; text-transform: uppercase; }
+#thndr-shares { width: 84px; }
+#thndr-limit { width: 100px; }
+
+.thndr-ticket-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.thndr-ticket-actions .btn { flex: 1 1 140px; justify-content: center; font-weight: 700; letter-spacing: .06em; }
+#thndr-ticket-result:not(:empty) { margin-top: 10px; }
+
+/* ==================================================================
+   SCREEN 1: MANUAL TRADING COCKPIT STYLES
+   ================================================================== */
+.trade-account-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.trade-stat-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  background: var(--surface-01);
+  border: 1px solid var(--border-glass);
+  border-left: 3px solid var(--cyan);
+  border-radius: var(--radius-sm);
+}
+.ts-label { font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; color: var(--text-dim); }
+.ts-value { font-size: 1.05rem; font-weight: 700; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+
+.manual-ticket-card {
+  background: var(--surface-00);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md, 12px);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.manual-ticket-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.manual-side-toggle {
+  display: flex;
+  gap: 6px;
+  background: var(--surface-02);
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-glass);
+}
+.side-toggle-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  font-family: inherit;
+  font-size: .82rem;
+  font-weight: 700;
+  padding: 6px 16px;
+  border-radius: var(--radius-xs, 4px);
+  cursor: pointer;
+  transition: all .2s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.side-toggle-btn:hover { color: var(--text-primary); }
+.side-toggle-btn.active-buy {
+  background: color-mix(in srgb, var(--green) 25%, transparent);
+  color: var(--green);
+  box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
+}
+.side-toggle-btn.active-sell {
+  background: color-mix(in srgb, var(--red) 25%, transparent);
+  color: var(--red);
+  box-shadow: 0 0 10px rgba(255, 77, 79, 0.2);
+}
+
+.quick-tickers-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.qt-label { font-size: .72rem; color: var(--text-dim); text-transform: uppercase; margin-right: 2px; }
+.qt-pill {
+  background: var(--surface-02);
+  border: 1px solid var(--border-glass);
+  color: var(--text-secondary);
+  font-family: var(--font-mono, monospace);
+  font-size: .72rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.qt-pill:hover, .qt-pill.active {
+  background: color-mix(in srgb, var(--cyan) 20%, transparent);
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.manual-ticket-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.ticket-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ticket-field label {
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--text-dim);
+  font-weight: 600;
+}
+.ticket-field input, .ticket-field select {
+  background: var(--surface-02);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  padding: 8px 10px;
+  font-size: .88rem;
+  font-family: inherit;
+  width: 100%;
+}
+.ticket-field input:focus, .ticket-field select:focus {
+  outline: none;
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--cyan) 20%, transparent);
+}
+.ticket-field input:disabled { opacity: .45; cursor: not-allowed; }
+
+.symbol-quote-badge {
+  font-size: .72rem;
+  color: var(--cyan);
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+}
+.field-hint {
+  font-size: .68rem;
+  color: var(--text-dim);
+  margin-top: 2px;
+}
+
+.input-with-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.input-with-icon i {
+  position: absolute;
+  left: 10px;
+  color: var(--text-dim);
+  font-size: .75rem;
+}
+.input-with-icon input {
+  padding-left: 28px !important;
+  text-transform: uppercase;
+}
+
+.input-with-stepper {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.input-with-stepper input { flex: 1; text-align: center; }
+.step-btn {
+  background: var(--surface-02);
+  border: 1px solid var(--border-glass);
+  color: var(--text-secondary);
+  width: 32px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .15s ease;
+}
+.step-btn:hover {
+  background: var(--surface-03, rgba(255,255,255,.08));
+  color: var(--text-primary);
+  border-color: var(--cyan);
+}
+
+.order-preview-box {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--surface-01);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-sm);
+  margin-top: 4px;
+}
+.preview-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: .76rem;
+  color: var(--text-secondary);
+}
+.preview-row span { color: var(--text-dim); }
+.preview-row strong { color: var(--text-primary); font-variant-numeric: tabular-nums; }
+.preview-row strong.highlight-val { color: var(--cyan); font-size: .88rem; }
+
+.manual-ticket-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+.btn-large {
+  width: 100%;
+  padding: 12px 20px;
+  font-size: .95rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  justify-content: center;
+}
+.btn-buy-action {
+  background: var(--green);
+  color: #04070f;
+}
+.btn-buy-action:hover {
+  filter: brightness(1.15);
+  box-shadow: 0 0 16px rgba(0, 242, 254, 0.4);
+}
+.btn-sell-action {
+  background: var(--red);
+  color: #fff;
+}
+.btn-sell-action:hover {
+  filter: brightness(1.15);
+  box-shadow: 0 0 16px rgba(255, 77, 79, 0.4);
+}
+
+.quick-sell-btn {
+  background: color-mix(in srgb, var(--red) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--red) 35%, transparent);
+  color: var(--red);
+  font-size: .68rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-xs, 4px);
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.quick-sell-btn:hover {
+  background: var(--red);
+  color: #fff;
+}
+
+/* ==================================================================
+   SCREEN 2: AUTOPILOT HUB STYLES
+   ================================================================== */
+.autopilot-status-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.ap-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--surface-00);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-sm);
+}
+.ap-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--surface-02);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .95rem;
+  color: var(--cyan);
+  flex-shrink: 0;
+}
+.ap-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+.ap-label { font-size: .68rem; text-transform: uppercase; color: var(--text-dim); letter-spacing: .05em; }
+.ap-value { font-size: .88rem; font-weight: 700; color: var(--text-primary); }
+
+.ap-card.is-active .ap-icon {
+  background: color-mix(in srgb, var(--green) 20%, transparent);
+  color: var(--green);
+  box-shadow: 0 0 10px rgba(0, 242, 254, 0.3);
+}
+.ap-card.is-active .ap-value { color: var(--green); }
+
+.ap-card.is-armed .ap-icon {
+  background: color-mix(in srgb, var(--red) 20%, transparent);
+  color: var(--red);
+  box-shadow: 0 0 10px rgba(255, 77, 79, 0.3);
+}
+.ap-card.is-armed .ap-value { color: var(--red); }
+
+@keyframes pulse1s {
+  0% { opacity: 0.3; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.1); }
+  100% { opacity: 0.3; transform: scale(0.9); }
+}
+
+.proposal-card {
+  transition: all 0.2s ease-in-out;
+}
+.proposal-card:hover {
+  box-shadow: 0 4px 12px rgba(56, 189, 248, 0.15);
+}
+
+.news-1s-item {
+  transition: background 0.2s ease;
+}
+.news-1s-item:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+

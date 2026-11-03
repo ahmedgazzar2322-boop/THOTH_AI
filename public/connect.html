@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7BLJY0M8QF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-7BLJY0M8QF');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>THOTH_AI // Multi-User Thndr Broker Onboarding Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --bg: #030712;
+      --card-bg: rgba(15, 23, 42, 0.85);
+      --card-border: rgba(56, 189, 248, 0.25);
+      --accent: #38bdf8;
+      --gold: #fbbf24;
+      --green: #10b981;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px;
+      position: relative;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      max-width: 100%;
+      height: 100%;
+      background: radial-gradient(circle 800px at 50% 0%, rgba(56, 189, 248, 0.15) 0%, transparent 75%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .wrapper {
+      width: 100%;
+      max-width: 600px;
+      position: relative;
+      z-index: 1;
+    }
+    
+    /* Navigation Bar */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 28px;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 8px 12px;
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .nav-link:hover { color: #ffffff; background: rgba(255, 255, 255, 0.08); }
+    .nav-link.active {
+      color: #ffffff;
+      background: rgba(56, 189, 248, 0.2);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+
+    .header-logo { text-align: center; margin-bottom: 24px; }
+    .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+    .portal-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+      background: linear-gradient(135deg, #ffffff, #94a3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .portal-sub { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(16px);
+      margin-bottom: 16px;
+    }
+    
+    /* Steps Progress Bar */
+    .steps-bar {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      position: relative;
+    }
+    .steps-bar::before {
+      content: '';
+      position: absolute;
+      top: 14px;
+      left: 10%;
+      right: 10%;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.1);
+      z-index: 1;
+    }
+    .step-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+      z-index: 2;
+    }
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #1e293b;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+      transition: all 0.3s ease;
+    }
+    .step-item.active .step-num {
+      background: #0284c7;
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+    }
+    .step-item.completed .step-num {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+    .step-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .step-item.active .step-label { color: var(--accent); }
+    .step-item.completed .step-label { color: var(--green); }
+
+    /* Form controls */
+    .form-group { margin-bottom: 16px; }
+    .form-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+    .form-input {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+    .phone-wrapper {
+      display: flex;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .phone-prefix {
+      padding: 12px 14px;
+      background: rgba(30, 41, 59, 0.6);
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--accent);
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .phone-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 12px 14px;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 700;
+      outline: none;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      transition: all 0.2s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #ffffff;
+      box-shadow: 0 8px 20px -4px rgba(2, 132, 199, 0.4);
+    }
+    .btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      margin-top: 8px;
+    }
+    .user-pill-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: rgba(30, 41, 59, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .user-pill-option:hover {
+      background: rgba(56, 189, 248, 0.1);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+    .user-pill-option.selected {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: var(--accent);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.3);
+    }
+    .status-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 12px;
+      text-transform: uppercase;
+    }
+    .status-connected {
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--green);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+    .status-unlinked {
+      background: rgba(245, 158, 11, 0.2);
+      color: #f59e0b;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+    .notice-box {
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.2);
+      border: 2px solid var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: var(--green);
+      margin: 0 auto 16px;
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.4);
+    }
+    .spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: #ffffff;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- NAVIGATION BAR ACROSS ALL SITES -->
+  <div class="nav-bar">
+    <a href="/portal" class="nav-link"><i class="fa-solid fa-users"></i> Users Portal</a>
+    <a href="/" class="nav-link"><i class="fa-solid fa-gauge-high"></i> Command Center</a>
+    <a href="/analytics" class="nav-link"><i class="fa-solid fa-chart-line"></i> Stocks Analytics</a>
+    <a href="/tech-analysis" class="nav-link"><i class="fa-solid fa-compass-drafting"></i> Technical Analysis</a>
+    <a href="/nas" class="nav-link"><i class="fa-solid fa-hard-drive"></i> NAS Cloud Storage</a>
+    <a href="/expenses" class="nav-link"><i class="fa-solid fa-wallet"></i> Expenses Vault</a>
+    <a href="/connect" class="nav-link active"><i class="fa-solid fa-plug"></i> Thndr Broker Login</a>
+    <a href="/tv" class="nav-link"><i class="fa-solid fa-tv"></i> Wallboard TV</a>
+  </div>
+
+  <div class="header-logo">
+    <div class="logo-badge">
+      <i class="fa-solid fa-server"></i> Multi-User Broker Onboarding
+    </div>
+    <h1 class="portal-title">CONNECT THNDR ACCOUNT</h1>
+    <p class="portal-sub">Select your user profile to link your personal Thndr broker account for 24/7 Autopilot trading.</p>
+  </div>
+
+  <!-- Wizard Steps -->
+  <div class="card">
+    <div class="steps-bar">
+      <div class="step-item active" id="step-node-1">
+        <div class="step-num">1</div>
+        <div class="step-label">Select User</div>
+      </div>
+      <div class="step-item" id="step-node-2">
+        <div class="step-num">2</div>
+        <div class="step-label">Mobile</div>
+      </div>
+      <div class="step-item" id="step-node-3">
+        <div class="step-num">3</div>
+        <div class="step-label">Verify SMS</div>
+      </div>
+      <div class="step-item" id="step-node-4">
+        <div class="step-num">4</div>
+        <div class="step-label">Connected</div>
+      </div>
+    </div>
+
+    <!-- STEP 1: SELECT OR CREATE PROFILE -->
+    <div id="step-view-1">
+      <div class="form-group">
+        <label class="form-label">Choose Which User to Link:</label>
+        <div id="user-selection-list">
+          <div class="notice-box"><i class="fa-solid fa-spinner fa-spin"></i> Loading registered users...</div>
+        </div>
+      </div>
+
+      <div style="text-align:center; margin: 14px 0; color:var(--text-muted); font-size:11px; font-weight:800; letter-spacing:1px;">
+        OR CREATE A NEW TRADER PROFILE
+      </div>
+
+      <div class="form-group">
+        <input type="text" class="form-input" id="input-new-user-name" placeholder="Enter New Username (e.g. Sara, Omar)">
+      </div>
+
+      <button type="button" class="btn btn-primary" id="btn-goto-step-2">
+        <span>Proceed to Mobile Link</span> <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+
+    <!-- STEP 2: PHONE NUMBER INPUT -->
+    <div id="step-view-2" style="display:none;">
+      <div class="notice-box">
+        <i class="fa-solid fa-user-shield" style="color:var(--accent); margin-right:4px;"></i>
+        Selected Profile: <strong id="step2-target-profile" style="color:#ffffff;">Ahmed</strong><br>
+        This Thndr trading session will be saved in your private vault on the Raspberry Pi.
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Thndr Registered Email Address</label>
+        <div class="phone-wrapper">
+          <div class="phone-prefix"><i class="fa-solid fa-at"></i></div>
+          <input type="email" class="phone-input" id="input-thndr-email" placeholder="ah2100742@gmail.com" style="font-family:'Plus Jakarta Sans',sans-serif;">
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary" id="btn-request-otp">
+        <span id="btn-request-otp-text">Send 6-Digit Verification Code</span> <i class="fa-solid fa-paper-plane"></i>
+      </button>
+      <button type="button" class="btn btn-ghost" id="btn-connect-reset-relogin" style="color:#ef4444; border-color:rgba(239,68,68,0.3); margin-top:8px;">
+        <i class="fa-solid fa-arrow-rotate-left"></i> Reset Stale Session &amp; Start Clean Login
+      </button>
+      <button type="button" class="btn btn-ghost" onclick="setStep(1)">
+        <i class="fa-solid fa-arrow-left"></i> Change User Profile
+      </button>
+    </div>
+
+    <!-- STEP 3: OTP VERIFICATION -->
+    <div id="step-view-3" style="display:none;">
+      <div class="notice-box">
+        <i class="fa-solid fa-mobile-screen" style="color:var(--accent); margin-right:4px;"></i>
+        Enter the SMS / Email verification code received on your phone:
+      </div>
+
+      <div class="form-group" style="text-align:center;">
+        <input type="text" class="form-input" id="input-thndr-otp" placeholder="Enter OTP Code" maxlength="6"
+               style="text-align:center; font-size:24px; letter-spacing:6px; font-weight:800; font-family:'JetBrains Mono',monospace;">
+      </div>
+
+      <button type="button" class="btn btn-primary" id="btn-verify-otp">
+        <span id="btn-verify-otp-text">Verify &amp; Fetch 2FA Number</span> <i class="fa-solid fa-lock"></i>
+      </button>
+      <button type="button" class="btn btn-ghost" onclick="setStep(2)">
+        <i class="fa-solid fa-arrow-left"></i> Re-enter Mobile Number
+      </button>
+    </div>
+
+    <!-- STEP 3b: IN-APP 2FA NUMBER MATCHING -->
+    <div id="step-view-3b" style="display:none; text-align:center;">
+      <div class="notice-box" style="text-align:left; margin-bottom:16px;">
+        <i class="fa-solid fa-mobile-screen-button" style="color:var(--accent); margin-right:4px;"></i>
+        Open the <strong>Thndr app</strong> on your mobile phone and tap the matching number below:
+      </div>
+
+      <div style="background:rgba(56,189,248,0.1); border:2px dashed #38bdf8; border-radius:14px; padding:20px; margin-bottom:16px;">
+        <div style="font-size:12px; color:#94a3b8; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">Tap this number on your phone</div>
+        <div id="portal-match-number" style="font-size:54px; font-weight:900; color:#38bdf8; font-family:'JetBrains Mono',monospace; letter-spacing:4px; text-shadow:0 0 20px rgba(56,189,248,0.5);">--</div>
+      </div>
+
+      <div style="font-size:13px; color:#94a3b8; display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:16px;">
+        <i class="fa-solid fa-circle-notch fa-spin" style="color:#38bdf8;"></i>
+        <span>Waiting for your mobile authorization (<span id="portal-countdown-timer">60</span>s)...</span>
+      </div>
+
+      <button type="button" class="btn btn-ghost" onclick="setStep(3)">
+        <i class="fa-solid fa-arrow-left"></i> Re-enter OTP Code
+      </button>
+    </div>
+
+    <!-- STEP 4: SUCCESS CONFIRMATION -->
+    <div id="step-view-4" style="display:none; text-align:center;">
+      <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+      <h2 style="font-size:20px; font-weight:800; color:#ffffff; margin-bottom:8px;">Thndr Account Synchronized!</h2>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:20px; line-height:1.5;">
+        Session vault active for <strong id="final-profile-name" style="color:var(--accent);">—</strong>.
+        The Raspberry Pi 24/7 Autopilot engine can now track and execute market orders for this account.
+      </p>
+
+      <div class="card" style="background:rgba(30,41,59,0.5); padding:14px; text-align:left; font-size:12px; margin-bottom:18px;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+          <span style="color:var(--text-muted);">Trader Profile:</span>
+          <strong id="final-profile-display" style="color:#ffffff;">—</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+          <span style="color:var(--text-muted);">Autopilot Status:</span>
+          <strong style="color:var(--green);"><i class="fa-solid fa-robot"></i> 24/7 ACTIVE</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between;">
+          <span style="color:var(--text-muted);">Session Vault:</span>
+          <strong style="color:var(--accent);">/mnt/thndr_vault/</strong>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <a href="/" class="btn btn-primary" style="text-decoration:none;">
+          <i class="fa-solid fa-gauge-high"></i> Dashboard
+        </a>
+        <a href="/portal" class="btn btn-ghost" style="text-decoration:none; margin:0;">
+          <i class="fa-solid fa-users"></i> Users Portal
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="text-align:center; font-size:11px; color:#64748b;">
+    THOTH_AI Multi-User Onboarding Engine • Isolated Session Security
+  </div>
+</div>
+
+<script src="/connect.js"></script>
+</body>
+</html>

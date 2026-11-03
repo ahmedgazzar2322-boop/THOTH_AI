@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <!-- Sabeq Official Visual Identity - Precision Monogram (Faithful to Brand Reference) -->
+  <defs>
+    <linearGradient id="sabeqLimeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C8F26A"/>
+      <stop offset="100%" stop-color="#B6E36C"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Deep Obsidian Dark Backplate (Squircle with Apple continuous curvature) -->
+  <rect width="512" height="512" rx="116" fill="#0D1113"/>
+  <rect x="2" y="2" width="508" height="508" rx="114" fill="none" stroke="rgba(255, 255, 255, 0.08)" stroke-width="2"/>
+
+  <!-- Fluid Crescent "S" Monogram (Exact Brand Contour) -->
+  <path d="M 265.4 104.9 L 310.4 104.1 L 332.9 107.3 L 364.8 115.9 L 383.5 123.4 L 385.9 126.1 L 383.5 128.2 L 357.3 134.7 L 289.8 141.6 L 257.9 146.4 L 246.6 149.4 L 229.8 156.1 L 214.8 164.9 L 204.3 175.4 L 200.3 182.9 L 199.5 190.4 L 202.4 197.9 L 209.1 204.6 L 214.8 208.1 L 312.3 242.9 L 334.8 254.4 L 351.6 267.5 L 358.1 274.8 L 367.4 289.8 L 371.7 299.1 L 374.1 310.4 L 373.3 332.9 L 367.4 347.9 L 355.4 364.8 L 340.4 377.6 L 319.8 389.7 L 302.9 396.6 L 274.8 403.3 L 254.1 406 L 241 406 L 216.6 402.8 L 188.5 394.8 L 169.8 385.9 L 152.9 375.2 L 131.2 353.5 L 122.9 340.1 L 125 339.6 L 154.8 353.2 L 169.8 358.6 L 196 365.3 L 220.4 368.5 L 237.3 368.5 L 257.9 365.6 L 269.1 362.3 L 287.9 353.5 L 297.3 346 L 301.8 340.4 L 304.8 334.8 L 306.1 325.4 L 303.1 317.9 L 295.4 309.3 L 280.4 301.3 L 239.1 289.5 L 207.3 278.5 L 177.3 263.5 L 160.4 250.4 L 155.6 244.8 L 148.6 233.5 L 144.3 222.3 L 143.5 201.6 L 147.3 184.8 L 158.5 162.3 L 171.6 145.4 L 190.4 130.9 L 212.9 118.6 L 241 108.9 L 263.5 105.2 Z"
+        fill="#B6E36C"/>
+</svg>

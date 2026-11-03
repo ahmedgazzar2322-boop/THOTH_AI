@@ -1,0 +1,391 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7BLJY0M8QF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-7BLJY0M8QF');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sabeq Developer API, CLI & Quantitative Intelligence Resources | Sabeq EGX</title>
+  <meta name="description" content="Official Developer Portal, CLI Tool, and REST API Documentation for Sabeq. Programmatic endpoints for EGX indices radar, mathematical confluence scores, and swing trade predictions.">
+  <meta name="keywords" content="Sabeq, Sabeq developer, Sabeq API, Sabeq EGX API, Sabeq CLI, Sabeq OpenAPI, Sabeq documentation, npx sabeq, Egyptian Exchange algorithmic trading">
+  <meta name="author" content="Sabeq Quantitative Technologies">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/icons/sabeq_logo.svg">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Cairo:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Schema.org JSON-LD Structured Data for Developers -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://sabeq.org/#organization",
+        "name": "Sabeq",
+        "alternateName": ["سابق", "Sabeq Quantitative Technologies"],
+        "url": "https://sabeq.org",
+        "logo": "https://sabeq.org/icons/sabeq_logo.svg",
+        "image": "https://sabeq.org/icons/sabeq_logo.jpg",
+        "description": "Sabeq is an institutional quantitative trading intelligence and confluence radar platform engineered specifically for the Egyptian Exchange (EGX).",
+        "email": "contact@sabeq.org",
+        "telephone": "+20-1100093333",
+        "sameAs": [
+          "https://t.me/sabeq_egx",
+          "https://x.com/sabeq_egx"
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Smart Village, Building B-12, KM 28 Cairo-Alexandria Desert Road",
+          "addressLocality": "6th of October",
+          "addressRegion": "Giza",
+          "postalCode": "12577",
+          "addressCountry": "EG"
+        },
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "telephone": "+20-1100093333",
+            "contactType": "customer service",
+            "email": "contact@sabeq.org",
+            "areaServed": "EG",
+            "availableLanguage": ["Arabic", "English"]
+          },
+          {
+            "@type": "ContactPoint",
+            "telephone": "+20-1100093333",
+            "contactType": "technical support",
+            "email": "support@sabeq.org",
+            "areaServed": "EG",
+            "availableLanguage": ["Arabic", "English"]
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Sabeq CLI",
+        "operatingSystem": "Cross-platform (Linux, macOS, Windows)",
+        "applicationCategory": "DeveloperApplication",
+        "description": "Command-line tool for querying Sabeq EGX quantitative confluence and market intelligence.",
+        "url": "https://sabeq.org/cli",
+        "softwareVersion": "1.0.0"
+      },
+      {
+        "@type": "TechArticle",
+        "headline": "Sabeq Developer API & Quantitative Intelligence Resources",
+        "description": "Comprehensive REST API and machine-readable resources for integrating Sabeq Egyptian Exchange quantitative models.",
+        "author": { "@id": "https://sabeq.org/#organization" },
+        "publisher": { "@id": "https://sabeq.org/#organization" },
+        "url": "https://sabeq.org/developers"
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #07090e;
+      --card-bg: #0f131c;
+      --card-border: rgba(255, 255, 255, 0.08);
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.1);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --code-bg: #030508;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.7;
+      padding: 40px 20px;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 40px;
+    }
+    .header {
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .brand {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #fff;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand span { color: var(--accent); }
+    .back-btn {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+    .back-btn:hover { color: #fff; }
+    h1 { font-size: 28px; font-weight: 800; margin-bottom: 8px; color: #fff; }
+    .subtitle { font-size: 14px; color: var(--text-muted); margin-bottom: 24px; }
+    h2 { font-size: 20px; font-weight: 700; color: #fff; margin: 32px 0 12px; }
+    h3 { font-size: 16px; font-weight: 600; color: var(--accent); margin: 20px 0 8px; }
+    p { margin-bottom: 16px; color: #cbd5e1; font-size: 15px; }
+    ul { margin: 0 0 16px 24px; color: #cbd5e1; font-size: 15px; }
+    li { margin-bottom: 8px; }
+    .badge-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .badge:hover { background: rgba(16, 185, 129, 0.2); }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 16px;
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13.5px;
+      color: #a6c8e0;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13.5px;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--accent);
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+    }
+    .highlight-box {
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: 12px;
+      padding: 18px;
+      margin: 20px 0;
+      font-size: 14px;
+    }
+    .endpoint-card {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .method-get {
+      display: inline-block;
+      padding: 3px 8px;
+      background: #0284c7;
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 11px;
+      border-radius: 4px;
+      margin-right: 8px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <a href="/" class="brand">⚡ sabeq <span>سابق</span></a>
+      <a href="/" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+    </div>
+
+    <h1>Sabeq // سابق — Developer API & Agent Resources</h1>
+    <div class="subtitle">Official Developer Hub • Egyptian Exchange (EGX) Algorithmic Data Feed & Machine Specifications</div>
+
+    <div class="badge-bar">
+      <a href="/openapi.json" class="badge"><i class="fa-solid fa-code"></i> OpenAPI 3.1 (JSON)</a>
+      <a href="/openapi.yaml" class="badge"><i class="fa-solid fa-file-code"></i> OpenAPI 3.1 (YAML)</a>
+      <a href="/cli" class="badge"><i class="fa-solid fa-terminal"></i> Official CLI (`npx sabeq`)</a>
+      <a href="/llms.txt" class="badge"><i class="fa-solid fa-robot"></i> llms.txt (Agent Index)</a>
+      <a href="/agent-instructions" class="badge"><i class="fa-solid fa-book-open"></i> Agent Instructions</a>
+    </div>
+
+    <div class="highlight-box">
+      <strong>Agent & LLM Readiness:</strong> Sabeq supports RFC 7231 / acceptmarkdown.com content negotiation across all public pages. Autonomous agents requesting <code>Accept: text/markdown</code> will receive clean, structured Markdown rather than HTML.
+    </div>
+
+    <h2>1. Introduction</h2>
+    <p>The Sabeq REST API provides programmatic access to real-time quantitative confluence scores, market breadth analytics, dynamic VWAP defense tiers, and algorithmic swing predictions across 290+ equities on the Egyptian Exchange (EGX). Designed for automated trading agents, algorithmic funds, and financial researchers.</p>
+
+    <h2>2. API Versioning & Deprecation Policy</h2>
+    <p>Sabeq adheres to explicit URL path versioning (<code>/v1/</code>) coupled with semantic response headers:</p>
+    <ul>
+      <li><strong>Current Active Version:</strong> <code>v1</code> (v1.0.0). Base URL: <code>https://sabeq.org/v1</code>.</li>
+      <li><strong>Response Headers:</strong> Every API response returns <code>API-Version: 1.0.0</code> and <code>X-API-Version: 1.0.0</code>.</li>
+      <li><strong>Deprecation Timeline:</strong> Sabeq guarantees a minimum 6-month advance formal notice prior to decommissioning any API surface.</li>
+      <li><strong>Deprecation Signaling:</strong> Obsolete endpoints return RFC 8594 standard headers: <code>Deprecation: true</code> and <code>Sunset: &lt;date&gt;</code>.</li>
+    </ul>
+
+    <h2>3. Rate Limiting & IETF RFC Headers</h2>
+    <p>All REST endpoints enforce traffic quotas to guarantee high availability and prevent Denial of Service:</p>
+    <ul>
+      <li><strong>Standard Quota:</strong> 120 requests per minute per IP.</li>
+      <li><strong>IETF Standard Headers:</strong> Every API response includes:
+        <ul>
+          <li><code>RateLimit-Limit: 120</code> (quota ceiling)</li>
+          <li><code>RateLimit-Remaining: 115</code> (remaining tokens)</li>
+          <li><code>RateLimit-Reset: 45</code> (seconds until quota refresh)</li>
+          <li><code>RateLimit-Policy: 120;w=60</code> (IETF draft-7 policy descriptor)</li>
+        </ul>
+      </li>
+      <li><strong>429 Rate Exceeded Response:</strong> Returns HTTP 429 with <code>Retry-After: &lt;seconds&gt;</code> and an RFC 9457 <code>application/problem+json</code> payload.</li>
+    </ul>
+
+    <h2>4. Typed Error Model (RFC 9457)</h2>
+    <p>All errors return structured Problem Details JSON payloads with machine-readable error codes and resolution hints:</p>
+    <pre><code>{
+  "type": "https://sabeq.org/docs/errors#resource-not-found",
+  "title": "RESOURCE NOT FOUND",
+  "status": 404,
+  "detail": "The requested API endpoint was not found.",
+  "error": {
+    "code": "ENDPOINT_NOT_FOUND",
+    "message": "The requested endpoint does not exist.",
+    "hint": "Check the available endpoints in our OpenAPI specification at https://sabeq.org/openapi.json.",
+    "docs_url": "https://sabeq.org/developers",
+    "timestamp": "2026-10-08T07:30:00.000Z"
+  }
+}</code></pre>
+
+    <h2>5. Authentication</h2>
+    <p>Protected endpoints require a valid JSON Web Token (JWT). Authenticate your HTTP requests by supplying your token in one of two methods:</p>
+    <ul>
+      <li><strong>Authorization Header:</strong> <code>Authorization: Bearer &lt;YOUR_API_TOKEN&gt;</code></li>
+      <li><strong>Session Cookie:</strong> <code>Cookie: sabeq_token=&lt;YOUR_API_TOKEN&gt;</code></li>
+    </ul>
+
+    <h2>6. Official CLI Tool (`sabeq`)</h2>
+    <p>Run Sabeq directly from your terminal with zero installation using <code>npx</code>, or install globally:</p>
+    <pre><code># Zero-install check
+npx sabeq status
+
+# View 1-Week indices radar
+npx sabeq indices --swing 1w
+
+# Fetch 2-Week top 5 swing picks
+npx sabeq top5 --swing 2w --json
+
+# Full documentation
+visit https://sabeq.org/cli</code></pre>
+
+    <h2>7. Core REST Endpoints (v1)</h2>
+
+    <div class="endpoint-card">
+      <div style="font-weight:700; margin-bottom:8px;">
+        <span class="method-get">GET</span> <code>/v1/indices/overview</code>
+      </div>
+      <p style="font-size:13.5px; margin-bottom:8px;">Returns real-time quantitative evaluations for all 10 EGX indices, including EGX 30, EGX 70 EWI, EGX 100 EWI, Tamayuz, and EGX T-Bonds.</p>
+      <p style="font-size:12.5px; color:var(--text-muted);"><strong>Query Parameters:</strong> <code>swing=1w</code> or <code>swing=2w</code> (default: <code>2w</code>)</p>
+    </div>
+
+    <div class="endpoint-card">
+      <div style="font-weight:700; margin-bottom:8px;">
+        <span class="method-get">GET</span> <code>/v1/sabeq/top5</code>
+      </div>
+      <p style="font-size:13.5px; margin-bottom:8px;">Returns top 5 algorithmic stock picks ranked by mathematical confluence score (combining 35+ technical indicators + institutional order flow + VWAP) with net 1.1% fee friction pre-deducted.</p>
+      <p style="font-size:12.5px; color:var(--text-muted);"><strong>Query Parameters:</strong> <code>swing=1d|1w|2w|1m</code> (default: <code>1w</code>)</p>
+    </div>
+
+    <h2>8. Code Examples</h2>
+
+    <h3>cURL</h3>
+    <pre><code># Query Top 5 1-Week Swing Setups
+curl -sS -H "Accept: application/json" \
+     -H "Authorization: Bearer YOUR_TOKEN" \
+     https://sabeq.org/v1/sabeq/top5?swing=1w</code></pre>
+
+    <h3>Python</h3>
+    <pre><code>import requests
+
+url = "https://sabeq.org/v1/sabeq/top5"
+headers = {
+    "Accept": "application/json",
+    "Authorization": "Bearer YOUR_TOKEN"
+}
+params = {"swing": "1w"}
+
+response = requests.get(url, headers=headers, params=params)
+data = response.json()
+
+if data.get("ok"):
+    for pick in data.get("top5Week", []):
+        print(f"#{pick['rank']} {pick['symbol']} - Score: {pick['score']} | Target: {pick['target']} EGP")</code></pre>
+
+    <h3>Node.js / JavaScript</h3>
+    <pre><code>const response = await fetch('https://sabeq.org/v1/sabeq/top5?swing=1w', {
+  headers: {
+    'Accept': 'application/json',
+    'Authorization': 'Bearer YOUR_TOKEN'
+  }
+});
+const data = await response.json();
+console.log('Top EGX Swing Pick:', data.top5Week[0]);</code></pre>
+
+    <h2>9. Machine-Readable Resources</h2>
+    <ul>
+      <li><a href="/openapi.json">/openapi.json</a> — Complete OpenAPI 3.1.0 JSON Schema with typed error models and rate limit headers.</li>
+      <li><a href="/openapi.yaml">/openapi.yaml</a> — OpenAPI 3.1.0 specification in YAML format.</li>
+      <li><a href="/cli">/cli</a> — Official CLI Documentation and command reference.</li>
+      <li><a href="/llms.txt">/llms.txt</a> — Machine-readable agent guidelines following the llmstxt.org standard.</li>
+      <li><a href="/agent-instructions">/agent-instructions</a> — Detailed when-to-use protocol for AI agents.</li>
+    </ul>
+
+    <h2>10. Support & Inquiries</h2>
+    <p>For custom API integrations, enterprise webhook streams, or developer credentials, contact our engineering desk at <a href="mailto:support@sabeq.org">support@sabeq.org</a> or via WhatsApp at <a href="https://wa.me/201100093333">+20 1100093333</a>.</p>
+  </div>
+</body>
+</html>

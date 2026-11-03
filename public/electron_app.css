@@ -1,0 +1,181 @@
+/* ============================================================
+   electron_app.css — Native app chrome for Electron window.
+   Loaded by every page. Contains:
+   · Drag region for frameless titlebar
+   · Window control buttons (min/max/close/fullscreen)
+   · Fullscreen auto-hide titlebar
+   · App-feel polish: no text cursor, no selection on chrome, etc.
+   ============================================================ */
+
+/* ── 1. Drag region ─────────────────────────────────────────── */
+.topbar {
+  -webkit-app-region: drag;
+  app-region: drag;
+}
+/* All interactive elements inside topbar must opt out */
+.topbar button,
+.topbar a,
+.topbar input,
+.topbar select,
+.topbar label,
+.topbar .conn-pill,
+.topbar .sys-badge,
+.topbar .clock,
+.topbar .win-controls,
+.topbar .sidebar-toggle {
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+}
+
+/* ── 2. Window control buttons ──────────────────────────────── */
+.win-controls {
+  display: flex;
+  align-items: stretch;
+  height: var(--titlebar-h, 52px);
+  gap: 0;
+  margin-left: 6px;
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+  flex-shrink: 0;
+}
+
+.win-btn {
+  width: 42px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: rgba(140, 172, 200, 0.6);
+  font-size: 10px;
+  cursor: pointer;
+  transition: background 100ms ease, color 100ms ease;
+  -webkit-app-region: no-drag;
+  flex-shrink: 0;
+}
+.win-btn:hover              { background: rgba(255,255,255,.08); color: #d0e8ff; }
+.win-btn.win-close:hover    { background: #c42b1c; color: #fff; }
+.win-btn.win-fullscreen     { width: 36px; }
+.win-btn svg                { pointer-events: none; flex-shrink: 0; }
+
+/* Maximize icon — change to restore icon when maximized */
+.win-btn.win-max .icon-restore { display: none; }
+.win-btn.win-max.is-max .icon-maximize { display: none; }
+.win-btn.win-max.is-max .icon-restore  { display: block; }
+
+/* ── 3. Fullscreen auto-hide titlebar ──────────────────────── */
+body.is-fullscreen .topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 9999;
+  transform: translateY(-100%);
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+body.is-fullscreen .topbar.reveal {
+  transform: translateY(0);
+  pointer-events: all;
+}
+/* Sentinel zone — hovering top 4px reveals titlebar */
+body.is-fullscreen::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  z-index: 10000;
+}
+/* Main area fills full height in fullscreen */
+body.is-fullscreen .app-shell {
+  grid-template-rows: 0 1fr !important;
+}
+body.is-fullscreen .app-shell.titlebar-visible {
+  grid-template-rows: var(--titlebar-h, 50px) 1fr !important;
+}
+
+/* Fullscreen button highlight when active */
+.win-btn.win-fullscreen.is-fullscreen { color: var(--cyan, #00e6ff); }
+
+/* ── 4. App-feel polish ─────────────────────────────────────── */
+/* No text cursor on chrome elements — menus, labels, nav items */
+.topbar, .tabnav, .tab-btn, .panel-header, .nav-section-label,
+.badge, .conn-pill, .sys-badge, .clock, .win-controls, .win-btn {
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Inputs & textareas still get the text cursor */
+input, textarea, select, [contenteditable], .chat-messages {
+  cursor: auto;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* Buttons get pointer */
+button, a, [role="button"] { cursor: pointer; }
+
+/* ── 5. Tab transition animations ──────────────────────────── */
+.tab-panel {
+  animation: none;
+}
+.tab-panel.active {
+  animation: panelIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes panelIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── 6. Skeleton shimmer for loading states ─────────────────── */
+.skeleton {
+  background: linear-gradient(90deg,
+    rgba(255,255,255,.04) 25%,
+    rgba(255,255,255,.09) 50%,
+    rgba(255,255,255,.04) 75%
+  );
+  background-size: 400% 100%;
+  animation: shimmer 1.6s ease infinite;
+  border-radius: 6px;
+}
+@keyframes shimmer {
+  0%   { background-position: 100% 50%; }
+  100% { background-position:   0% 50%; }
+}
+
+/* ── 7. Thndr login status indicator in titlebar ────────────── */
+.thndr-status-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: rgba(255,56,96,.7);
+  box-shadow: 0 0 6px rgba(255,56,96,.5);
+  flex-shrink: 0;
+  transition: background 400ms, box-shadow 400ms;
+}
+.thndr-status-dot.connected {
+  background: var(--green, #00d68f);
+  box-shadow: 0 0 7px rgba(0,214,143,.6);
+  animation: pulseDot 2.4s infinite;
+}
+
+/* ── 8. Panel entrance animation ────────────────────────────── */
+.panel, .card {
+  animation: cardIn 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.99); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ── 9. Sidebar section labels non-selectable ───────────────── */
+.nav-section-label { pointer-events: none; }
+
+/* ── 10. Focused input highlight ────────────────────────────── */
+:focus-visible {
+  outline: 2px solid rgba(0,230,255,.5);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+button:focus-visible {
+  outline: 2px solid rgba(0,230,255,.5);
+}

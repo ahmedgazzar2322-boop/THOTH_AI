@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7BLJY0M8QF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-7BLJY0M8QF');
+  </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080b11">
+<title>FAHD_AI // TV Cast — EGX Market Open</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2304070f'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%2300f2fe' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23ffb703' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%2300f2fe'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+/* ============================================================
+   TV CAST — deliberately self-contained.
+   This page is thrown onto a television and left there for
+   hours, so it carries its own styling rather than depending on
+   the dashboard's stylesheet loading correctly on a device
+   nobody is sitting in front of.
+   ============================================================ */
+:root {
+  --cyan: #00f2fe;
+  --purple: #7928ca;
+  --amber: #ffb703;
+  --green: #22e6a0;
+  --red: #ff4d6d;
+  --bg: #05070c;
+  --panel: rgba(14, 20, 32, 0.72);
+  --line: rgba(0, 242, 254, 0.22);
+  --text: #dbe7f5;
+  --muted: #7c8ba3;
+  --ticker-h: 46px;
+  --header-h: 62px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  overflow: hidden;
+}
+
+body::before {
+  /* Ambient reactor glow behind everything. */
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 20% 0%, rgba(0, 242, 254, 0.10), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 85% 100%, rgba(121, 40, 202, 0.12), transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Scanline overlay — pure decoration, must never eat clicks. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(to bottom, rgba(0, 242, 254, 0.03) 0 1px, transparent 1px 3px);
+  pointer-events: none;
+  z-index: 9;
+}
+
+/* ---------------- header ---------------- */
+.tv-header {
+  position: relative;
+  z-index: 10;
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 22px;
+  background: linear-gradient(180deg, rgba(8, 12, 20, 0.95), rgba(8, 12, 20, 0.75));
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(20px);
+}
+
+.tv-brand {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: 20px;
+  letter-spacing: 2px;
+  color: var(--cyan);
+  text-shadow: 0 0 18px rgba(0, 242, 254, 0.55);
+  white-space: nowrap;
+}
+.tv-brand span { color: var(--amber); }
+
+.tv-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(0, 242, 254, 0.06);
+  font-size: 11px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.tv-status .dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--muted);
+  box-shadow: 0 0 10px currentColor;
+}
+.tv-status.live .dot { background: var(--green); animation: pulse 1.8s ease-in-out infinite; }
+.tv-status.wake .dot { background: var(--amber); animation: pulse 0.8s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+.tv-spacer { flex: 1; }
+
+.tv-clock {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.tv-date { font-size: 11px; color: var(--muted); letter-spacing: 1.4px; text-align: right; }
+
+.tv-btn {
+  border: 1px solid var(--line);
+  background: rgba(0, 242, 254, 0.08);
+  color: var(--cyan);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  letter-spacing: 1.4px;
+  padding: 9px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.18s, box-shadow 0.18s;
+}
+.tv-btn:hover { background: rgba(0, 242, 254, 0.18); box-shadow: 0 0 18px rgba(0, 242, 254, 0.3); }
+
+/* ---------------- ticker ---------------- */
+.tv-ticker {
+  position: relative;
+  z-index: 10;
+  height: var(--ticker-h);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: rgba(6, 10, 17, 0.9);
+  border-bottom: 1px solid var(--line);
+}
+
+.tv-ticker-label {
+  flex: none;
+  padding: 0 16px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #05070c;
+  background: linear-gradient(90deg, var(--cyan), #35b8ff);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tv-ticker-track {
+  display: flex;
+  gap: 34px;
+  white-space: nowrap;
+  padding-left: 24px;
+  /* Duration is set from JS to keep speed constant regardless of how
+     many symbols are in the crawl. */
+  animation: crawl 60s linear infinite;
+  will-change: transform;
+}
+.tv-ticker:hover .tv-ticker-track { animation-play-state: paused; }
+@keyframes crawl { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+.tick { display: inline-flex; align-items: baseline; gap: 8px; font-size: 14px; }
+.tick b { font-family: 'Orbitron', sans-serif; color: var(--text); letter-spacing: 1px; font-weight: 700; }
+.tick .px { color: var(--text); font-variant-numeric: tabular-nums; }
+.tick .ch { font-size: 12px; font-variant-numeric: tabular-nums; }
+.tick .ch.up { color: var(--green); }
+.tick .ch.down { color: var(--red); }
+.tick .ch.flat { color: var(--muted); }
+.tick.held b { color: var(--amber); }
+.tick.held::before { content: '\f005'; font-family: 'Font Awesome 6 Free'; font-weight: 900; color: var(--amber); font-size: 9px; }
+.tick.stale { opacity: 0.45; }
+
+/* ---------------- split stage ---------------- */
+.tv-stage {
+  position: relative;
+  z-index: 5;
+  height: calc(100vh - var(--header-h) - var(--ticker-h));
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  background: var(--line);
+}
+
+.tv-frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #070b12;
+  overflow: hidden;
+}
+
+.tv-frame-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  background: rgba(10, 15, 24, 0.9);
+  border-bottom: 1px solid var(--line);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  letter-spacing: 1.6px;
+  color: var(--cyan);
+}
+.tv-frame-head .badge {
+  margin-left: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+.tv-frame-head .badge.ok { color: var(--green); border-color: rgba(34, 230, 160, 0.4); }
+.tv-frame-head .badge.bad { color: var(--red); border-color: rgba(255, 77, 109, 0.4); }
+
+.tv-frame iframe {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: #fff;
+}
+
+/* Shown over a frame whose target is unreachable. An iframe gives the
+   embedding page no load/error signal for cross-origin content, so this
+   is driven by the server-side reachability probe instead. */
+.frame-error {
+  position: absolute;
+  inset: 38px 0 0 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 30px;
+  text-align: center;
+  background: rgba(7, 11, 18, 0.96);
+  backdrop-filter: blur(6px);
+}
+.frame-error.show { display: flex; }
+.frame-error i { font-size: 42px; color: var(--red); }
+.frame-error h3 { font-family: 'Orbitron', sans-serif; font-size: 16px; color: var(--text); letter-spacing: 1.4px; }
+.frame-error p { font-size: 13px; color: var(--muted); max-width: 520px; line-height: 1.65; }
+.frame-error code { color: var(--amber); font-size: 12px; }
+
+/* ---------------- wake-up overlay ---------------- */
+.wake-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, rgba(6, 12, 22, 0.94), rgba(3, 5, 9, 0.985));
+  backdrop-filter: blur(16px);
+}
+.wake-overlay.show { display: flex; animation: fadeIn 0.5s ease; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.wake-card {
+  width: min(880px, 92vw);
+  padding: 44px 48px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--panel);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 0 90px rgba(0, 242, 254, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  text-align: center;
+}
+.wake-card .ring {
+  width: 96px; height: 96px;
+  margin: 0 auto 22px;
+  border-radius: 50%;
+  border: 2px solid var(--cyan);
+  border-top-color: transparent;
+  border-right-color: var(--amber);
+  animation: spin 2.4s linear infinite;
+  box-shadow: 0 0 40px rgba(0, 242, 254, 0.4);
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.wake-card h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 30px;
+  letter-spacing: 3px;
+  color: var(--cyan);
+  text-shadow: 0 0 28px rgba(0, 242, 254, 0.6);
+  margin-bottom: 14px;
+}
+.wake-card p { font-size: 15px; color: var(--text); line-height: 1.8; }
+.wake-card .sub { margin-top: 16px; font-size: 12px; color: var(--muted); letter-spacing: 1.2px; }
+
+/* ---------------- scan terminal ---------------- */
+.scan-panel {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 30;
+  width: min(500px, 44vw);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  display: none;
+}
+.scan-panel.show { display: block; }
+
+.scan-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 15px;
+  border-bottom: 1px solid var(--line);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  letter-spacing: 1.6px;
+  color: var(--cyan);
+}
+.scan-state {
+  margin-left: auto;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  border: 1px solid var(--amber);
+  color: var(--amber);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+.scan-state.done { border-color: var(--green); color: var(--green); animation: none; }
+.scan-state.error { border-color: var(--red); color: var(--red); animation: none; }
+
+.scan-bar { height: 3px; background: rgba(255, 255, 255, 0.07); }
+.scan-bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--cyan), var(--amber));
+  box-shadow: 0 0 14px var(--cyan);
+  transition: width 0.5s ease;
+}
+
+.scan-log {
+  max-height: 190px;
+  overflow-y: auto;
+  padding: 11px 15px;
+  font-size: 11.5px;
+  line-height: 1.85;
+  color: var(--muted);
+}
+.scan-log div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.scan-log .cur { color: var(--cyan); }
+.scan-log .ok { color: var(--green); }
+
+/* ---------------- picks ---------------- */
+.picks {
+  display: grid;
+  gap: 12px;
+  margin-top: 26px;
+  text-align: left;
+}
+.pick {
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--amber);
+  border-radius: 12px;
+  padding: 15px 18px;
+  background: rgba(255, 183, 3, 0.05);
+}
+.pick-top { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.pick-sym { font-family: 'Orbitron', sans-serif; font-size: 20px; font-weight: 900; color: var(--amber); letter-spacing: 2px; }
+.pick-conv { font-size: 12px; color: var(--cyan); }
+.pick-cov { font-size: 11px; color: var(--muted); margin-left: auto; }
+.pick-plan { display: flex; gap: 20px; margin-top: 9px; flex-wrap: wrap; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.pick-plan span { color: var(--muted); }
+.pick-plan b { color: var(--text); font-weight: 600; }
+.pick-plan .t b { color: var(--green); }
+.pick-plan .s b { color: var(--red); }
+.pick-warn { margin-top: 8px; font-size: 11px; color: var(--amber); opacity: 0.85; line-height: 1.6; }
+
+/* ---------------- news flash ---------------- */
+.news-flash {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 30;
+  width: min(560px, 46vw);
+  border: 1px solid rgba(255, 183, 3, 0.45);
+  border-left: 3px solid var(--amber);
+  border-radius: 12px;
+  padding: 14px 18px;
+  background: var(--panel);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
+  display: none;
+}
+.news-flash.show { display: block; animation: slideUp 0.4s ease; }
+@keyframes slideUp { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+.news-flash .lbl { font-family: 'Orbitron', sans-serif; font-size: 10px; letter-spacing: 2px; color: var(--amber); margin-bottom: 7px; }
+.news-flash .hl { font-size: 14px; line-height: 1.6; color: var(--text); }
+.news-flash .src { margin-top: 7px; font-size: 11px; color: var(--muted); }
+
+/* A television is usually further away than a monitor, and often
+   portrait-rotated in a shop window; below this width the two frames
+   stack rather than becoming two unreadable slivers. */
+@media (max-width: 900px) {
+  .tv-stage { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+  .scan-panel, .news-flash { width: calc(100vw - 40px); }
+  .tv-clock { font-size: 20px; }
+}
+</style>
+</head>
+<body>
+
+<header class="tv-header">
+  <div class="tv-brand">FAHD<span>_AI</span> // TV CAST</div>
+  <div class="tv-status" id="tv-status"><span class="dot"></span><span id="tv-status-text">CONNECTING</span></div>
+  <div class="tv-spacer"></div>
+  <button type="button" class="tv-btn" id="btn-scan"><i class="fa-solid fa-radar"></i> RUN MARKET SCAN</button>
+  <button type="button" class="tv-btn" id="btn-wake"><i class="fa-solid fa-bell"></i> TEST WAKE-UP</button>
+  <div>
+    <div class="tv-clock" id="tv-clock">--:--:--</div>
+    <div class="tv-date" id="tv-date">—</div>
+  </div>
+</header>
+
+<div class="tv-ticker">
+  <div class="tv-ticker-label"><i class="fa-solid fa-chart-line"></i> EGX LIVE</div>
+  <div class="tv-ticker-track" id="ticker-track"><span class="tick"><b>LOADING…</b></span></div>
+</div>
+
+<main class="tv-stage">
+  <section class="tv-frame">
+    <div class="tv-frame-head">
+      <i class="fa-solid fa-building-columns"></i> MUBASHER — EGX MARKET DATA
+      <span class="badge" id="badge-left">checking…</span>
+    </div>
+    <iframe id="frame-left" title="Mubasher EGX" referrerpolicy="no-referrer"
+            sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+    <div class="frame-error" id="error-left">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+      <h3>Mubasher is not responding</h3>
+      <p id="error-left-text">
+        The EGX data source returned an error, so this panel would render blank.
+        This is a fault at the source, not with THOTH_AI.
+      </p>
+      <p>Change the frame with <code>MUBASHER_URL</code> in <code>.env</code>, then restart.</p>
+    </div>
+  </section>
+
+  <section class="tv-frame">
+    <div class="tv-frame-head">
+      <i class="fa-solid fa-satellite-dish"></i> THE RUMBLE — LIVE FEED
+      <span class="badge" id="badge-right">checking…</span>
+    </div>
+    <iframe id="frame-right" title="The Rumble" referrerpolicy="no-referrer"
+            sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+    <div class="frame-error" id="error-right">
+      <i class="fa-solid fa-user-lock"></i>
+      <h3>Rumble session required</h3>
+      <p id="error-right-text">
+        therumble.app is behind a login. Sync the account once from the dashboard's
+        Rumble tab and this panel will carry the session.
+      </p>
+    </div>
+  </section>
+</main>
+
+<!-- Market-open greeting -->
+<div class="wake-overlay" id="wake-overlay">
+  <div class="wake-card">
+    <div class="ring"></div>
+    <h2 id="wake-title">EGX MARKET OPEN</h2>
+    <p id="wake-text">Good morning. The Egyptian Exchange is now open.</p>
+    <div class="picks" id="wake-picks"></div>
+    <div class="sub" id="wake-sub">This overlay closes automatically.</div>
+  </div>
+</div>
+
+<!-- Live scan telemetry -->
+<div class="scan-panel" id="scan-panel">
+  <div class="scan-head">
+    <i class="fa-solid fa-microchip"></i> 360° DEEP AUDIT
+    <span class="scan-state" id="scan-state">PROCESSING</span>
+  </div>
+  <div class="scan-bar"><i id="scan-bar-fill"></i></div>
+  <div class="scan-log" id="scan-log"></div>
+</div>
+
+<!-- Breaking news -->
+<div class="news-flash" id="news-flash">
+  <div class="lbl"><i class="fa-solid fa-bolt"></i> MARKET INTERCEPT</div>
+  <div class="hl" id="news-headline"></div>
+  <div class="src" id="news-source"></div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const $ = (id) => document.getElementById(id);
+
+  // ============================================================
+  // Speech
+  //
+  // A TV is not interacted with, and browsers block speech until a
+  // gesture has occurred. The page therefore queues anything it wants
+  // to say and flushes it on the first click/key/touch — so the
+  // greeting is never silently swallowed.
+  // ============================================================
+  let speechPermitted = false;
+  const speechQueue = [];
+
+  function flushSpeech() {
+    if (!speechPermitted) return;
+    while (speechQueue.length) speakNow(speechQueue.shift());
+  }
+
+  function speakNow(text) {
+    if (!('speechSynthesis' in window) || !text) return;
+    try {
+      const u = new SpeechSynthesisUtterance(String(text));
+      u.rate = 0.98;
+      u.pitch = 0.92;
+      u.volume = 1;
+      // Arabic content needs an Arabic voice or it is read as gibberish.
+      const isArabic = /[؀-ۿ]/.test(text);
+      u.lang = isArabic ? 'ar-EG' : 'en-GB';
+      const voices = window.speechSynthesis.getVoices() || [];
+      const match = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(isArabic ? 'ar' : 'en-gb'))
+        || voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(isArabic ? 'ar' : 'en'));
+      if (match) u.voice = match;
+      window.speechSynthesis.speak(u);
+    } catch { /* speech is decorative here — never break the cast */ }
+  }
+
+  function speak(text) {
+    if (!text) return;
+    if (speechPermitted) speakNow(text);
+    else speechQueue.push(text);
+  }
+
+  function enableSpeechAudio() {
+    if (speechPermitted) return;
+    speechPermitted = true;
+    try { window.speechSynthesis.resume(); } catch { /* not fatal */ }
+    flushSpeech();
+  }
+  ['click', 'keydown', 'touchstart', 'pointerdown'].forEach((evt) =>
+    window.addEventListener(evt, enableSpeechAudio, { once: false, passive: true })
+  );
+  // Chrome populates voices asynchronously.
+  if ('speechSynthesis' in window) window.speechSynthesis.onvoiceschanged = () => {};
+
+  // ============================================================
+  // Clock
+  // ============================================================
+  function tick() {
+    const now = new Date();
+    $('tv-clock').textContent = now.toLocaleTimeString('en-GB', { hour12: false });
+    $('tv-date').textContent = now.toLocaleDateString('en-GB', {
+      weekday: 'long', day: '2-digit', month: 'short', year: 'numeric',
+    }).toUpperCase();
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  function setStatus(cls, text) {
+    const el = $('tv-status');
+    el.className = 'tv-status' + (cls ? ' ' + cls : '');
+    $('tv-status-text').textContent = text;
+  }
+
+  // ============================================================
+  // Frames
+  // ============================================================
+  let frameUrls = { left: 'https://www.mubasher.info/markets/egx', right: 'https://therumble.app/home' };
+
+  function loadFrames(urls) {
+    if (urls) frameUrls = { ...frameUrls, ...urls };
+    $('frame-left').src = frameUrls.left;
+    $('frame-right').src = frameUrls.right;
+  }
+
+  // An iframe loading cross-origin content fires no usable error event,
+  // so reachability is asked of the server instead of guessed here.
+  async function checkFrames() {
+    try {
+      const res = await fetch('/api/market/frame-health');
+      const data = await res.json();
+      for (const frame of data.frames || []) {
+        const side = frame.name === 'mubasher' ? 'left' : 'right';
+        const badge = $('badge-' + side);
+        const error = $('error-' + side);
+        if (frame.ok) {
+          badge.textContent = 'HTTP ' + frame.status;
+          badge.className = 'badge ok';
+          error.classList.remove('show');
+        } else {
+          badge.textContent = frame.status ? 'HTTP ' + frame.status : (frame.error || 'unreachable');
+          badge.className = 'badge bad';
+          if (side === 'left') {
+            $('error-left-text').textContent =
+              'Mubasher returned ' + (frame.status ? 'HTTP ' + frame.status : frame.error) +
+              ', so this panel would render blank. This is a fault at the source, not with THOTH_AI.';
+            error.classList.add('show');
+          }
+        }
+      }
+    } catch { /* leave the badges as-is */ }
+  }
+
+  // Rumble sits behind a login; say so rather than showing an empty frame.
+  async function checkRumbleSession() {
+    try {
+      const res = await fetch('/api/rumble/cast-status');
+      const data = await res.json();
+      if (!data.authenticated) $('error-right').classList.add('show');
+      else $('error-right').classList.remove('show');
+    } catch { /* ignore */ }
+  }
+
+  // ============================================================
+  // Ticker
+  // ============================================================
+  function renderTicker(quotes) {
+    const track = $('ticker-track');
+    if (!quotes || !quotes.length) {
+      track.innerHTML = '<span class="tick"><b>NO QUOTES</b></span>';
+      return;
+    }
+
+    const html = quotes.map((q) => {
+      const pct = q.changePct;
+      const dir = pct === null ? 'flat' : pct > 0 ? 'up' : pct < 0 ? 'down' : 'flat';
+      const arrow = pct === null ? '' : pct > 0 ? '▲' : pct < 0 ? '▼' : '▬';
+      const price = q.price === null ? '—' : Number(q.price).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const chg = pct === null ? 'no data' : arrow + ' ' + Math.abs(pct).toFixed(2) + '%';
+      return '<span class="tick' + (q.held ? ' held' : '') + (q.stale ? ' stale' : '') + '">' +
+        '<b>' + q.symbol + '</b>' +
+        '<span class="px">' + price + '</span>' +
+        '<span class="ch ' + dir + '">' + chg + '</span>' +
+        '</span>';
+    }).join('');
+
+    // Duplicated so the -50% keyframe loops without visual seams.
+    track.innerHTML = html + html;
+    // Constant scroll speed regardless of symbol count.
+    track.style.animationDuration = Math.max(30, quotes.length * 4.5) + 's';
+  }
+
+  async function refreshTicker() {
+    try {
+      const res = await fetch('/api/market/ticker');
+      const data = await res.json();
+      renderTicker(data.quotes);
+    } catch { /* keep the previous crawl on screen */ }
+  }
+
+  // ============================================================
+  // Scan telemetry
+  // ============================================================
+  function scanLog(text, cls) {
+    const log = $('scan-log');
+    const line = document.createElement('div');
+    if (cls) line.className = cls;
+    line.textContent = text;
+    log.appendChild(line);
+    log.scrollTop = log.scrollHeight;
+    while (log.children.length > 60) log.removeChild(log.firstChild);
+  }
+
+  function showScanPanel() {
+    $('scan-panel').classList.add('show');
+  }
+
+  function onScanProgress(msg) {
+    showScanPanel();
+    const state = $('scan-state');
+    state.className = 'scan-state';
+    state.textContent = 'PROCESSING';
+    $('scan-bar-fill').style.width = (msg.progress || 0) + '%';
+    const prefix = '[' + msg.step + '/' + msg.totalSteps + '] ';
+    scanLog(prefix + (msg.detail || msg.label), 'cur');
+  }
+
+  function renderPicks(result) {
+    if (!result || !result.picks || !result.picks.length) {
+      return '<div style="color:var(--muted);font-size:13px;text-align:center;padding:10px">' +
+        'No candidate cleared the conviction and risk:reward thresholds.</div>';
+    }
+    return result.picks.map((p) => {
+      const warn = (p.warnings || []).length
+        ? '<div class="pick-warn"><i class="fa-solid fa-circle-info"></i> ' +
+          p.warnings.map(escapeHtml).join(' · ') + '</div>'
+        : '';
+      return '<div class="pick">' +
+        '<div class="pick-top">' +
+          '<span class="pick-sym">' + escapeHtml(p.symbol) + '</span>' +
+          '<span class="pick-conv">conviction ' + p.conviction + '%</span>' +
+          '<span class="pick-cov">data coverage ' + p.dataCoverage + '%</span>' +
+        '</div>' +
+        '<div class="pick-plan">' +
+          '<span>entry <b>' + p.plan.entry + '</b></span>' +
+          '<span class="t">target <b>' + p.plan.target + '</b> (+' + p.plan.targetPct + '%)</span>' +
+          '<span class="s">stop <b>' + p.plan.stop + '</b> (' + p.plan.stopPct + '%)</span>' +
+          '<span>R:R <b>1:' + p.plan.riskReward + '</b></span>' +
+        '</div>' + warn +
+      '</div>';
+    }).join('');
+  }
+
+  function onScanComplete(msg) {
+    showScanPanel();
+    const state = $('scan-state');
+    state.className = 'scan-state done';
+    state.textContent = 'ANALYSIS COMPLETE';
+    $('scan-bar-fill').style.width = '100%';
+    const picks = (msg.result && msg.result.picks) || [];
+    scanLog('[5/5] Complete — ' + picks.length + ' pick(s) from ' +
+      (msg.result ? msg.result.universeSize : '?') + ' listings', 'ok');
+
+    if (picks.length) {
+      $('wake-title').textContent = 'MORNING PICKS';
+      $('wake-text').textContent = 'Deep audit complete. ' + picks.length +
+        ' high-conviction ' + (picks.length === 1 ? 'candidate' : 'candidates') + '.';
+      $('wake-picks').innerHTML = renderPicks(msg.result);
+      $('wake-sub').textContent = 'Screening output, not investment advice — check data coverage before acting.';
+      $('wake-overlay').classList.add('show');
+      setTimeout(() => $('wake-overlay').classList.remove('show'), 90000);
+    }
+    if (msg.briefing) speak(msg.briefing);
+  }
+
+  function escapeHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  // ============================================================
+  // Wake-up
+  // ============================================================
+  function onWakeup(msg) {
+    setStatus('wake', 'MARKET OPEN');
+    if (msg.frames) loadFrames(msg.frames);
+    checkFrames();
+    checkRumbleSession();
+
+    $('wake-title').textContent = 'EGX MARKET OPEN';
+    $('wake-text').textContent = msg.greeting || 'The Egyptian Exchange is now open.';
+    $('wake-picks').innerHTML = '';
+    $('wake-sub').textContent = 'Running the 360° deep audit — results will appear here.';
+    $('wake-overlay').classList.add('show');
+    speak(msg.greeting);
+
+    // Long enough to be read across a room, short enough not to block
+    // the frames it just loaded.
+    setTimeout(() => $('wake-overlay').classList.remove('show'), 30000);
+    refreshTicker();
+  }
+
+  // ============================================================
+  // News
+  // ============================================================
+  let newsTimer = null;
+  function onNews(news) {
+    $('news-headline').textContent = news.title || '';
+    $('news-source').textContent = (news.source || '') + (news.reason ? ' · ' + news.reason : '');
+    $('news-flash').classList.add('show');
+    clearTimeout(newsTimer);
+    newsTimer = setTimeout(() => $('news-flash').classList.remove('show'), 22000);
+    speak('Market intercept. ' + news.title);
+  }
+
+  // ============================================================
+  // Socket
+  // ============================================================
+  let ws = null;
+  let retry = 0;
+
+  function connect() {
+    try {
+      const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+      ws = new WebSocket(proto + '://' + location.host + '/ws');
+
+      ws.onopen = () => {
+        retry = 0;
+        setStatus('live', 'CAST LIVE');
+      };
+
+      ws.onmessage = (evt) => {
+        let msg;
+        try { msg = JSON.parse(evt.data); } catch { return; }
+        switch (msg.type) {
+          case 'MARKET_OPEN_WAKEUP': onWakeup(msg); break;
+          case 'scan-progress': onScanProgress(msg); break;
+          case 'scan-complete': onScanComplete(msg); break;
+          case 'scan-error':
+            showScanPanel();
+            $('scan-state').className = 'scan-state error';
+            $('scan-state').textContent = 'SCAN FAILED';
+            scanLog('Error: ' + msg.error);
+            break;
+          case 'news-alert': onNews(msg.news); break;
+          case 'pnl-update': break; // the dashboard owns P&L display
+          default: break;
+        }
+      };
+
+      ws.onclose = () => {
+        setStatus('', 'RECONNECTING');
+        // Backoff, capped — a TV left on overnight must not hammer a
+        // server that went down.
+        retry = Math.min(retry + 1, 6);
+        setTimeout(connect, 1000 * Math.pow(2, retry));
+      };
+      ws.onerror = () => { try { ws.close(); } catch { /* already closing */ } };
+    } catch {
+      setTimeout(connect, 5000);
+    }
+  }
+
+  // ============================================================
+  // Buttons
+  // ============================================================
+  $('btn-scan').addEventListener('click', async () => {
+    enableSpeechAudio();
+    $('scan-log').innerHTML = '';
+    $('scan-bar-fill').style.width = '0%';
+    showScanPanel();
+    scanLog('Requesting 360° deep audit…', 'cur');
+    try {
+      const res = await fetch('/api/scan/run', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ trigger: 'tv' }),
+      });
+      const data = await res.json();
+      if (data.error) scanLog('Error: ' + data.error);
+      else scanLog('Queued ' + (data.universe || []).length + ' listings.', 'ok');
+    } catch (err) {
+      scanLog('Error: ' + err.message);
+    }
+  });
+
+  $('btn-wake').addEventListener('click', async () => {
+    enableSpeechAudio();
+    try { await fetch('/api/market/wakeup', { method: 'POST' }); } catch { /* server will report */ }
+  });
+
+  // ============================================================
+  // Boot
+  // ============================================================
+  async function boot() {
+    try {
+      const res = await fetch('/api/market/config');
+      const cfg = await res.json();
+      if (cfg.frames) frameUrls = cfg.frames;
+    } catch { /* fall back to the defaults above */ }
+
+    loadFrames();
+    checkFrames();
+    checkRumbleSession();
+    refreshTicker();
+    connect();
+
+    // The ticker is the only thing on this page that must stay fresh
+    // without a socket event to drive it.
+    setInterval(refreshTicker, 60000);
+    setInterval(checkFrames, 5 * 60000);
+
+    // Surface the last audit if one already ran today, so a TV switched
+    // on at 11am is not blank.
+    try {
+      const res = await fetch('/api/scan/last');
+      const last = await res.json();
+      if (last.available && last.picks && last.picks.length) {
+        showScanPanel();
+        $('scan-state').className = 'scan-state done';
+        $('scan-state').textContent = 'ANALYSIS COMPLETE';
+        $('scan-bar-fill').style.width = '100%';
+        scanLog('Last audit ' + new Date(last.finishedAt).toLocaleTimeString() +
+          ' — ' + last.picks.length + ' pick(s)', 'ok');
+      }
+    } catch { /* no scan yet */ }
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>

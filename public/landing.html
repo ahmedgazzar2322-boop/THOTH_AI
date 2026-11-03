@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7BLJY0M8QF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-7BLJY0M8QF');
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -9,10 +18,18 @@
   <title>Sabeq // سابق • Stock Trading Signals, Stock Market Analysis & Stock Picks</title>
   <meta name="description" content="Sabeq provides high-probability stock trading signals, in-depth stock market analysis, and daily stock picks for the Egyptian Exchange (EGX). Invest with confidence.">
   <meta name="keywords" content="stock trading signals, stock market analysis, stock picks, EGX, Egyptian stock market, stock analysis terminal, Egyptian Exchange">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <link rel="canonical" href="https://sabeq.org/">
+  
+  <!-- Hreflang Localization -->
+  <link rel="alternate" hreflang="en" href="https://sabeq.org/">
+  <link rel="alternate" hreflang="ar" href="https://sabeq.org/ar">
+  <link rel="alternate" hreflang="x-default" href="https://sabeq.org/">
   
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Sabeq // سابق">
   <meta property="og:url" content="https://sabeq.org/">
   <meta property="og:title" content="Sabeq // سابق • Stock Trading Signals, Stock Market Analysis & Stock Picks">
   <meta property="og:description" content="Sabeq provides high-probability stock trading signals, in-depth stock market analysis, and daily stock picks for the Egyptian Exchange (EGX). Invest with confidence.">
@@ -111,6 +128,61 @@
             }
           ]
         }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://sabeq.org/#website",
+        "url": "https://sabeq.org/",
+        "name": "Sabeq // سابق",
+        "alternateName": ["Sabeq", "Sabeq Quantitative EGX"],
+        "inLanguage": "en",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://sabeq.org/stocks?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://sabeq.org/#terminal",
+        "name": "Sabeq Terminal",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All modern browsers (Web, iOS, Android, Desktop)",
+        "offers": {
+          "@type": "Offer",
+          "price": "400",
+          "priceCurrency": "EGP"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://sabeq.org/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does Sabeq generate EGX stock trading signals?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sabeq utilizes a proprietary quantitative algorithm evaluating 35+ technical indicators alongside institutional order flow, dynamic VWAP, and volume profile across liquid Egyptian equities."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Sabeq account for EGX trading friction?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Round-trip friction on the EGX (broker commissions and stamp taxes) is 1.1% to 1.5%. Sabeq filters out micro-scalps and targets multi-week swing moves of +10% to +25% with at least a 2.5:1 risk-reward ratio."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What payment methods are supported for subscriptions?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We support immediate activation via InstaPay, mobile wallets (Vodafone Cash, Orange Cash), and direct bank wire transfers."
+            }
+          }
+        ]
       }
     ]
   }
@@ -121,7 +193,7 @@
   <link rel="preload" href="https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yygg_vb.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="https://fonts.gstatic.com/s/cairo/v31/SLXgc1nY6HkvangtZmpQdkhzfH5lkSs2SgRjCAGMQ1z0hAc5a1PiLC2EikE.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@600;700;800&family=Cairo:wght@700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@600;700;800&family=Cairo:wght@700&display=swap">
   <noscript>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@600;700;800&family=Cairo:wght@700&display=swap">
   </noscript>
@@ -133,21 +205,6 @@
   <link rel="icon" type="image/svg+xml" href="/icons/sabeq_logo.svg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="manifest" href="/manifest.json">
-  <script>
-    // Remove all data and telemetry output from developer console
-    (function() {
-      try {
-        const noop = function() {};
-        window.console.log = noop;
-        window.console.info = noop;
-        window.console.debug = noop;
-        window.console.dir = noop;
-        window.console.dirxml = noop;
-        window.console.table = noop;
-        window.console.trace = noop;
-      } catch (_) {}
-    })();
-  </script>
   <style>
     :root {
       --bg: #0B0E10;
@@ -231,12 +288,11 @@
     body::before {
       content: '';
       position: fixed;
-      top: -30%;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 1400px;
-      height: 800px;
-      background: radial-gradient(circle, rgba(182, 227, 108, 0.045) 0%, rgba(11, 14, 16, 0) 70%);
+      inset: 0;
+      width: 100vw;
+      max-width: 100%;
+      height: 100%;
+      background: radial-gradient(circle 800px at 50% 0%, rgba(182, 227, 108, 0.045) 0%, rgba(11, 14, 16, 0) 70%);
       pointer-events: none;
       z-index: 0;
     }
@@ -1210,101 +1266,11 @@
     }
   </style>
 
-  <!-- Meta Pixel Code (Optimized for Core Web Vitals) -->
-  <script>
-    (function() {
-      let pixelLoaded = false;
+  <!-- Universal Marketing Attribution & Conversion Tracker -->
+  <script src="/marketing-tracker.js"></script>
 
-      function getMetaAdvancedMatchData(raw = {}) {
-        try {
-          const d = {};
-          const email = (raw.email || raw.em || '').trim().toLowerCase();
-          let phone = (raw.phone || raw.ph || raw.mobile || '').toString().replace(/[^0-9]/g, '');
-          if (phone.startsWith('0020')) phone = phone.slice(2);
-          if (!phone.startsWith('20') && (phone.startsWith('010') || phone.startsWith('011') || phone.startsWith('012') || phone.startsWith('015'))) {
-            phone = '20' + phone.slice(1);
-          } else if (phone.length === 10 && (phone.startsWith('10') || phone.startsWith('11') || phone.startsWith('12') || phone.startsWith('15'))) {
-            phone = '20' + phone;
-          }
-          const fullName = (raw.displayName || raw.name || raw.fullName || '').trim();
-          let fn = (raw.fn || raw.firstName || '').trim().toLowerCase();
-          let ln = (raw.ln || raw.lastName || raw.surname || '').trim().toLowerCase();
-          if (fullName && (!fn || !ln)) {
-            const parts = fullName.split(/\s+/);
-            fn = fn || (parts[0] || '').toLowerCase();
-            ln = ln || (parts.slice(1).join(' ') || parts[0] || '').toLowerCase();
-          }
-          if (email) d.em = email;
-          if (phone) d.ph = phone;
-          if (fn) d.fn = fn;
-          if (ln) d.ln = ln;
-          if (raw.id || raw.uid) d.external_id = String(raw.id || raw.uid);
-          return d;
-        } catch (_) { return {}; }
-      }
-
-      function initMetaPixel() {
-        if (pixelLoaded) return;
-        pixelLoaded = true;
-
-        ['scroll', 'mousemove', 'touchstart', 'click', 'keydown'].forEach(evt => {
-          window.removeEventListener(evt, initMetaPixel, { passive: true });
-        });
-
-        !function(f,b,e,v,n,t,s)
-        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-        n.queue=[];t=b.createElement(e);t.async=!0;
-        t.src=v;s=b.getElementsByTagName(e)[0];
-        s.parentNode.insertBefore(t,s)}(window, document,'script',
-        'https://connect.facebook.net/en_US/fbevents.js');
-
-        let initMatchData = {};
-        try {
-          const uStr = localStorage.getItem('sabeq_user') || localStorage.getItem('scanner_user');
-          if (uStr) initMatchData = getMetaAdvancedMatchData(JSON.parse(uStr));
-        } catch (_) {}
-
-        if (Object.keys(initMatchData).length > 0) {
-          fbq('init', '2341635746576585', initMatchData);
-        } else {
-          fbq('init', '2341635746576585');
-        }
-        fbq('track', 'PageView');
-      }
-
-      const isBotOrLighthouse = /Lighthouse|HeadlessChrome|Chrome-Lighthouse|Google-InspectionTool|PTST|bot|spider|crawl/i.test(navigator.userAgent) || navigator.webdriver;
-      if (!isBotOrLighthouse) {
-        ['scroll', 'touchstart', 'pointerdown', 'click', 'keydown', 'wheel'].forEach(evt => {
-          window.addEventListener(evt, initMetaPixel, { passive: true, once: true });
-        });
-      }
-
-      window.syncMetaUserData = function(user) {
-        if (!user) return;
-        if (!pixelLoaded) initMetaPixel();
-        const data = getMetaAdvancedMatchData(user);
-        if (Object.keys(data).length > 0 && typeof fbq === 'function') {
-          fbq('init', '2341635746576585', data);
-        }
-      };
-
-      document.addEventListener('change', function(e) {
-        const t = e.target;
-        if (!t || !t.value) return;
-        const v = t.value.trim();
-        const n = (t.name || t.id || t.type || '').toLowerCase();
-        if (n.includes('email') && v.includes('@')) {
-          window.syncMetaUserData({ email: v });
-        } else if (n.includes('phone') || n.includes('tel') || n.includes('mobile')) {
-          window.syncMetaUserData({ phone: v });
-        } else if (n.includes('name')) {
-          window.syncMetaUserData({ name: v });
-        }
-      }, true);
-    })();
-  </script>
+  <!-- Sabeq Core Client Bundle (Zero-Inline Strict CSP) -->
+  <script src="/js/landing.js" defer></script>
   <noscript><img height="1" width="1" style="display:none"
   src="https://www.facebook.com/tr?id=2341635746576585&ev=PageView&noscript=1"
   /></noscript>
@@ -1329,14 +1295,16 @@
       </a>
 
       <nav class="nav-links">
-        <a href="/indices" class="nav-link" style="color:var(--accent); font-weight:700;"><i class="fa-solid fa-chart-line" style="font-size:12px;"></i> EGX Indices Radar</a>
-        <a href="#features" class="nav-link">Features</a>
-        <a href="#how-it-works" class="nav-link">How it Works</a>
-        <a href="#why-sabeq" class="nav-link">Why Sabeq</a>
+        <a href="/portal" class="nav-link" style="color:var(--accent); font-weight:700;"><i class="fa-solid fa-user-astronaut" style="font-size:12px;"></i> Customer Portal</a>
+        <a href="/indices" class="nav-link" style="color:var(--accent); font-weight:700;"><i class="fa-solid fa-chart-line" style="font-size:12px;"></i> Indices Radar</a>
+        <a href="/stocks" class="nav-link">Stocks Directory</a>
+        <a href="/academy" class="nav-link">Academy</a>
+        <a href="/pricing" class="nav-link">Pricing</a>
         <a href="/login?redirect=/terminal" class="nav-link" id="navTerminalLink" style="color:var(--accent);">Terminal App →</a>
       </nav>
 
       <div class="nav-actions" id="navActions">
+        <a href="/ar" class="btn btn-ghost" style="padding:8px 12px; font-size:12.5px; border-radius:999px; gap:6px;" title="النسخة العربية"><i class="fa-solid fa-globe" style="color:var(--accent);"></i> <span>عربي</span></a>
         <a href="/login?redirect=/terminal" class="btn btn-ghost" id="btnNavLogin">Sign In</a>
         <a href="/login?redirect=/terminal" class="btn btn-accent" id="btnNavPrimary">
           <span>Get Started</span>
@@ -1345,13 +1313,13 @@
       </div>
 
       <!-- Mobile Hamburger Button -->
-      <button type="button" class="hamburger-btn" id="mobileHamburgerBtn" aria-label="Open Navigation Menu" onclick="toggleMobileDrawer(true)">
+      <button type="button" class="hamburger-btn" id="mobileHamburgerBtn" aria-label="Open Navigation Menu">
         <i class="fa-solid fa-bars"></i>
       </button>
     </header>
 
     <!-- Slide-Out Mobile Drawer Menu -->
-    <div class="mobile-drawer-overlay" id="mobileDrawerOverlay" onclick="toggleMobileDrawer(false)"></div>
+    <div class="mobile-drawer-overlay" id="mobileDrawerOverlay"></div>
     <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
       <div class="drawer-header">
         <div class="brand-lockup">
@@ -1363,40 +1331,44 @@
             <div class="brand-motto-tiny">EGX Intelligence Radar</div>
           </div>
         </div>
-        <button type="button" class="drawer-close-btn" onclick="toggleMobileDrawer(false)" aria-label="Close Menu">
+        <button type="button" class="drawer-close-btn" aria-label="Close Menu">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
       <nav class="drawer-nav-list">
-        <a href="/indices" class="drawer-nav-item highlight" onclick="toggleMobileDrawer(false)">
+        <a href="/indices" class="drawer-nav-item highlight">
           <i class="fa-solid fa-chart-line"></i>
           <span>EGX Indices Radar</span>
         </a>
-        <a href="/pricing" class="drawer-nav-item" onclick="toggleMobileDrawer(false)">
+        <a href="/portal" class="drawer-nav-item" style="color:var(--accent);">
+          <i class="fa-solid fa-user-astronaut"></i>
+          <span>Customer Portal (Free Access)</span>
+        </a>
+        <a href="/pricing" class="drawer-nav-item">
           <i class="fa-solid fa-layer-group"></i>
           <span>Subscription Plans</span>
         </a>
-        <a href="#features" class="drawer-nav-item" onclick="toggleMobileDrawer(false)">
+        <a href="#features" class="drawer-nav-item">
           <i class="fa-solid fa-compass"></i>
           <span>Features &amp; Protection</span>
         </a>
-        <a href="#how-it-works" class="drawer-nav-item" onclick="toggleMobileDrawer(false)">
+        <a href="#how-it-works" class="drawer-nav-item">
           <i class="fa-solid fa-cubes"></i>
           <span>How It Works</span>
         </a>
-        <a href="#why-sabeq" class="drawer-nav-item" onclick="toggleMobileDrawer(false)">
+        <a href="#why-sabeq" class="drawer-nav-item">
           <i class="fa-solid fa-shield-halved"></i>
           <span>Anti-Bleeding Laws</span>
         </a>
-        <a href="/login?redirect=/terminal" class="drawer-nav-item" onclick="toggleMobileDrawer(false)">
+        <a href="/login?redirect=/terminal" class="drawer-nav-item">
           <i class="fa-solid fa-arrow-right-to-bracket"></i>
           <span>Sign In / Open Terminal</span>
         </a>
       </nav>
 
       <div class="drawer-actions" id="drawerActions">
-        <a href="/login?redirect=/terminal" class="btn btn-accent drawer-btn" onclick="toggleMobileDrawer(false)">
+        <a href="/login?redirect=/terminal" class="btn btn-accent drawer-btn">
           <i class="fa-solid fa-arrow-right-to-bracket"></i>
           <span>Get Started / Sign In</span>
         </a>
@@ -1409,22 +1381,22 @@
     <!-- Hero Section -->
     <section class="hero-section">
       <h1 class="hero-headline">
-        Invest Smarter in Egypt.
-        <span class="hero-subheading-line">AI <span class="highlight">stock trading signals</span>, stock market analysis and stock picks</span>
+        Raw Tape Forensics &amp; Execution.
+        <span class="hero-subheading-line">Algorithmic <span class="highlight">VPIN order flow telemetry</span>, execution friction modeling &amp; margin cascade defense</span>
       </h1>
 
       <p class="hero-subheadline">
-        Daily EGX stock market analysis and high-conviction stock picks with exact entry zones, profit targets, and protective risk management.
+        Sub-second exchange tape processing, 120-day overhead supply wall mapping, and Half-Kelly position sizing across EGX, DFM/ADX, and US equities. Zero retail noise.
       </p>
 
       <div class="hero-cta-group">
         <a href="/login?redirect=/terminal" class="btn btn-accent" id="heroBtnTerminal">
-          <i class="fa-solid fa-lock-open"></i>
-          <span>Sign In to View Stock Analysis</span>
+          <i class="fa-solid fa-terminal"></i>
+          <span>Launch Terminal Workstation</span>
         </a>
         <a href="/login?redirect=/terminal" class="btn btn-ghost">
           <i class="fa-regular fa-envelope"></i>
-          <span>Create Free Account</span>
+          <span>Create Desk Account</span>
         </a>
       </div>
 
@@ -1433,22 +1405,22 @@
         <div class="hero-stat-card">
           <div class="stat-number accent">+10% to +25%</div>
           <div class="stat-desc">Target Profit Range</div>
-          <div class="stat-sub">Focuses on meaningful stock swings that beat fees and inflation.</div>
+          <div class="stat-sub">Statutory friction modeling (1.1%–1.5% round-trip) mandates asymmetric +10% to +25% swings with Net R:R &gt;= 2.0:1.</div>
         </div>
         <div class="hero-stat-card">
-          <div class="stat-number">Clear Plan</div>
-          <div class="stat-desc">Exact Entry &amp; Stop Loss</div>
-          <div class="stat-sub">Every stock opportunity includes precise buy, target, and stop levels.</div>
+          <div class="stat-number">Noise-Immune Stops</div>
+          <div class="stat-desc">Structural ATR Corridors</div>
+          <div class="stat-sub">Stops anchor strictly 0.35x ATR below structural support shelves, eliminating stop-outs inside intraday noise.</div>
         </div>
         <div class="hero-stat-card">
-          <div class="stat-number accent">Zero Guesswork</div>
-          <div class="stat-desc">Data-Driven Protection</div>
-          <div class="stat-sub">Shields you from morning hype and panic selling waves.</div>
+          <div class="stat-number accent">Zero Margin Traps</div>
+          <div class="stat-desc">Forced Flush Defense</div>
+          <div class="stat-sub">Sabeq pauses signal generation during the 12:30 CLT Cairo broker margin flush to prevent retail capital burn.</div>
         </div>
         <div class="hero-stat-card">
-          <div class="stat-number">Alerts</div>
-          <div class="stat-desc">Email &amp; Mobile Signals</div>
-          <div class="stat-sub">Receive actionable trade alerts directly on your email and phone.</div>
+          <div class="stat-number">Low-Latency Flow</div>
+          <div class="stat-desc">Multi-Market Telemetry</div>
+          <div class="stat-sub">Continuous real-time scans across 295+ EGX, 260+ UAE, and US liquid equities delivered via sub-second WebSocket telemetry.</div>
         </div>
       </div>
     </section>
@@ -1505,7 +1477,7 @@
           </p>
           <a href="/login?redirect=/terminal" class="btn btn-accent" style="padding:12px 28px; font-size:14.5px;">
             <i class="fa-solid fa-arrow-right-to-bracket"></i>
-            <span>Sign In to Unlock Full Terminal</span>
+            <span>Sign In to Launch Terminal App</span>
           </a>
         </div>
       </div>
@@ -1614,18 +1586,18 @@
 
     <!-- Bottom Call to Action -->
     <div class="cta-banner">
-      <h2 class="cta-title">Ready to invest with clarity and confidence?</h2>
+      <h2 class="cta-title">Eliminate Retail Guesswork with Algorithmic Tape Telemetry</h2>
       <p class="cta-desc">
-        Sign in to unlock full terminal access, explore today's stock opportunities, and receive real-time market signals.
+        Sign in to initialize live terminal telemetry, inspect quantitative setups, and receive execution alerts.
       </p>
       <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center;">
         <a href="/login?redirect=/terminal" class="btn btn-accent" style="padding:14px 28px; font-size:15px;" id="bannerBtnTerminal">
-          <span>Sign In to Unlock Analysis</span>
+          <span>Sign In to Open Terminal</span>
           <i class="fa-solid fa-arrow-right"></i>
         </a>
         <a href="/login?redirect=/terminal" class="btn btn-ghost" style="padding:14px 28px; font-size:15px;">
           <i class="fa-regular fa-envelope"></i>
-          <span>Create Free Account</span>
+          <span>Create Desk Account</span>
         </a>
       </div>
     </div>
@@ -1638,6 +1610,37 @@
       </div>
       <p>Before it becomes obvious. • Smart Market Intelligence for EGX Equities.</p>
       
+      
+      <!-- Egyptian Market Intelligence & Stock Hub -->
+      <div style="margin: 24px 0 10px; max-width: 950px; text-align: center;">
+        <div style="font-size: 13.5px; font-weight: 800; color: var(--text-primary); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.05em;">
+          Egyptian Market Intelligence &amp; Stock Directory
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px 12px; justify-content: center; font-size: 12px;">
+          <a href="/stocks" class="footer-link" style="color:var(--accent); font-weight:700;">All EGX Stocks Directory</a>
+          <span style="color:rgba(255,255,255,0.1);">&bull;</span>
+          <a href="/stocks/COMI" class="footer-link">CIB Egypt (COMI)</a>
+          <span style="color:rgba(255,255,255,0.1);">&bull;</span>
+          <a href="/stocks/TMGH" class="footer-link">Talaat Moustafa (TMGH)</a>
+          <span style="color:rgba(255,255,255,0.1);">&bull;</span>
+          <a href="/stocks/SWDY" class="footer-link">Elsewedy Electric (SWDY)</a>
+          <span style="color:rgba(255,255,255,0.1);">&bull;</span>
+          <a href="/stocks/BTFH" class="footer-link">Beltone Financial (BTFH)</a>
+          <span style="color:rgba(255,255,255,0.1);">&bull;</span>
+          <a href="/stocks/FWRY" class="footer-link">Fawry FinTech (FWRY)</a>
+          <span style="color:rgba(255,255,255,0.1);">&bull;</span>
+          <a href="/stocks/ABUK" class="footer-link">Abu Qir Fertilizers (ABUK)</a>
+          <span style="color:rgba(255,255,255,0.1);">&bull;</span>
+          <a href="/indices/egx30" class="footer-link">EGX 30 Index</a>
+          <span style="color:rgba(255,255,255,0.1);">&bull;</span>
+          <a href="/indices/egx70" class="footer-link">EGX 70 EWI</a>
+          <span style="color:rgba(255,255,255,0.1);">&bull;</span>
+          <a href="/academy" class="footer-link" style="color:var(--accent); font-weight:700;">Quant Academy</a>
+          <span style="color:rgba(255,255,255,0.1);">&bull;</span>
+          <a href="/ar" class="footer-link" style="color:var(--accent); font-weight:700;">النسخة العربية (عربي)</a>
+        </div>
+      </div>
+
       <!-- Market Capabilities & SEO Mesh -->
       <div style="margin: 16px 0 6px; max-width: 900px; display: flex; flex-wrap: wrap; gap: 8px 12px; justify-content: center; font-size: 11.5px;">
         <a href="/stock-market-signals" class="footer-link">Stock Market Signals</a>
@@ -1680,123 +1683,7 @@
 
   </div>
 
-  <script>
-    window.addEventListener('DOMContentLoaded', () => {
-      requestAnimationFrame(() => {
-        checkUserAuth();
-      });
-
-      // Close drawer on Escape key
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') toggleMobileDrawer(false);
-      });
-    });
-
-    function toggleMobileDrawer(open) {
-      const drawer = document.getElementById('mobileDrawer');
-      const overlay = document.getElementById('mobileDrawerOverlay');
-      if (!drawer || !overlay) return;
-      if (open) {
-        drawer.classList.add('open');
-        overlay.classList.add('open');
-        document.body.style.overflow = 'hidden';
-      } else {
-        drawer.classList.remove('open');
-        overlay.classList.remove('open');
-        document.body.style.overflow = '';
-      }
-    }
-
-    function copyInstapayPhone(btn) {
-      const phone = '01100093333';
-      navigator.clipboard.writeText(phone).then(() => {
-        if (btn) {
-          const original = btn.innerHTML;
-          btn.innerHTML = '<i class="fa-solid fa-check" style="color:var(--profit);"></i> Copied';
-          setTimeout(() => { btn.innerHTML = original; }, 2000);
-        }
-      }).catch(() => {
-        prompt('Official InstaPay Number:', phone);
-      });
-    }
-
-    function checkUserAuth() {
-      const token = localStorage.getItem('sabeq_token') || localStorage.getItem('scanner_token');
-      if (token) {
-        try {
-          const parts = token.split('.');
-          if (parts.length === 3) {
-            const payload = JSON.parse(atob(parts[1].replace(/-/g, '+').replace(/_/g, '/')));
-            const name = payload.displayName || payload.username || 'Authorized User';
-            const isDev = (!payload.authProvider || payload.authProvider === 'local') && (
-              payload.uid === 'client_dev_ahmed_hussein' ||
-              payload.id === 'client_dev_ahmed_hussein' ||
-              (payload.email && payload.email.toLowerCase() === 'ahmed@sabeq.org') ||
-              (payload.username && payload.username.toLowerCase() === 'ahmed@sabeq.org')
-            );
-            
-            const navActions = document.getElementById('navActions');
-            if (navActions) {
-              navActions.innerHTML = `
-                ${isDev ? `<a href="/dashboard" class="btn btn-ghost" title="THOTH AI Dev Command Center" style="color:var(--text-secondary);"><i class="fa-solid fa-user-ninja"></i> <span>THOTH</span></a>` : ''}
-                <a href="/terminal" class="btn btn-ghost" style="color:var(--accent);">
-                  <i class="fa-solid fa-user-check"></i>
-                  <span>${escapeHtml(name)}</span>
-                </a>
-                <a href="/terminal" class="btn btn-accent">
-                  <span>Sabeq Terminal</span>
-                  <i class="fa-solid fa-arrow-right" style="font-size:11px;"></i>
-                </a>
-              `;
-            }
-
-            const drawerActions = document.getElementById('drawerActions');
-            if (drawerActions) {
-              drawerActions.innerHTML = `
-                ${isDev ? `<a href="/dashboard" class="btn btn-ghost drawer-btn" style="justify-content:center; color:var(--text-secondary); margin-bottom:6px;"><i class="fa-solid fa-user-ninja"></i> <span>THOTH AI Command</span></a>` : ''}
-                <a href="/terminal" class="btn btn-ghost drawer-btn" style="color:var(--accent); justify-content:center; margin-bottom:6px;">
-                  <i class="fa-solid fa-user-check"></i>
-                  <span>${escapeHtml(name)}</span>
-                </a>
-                <a href="/terminal" class="btn btn-accent drawer-btn" style="justify-content:center;">
-                  <span>Open Sabeq Terminal</span>
-                  <i class="fa-solid fa-arrow-right" style="font-size:11px;"></i>
-                </a>
-              `;
-            }
-
-            const heroBtn = document.getElementById('heroBtnTerminal');
-            if (heroBtn) {
-              heroBtn.href = '/terminal';
-              heroBtn.innerHTML = '<i class="fa-solid fa-chart-line"></i> <span>Open Sabeq Terminal</span>';
-            }
-
-            const bannerBtn = document.getElementById('bannerBtnTerminal');
-            if (bannerBtn) {
-              bannerBtn.href = '/terminal';
-              bannerBtn.innerHTML = '<span>Open Sabeq Terminal</span> <i class="fa-solid fa-arrow-right"></i>';
-            }
-
-            const navTerminalLink = document.getElementById('navTerminalLink');
-            if (navTerminalLink) {
-              navTerminalLink.href = '/terminal';
-              navTerminalLink.innerText = 'Sabeq Terminal →';
-            }
-          }
-        } catch (_) {}
-      }
-    }
-
-    function escapeHtml(str) {
-      if (!str) return '';
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
-    }
-  </script>
+  
 
   <!-- Cookie Consent Banner -->
   <div id="cookieConsentBanner" style="display:none; position:fixed; bottom:20px; left:20px; right:20px; max-width:540px; margin:0 auto; background:#0f131c; border:1px solid rgba(255,255,255,0.12); border-radius:14px; padding:18px 22px; box-shadow:0 12px 32px rgba(0,0,0,0.6); z-index:9999; backdrop-filter:blur(8px);">
@@ -1806,43 +1693,11 @@
         <div style="font-size:14px; font-weight:700; color:#fff; margin-bottom:4px;">Cookie & Privacy Notice</div>
         <p style="font-size:12.5px; color:#94a3b8; line-height:1.5; margin:0 0 12px;">We use essential security cookies to authenticate your account and preserve your terminal session. Read our <a href="/privacy" style="color:var(--accent); text-decoration:underline;">Privacy Policy</a>.</p>
         <div style="display:flex; gap:10px;">
-          <button onclick="acceptCookies()" style="background:var(--accent); color:#000; font-weight:700; border:none; border-radius:8px; padding:8px 18px; font-size:12.5px; cursor:pointer;">Accept</button>
-          <button onclick="dismissCookies()" style="background:rgba(255,255,255,0.06); color:#cbd5e1; border:1px solid rgba(255,255,255,0.1); border-radius:8px; padding:8px 14px; font-size:12.5px; cursor:pointer;">Dismiss</button>
+          <button id="cookieAcceptBtn" style="background:var(--accent); color:#000; font-weight:700; border:none; border-radius:8px; padding:8px 18px; font-size:12.5px; cursor:pointer;">Accept</button>
+          <button id="cookieDismissBtn" style="background:rgba(255,255,255,0.06); color:#cbd5e1; border:1px solid rgba(255,255,255,0.1); border-radius:8px; padding:8px 14px; font-size:12.5px; cursor:pointer;">Dismiss</button>
         </div>
       </div>
     </div>
   </div>
-  <script>
-    window.addEventListener('load', function() {
-      setTimeout(function() {
-        try {
-          if (!localStorage.getItem('sabeq_cookie_consent')) {
-            const b = document.getElementById('cookieConsentBanner');
-            if (b) b.style.display = 'block';
-          }
-        } catch (_) {}
-      }, 1500);
-    });
-    function acceptCookies() {
-      try { localStorage.setItem('sabeq_cookie_consent', 'accepted'); } catch (_) {}
-      const b = document.getElementById('cookieConsentBanner');
-      if (b) b.style.display = 'none';
-    }
-    function dismissCookies() {
-      try { localStorage.setItem('sabeq_cookie_consent', 'dismissed'); } catch (_) {}
-      const b = document.getElementById('cookieConsentBanner');
-      if (b) b.style.display = 'none';
-    }
-    (function() {
-      try {
-        if (localStorage.getItem('sabeq_user_tracked_trades') || localStorage.getItem('sabeq_token')) {
-          const s = document.createElement('script');
-          s.src = '/trade_watchdog.js';
-          s.defer = true;
-          document.body.appendChild(s);
-        }
-      } catch (_) {}
-    })();
-  </script>
-</body>
+  </body>
 </html>

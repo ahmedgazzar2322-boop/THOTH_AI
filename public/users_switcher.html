@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7BLJY0M8QF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-7BLJY0M8QF');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>THOTH_AI // Ultimate User Selection & Universal Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --bg: #030712;
+      --card-bg: rgba(15, 23, 42, 0.75);
+      --card-border: rgba(56, 189, 248, 0.2);
+      --card-hover-border: rgba(56, 189, 248, 0.6);
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.35);
+      --gold: #fbbf24;
+      --green: #10b981;
+      --purple: #a855f7;
+      --rose: #f43f5e;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px;
+      position: relative;
+      overflow-x: hidden;
+    }
+    /* Ambient Neon Background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      max-width: 100%;
+      height: 100%;
+      background: radial-gradient(circle 800px at 50% 0%, rgba(56, 189, 248, 0.15) 0%, rgba(168, 85, 247, 0.08) 50%, transparent 75%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .wrapper {
+      width: 100%;
+      max-width: 1200px;
+      position: relative;
+      z-index: 1;
+    }
+    
+    /* Top Header & System Vitals */
+    .top-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 12px;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
+    }
+    .brand-badge i { font-size: 13px; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+    .main-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #ffffff 30%, #38bdf8 70%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+    .main-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 600px;
+      line-height: 1.5;
+    }
+
+    /* Global Navigation Bar */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 36px;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 8px 12px;
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .nav-link:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .nav-link.active {
+      color: #ffffff;
+      background: rgba(56, 189, 248, 0.2);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.3);
+    }
+
+    /* Section Title */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 20px;
+      padding: 0 4px;
+    }
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-title i { color: var(--accent); }
+
+    /* Users Grid */
+    .users-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    /* Ultimate User Card */
+    .user-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 24px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.8);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+    }
+    .user-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--card-hover-border);
+      box-shadow: 0 25px 50px -12px rgba(56, 189, 248, 0.25);
+    }
+    .user-card.active-user {
+      border-color: var(--accent);
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.3);
+    }
+    .active-badge-tag {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid var(--green);
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* User Card Header */
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .user-avatar-hex {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 900;
+      color: #ffffff;
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+    }
+    .user-meta-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 2px;
+    }
+    .user-meta-role {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Live Stats Ribbon */
+    .stats-ribbon {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-box {
+      display: flex;
+      flex-direction: column;
+    }
+    .stat-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .stat-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    /* Site Quick Launch Hub */
+    .quick-launch-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+    .btn-site-launch {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(30, 41, 59, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .btn-site-launch:hover {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: var(--accent);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+    .btn-site-launch i {
+      font-size: 14px;
+      color: var(--accent);
+    }
+
+    /* Master Action Button */
+    .btn-select-user {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      border: none;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+    }
+    .btn-select-user:hover {
+      filter: brightness(1.15);
+      box-shadow: 0 6px 20px rgba(2, 132, 199, 0.5);
+    }
+
+    /* Create Profile Card */
+    .create-card {
+      background: rgba(15, 23, 42, 0.4);
+      border: 2px dashed rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      min-height: 280px;
+    }
+    .create-card:hover {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.05);
+      transform: translateY(-2px);
+    }
+    .create-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    /* Vitals Footer */
+    .system-vitals-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 16px;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 16px;
+      backdrop-filter: blur(12px);
+    }
+    .vital-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .vital-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+    .vital-text {
+      display: flex;
+      flex-direction: column;
+    }
+    .vital-text-label { font-size: 10px; color: var(--text-muted); text-transform: uppercase; font-weight: 700; }
+    .vital-text-val { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #ffffff; }
+
+    /* Modal for New User */
+    .modal-backdrop {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 420px;
+      background: #0f172a;
+      border: 1px solid var(--accent);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 0 40px rgba(56, 189, 248, 0.3);
+    }
+    .modal-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .form-group { margin-bottom: 14px; }
+    .form-label { display: block; font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 6px; }
+    .form-input {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #ffffff;
+      font-size: 13px;
+      outline: none;
+    }
+    .form-input:focus { border-color: var(--accent); }
+  </style>
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- TOP HEADER -->
+  <div class="top-header">
+    <div class="brand-badge">
+      <i class="fa-solid fa-microchip"></i> THOTH_AI • Raspberry Pi 4 Universal Cloud
+    </div>
+    <h1 class="main-title">SELECT OPERATIONAL USER</h1>
+    <p class="main-subtitle">Choose your active profile to enter your personalized multi-user workspace, trading books, financial vaults, and analytics.</p>
+  </div>
+
+  <!-- NAVIGATION BAR ACROSS ALL SITES -->
+  <div class="nav-bar">
+    <a href="/portal" class="nav-link active"><i class="fa-solid fa-users"></i> Users Portal</a>
+    <a href="/" class="nav-link"><i class="fa-solid fa-gauge-high"></i> Command Center</a>
+    <a href="/scanner" target="_blank" class="nav-link" style="color:#38bdf8; border:1px solid rgba(56,189,248,0.3); background:rgba(56,189,248,0.1);"><i class="fa-solid fa-satellite-dish"></i> Client Scanner Portal <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:10px;"></i></a>
+    <a href="/confluence_test.html" class="nav-link" style="color:#d8b4fe;"><i class="fa-solid fa-flask-vial"></i> Confluence Test Lab</a>
+    <a href="/analytics" class="nav-link"><i class="fa-solid fa-chart-line"></i> Stocks Analytics</a>
+    <a href="/tech-analysis" class="nav-link"><i class="fa-solid fa-compass-drafting"></i> Technical Analysis</a>
+    <a href="/nas" class="nav-link"><i class="fa-solid fa-hard-drive"></i> NAS Cloud Storage</a>
+    <a href="/expenses" class="nav-link"><i class="fa-solid fa-wallet"></i> Expenses Vault</a>
+    <a href="/connect" class="nav-link"><i class="fa-solid fa-plug"></i> Thndr Broker Login</a>
+    <a href="/tv" class="nav-link"><i class="fa-solid fa-tv"></i> Wallboard TV</a>
+  </div>
+
+  <!-- USERS SECTION -->
+  <div class="section-head">
+    <div class="section-title"><i class="fa-solid fa-user-astronaut"></i> REGISTERED TRADER PROFILES</div>
+    <div style="font-size:12px; color:var(--text-muted);">Active Session: <strong id="current-active-label" style="color:var(--accent);">Ahmed</strong></div>
+  </div>
+
+  <div class="users-grid" id="users-container">
+    <!-- User cards loaded dynamically via JS -->
+    <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-muted);">
+      <i class="fa-solid fa-spinner fa-spin fa-2x"></i><br><br>Loading profiles from Raspberry Pi...
+    </div>
+  </div>
+
+  <!-- EXTERNAL CLIENT ACCOUNTS (CONFLUENCE SCANNER PORTAL) -->
+  <div class="section-head" style="margin-top:20px;">
+    <div class="section-title">
+      <i class="fa-solid fa-satellite-dish" style="color:var(--accent);"></i>
+      <span>EXTERNAL CLIENT ACCOUNTS (CONFLUENCE SCANNER)</span>
+    </div>
+    <div style="display:flex; gap:10px; align-items:center;">
+      <a href="/scanner" target="_blank" style="font-size:12px; color:var(--accent); text-decoration:none; font-weight:700;">
+        <i class="fa-solid fa-external-link"></i> Open Client Site
+      </a>
+      <button type="button" class="btn-select-user" style="padding:6px 14px; font-size:11.5px; border-radius:8px; margin:0;" onclick="openCreateClientModal()">
+        <i class="fa-solid fa-user-plus"></i> + Create Client Account
+      </button>
+    </div>
+  </div>
+
+  <div style="background:var(--card-bg); border:1px solid var(--card-border); border-radius:18px; padding:18px; margin-bottom:32px; backdrop-filter:blur(14px);">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <div style="font-size:12px; color:var(--text-muted);">
+        Manage usernames &amp; passwords for external clients to access the <b>1-Day Tactical</b> and <b>Master Institutional</b> Confluence Scanners.
+      </div>
+      <span id="client-accounts-count" style="font-size:11px; font-weight:800; background:rgba(56,189,248,0.15); color:var(--accent); padding:3px 10px; border-radius:999px; border:1px solid rgba(56,189,248,0.3);">
+        0 Clients
+      </span>
+    </div>
+
+    <div style="overflow-x:auto;">
+      <table style="width:100%; border-collapse:collapse; font-size:12px; text-align:left;">
+        <thead>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.08); color:var(--text-muted); text-transform:uppercase; font-size:11px;">
+            <th style="padding:8px 10px;">Username</th>
+            <th style="padding:8px 10px;">Client Name / Note</th>
+            <th style="padding:8px 10px;">Created Date</th>
+            <th style="padding:8px 10px;">Status</th>
+            <th style="padding:8px 10px; text-align:right;">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="client-users-tbody">
+          <tr>
+            <td colspan="5" style="text-align:center; padding:20px; color:var(--text-muted);">
+              Loading client accounts...
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SYSTEM VITALS BAR -->
+  <div class="system-vitals-bar">
+    <div class="vital-item">
+      <div class="vital-icon"><i class="fa-solid fa-server"></i></div>
+      <div class="vital-text">
+        <span class="vital-text-label">Server Host</span>
+        <span class="vital-text-val" id="vital-host">Raspberry Pi 4</span>
+      </div>
+    </div>
+    <div class="vital-item">
+      <div class="vital-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+      <div class="vital-text">
+        <span class="vital-text-label">Engine Status</span>
+        <span class="vital-text-val" style="color:var(--green);" id="vital-status">24/7 ONLINE</span>
+      </div>
+    </div>
+    <div class="vital-item">
+      <div class="vital-icon"><i class="fa-solid fa-hard-drive"></i></div>
+      <div class="vital-text">
+        <span class="vital-text-label">Storage Vault</span>
+        <span class="vital-text-val">THOTH_NAS_MAIN</span>
+      </div>
+    </div>
+    <div class="vital-item">
+      <div class="vital-icon"><i class="fa-solid fa-network-wired"></i></div>
+      <div class="vital-text">
+        <span class="vital-text-label">Network Port</span>
+        <span class="vital-text-val">:3000 (Express + WS)</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- CREATE USER MODAL -->
+<div class="modal-backdrop" id="modal-create-user">
+  <div class="modal-box">
+    <div class="modal-title"><i class="fa-solid fa-user-plus"></i> Create New Profile</div>
+    <div class="form-group">
+      <label class="form-label">Username (ID)</label>
+      <input type="text" class="form-input" id="new-user-name" placeholder="e.g. Sara, Omar">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Display Name</label>
+      <input type="text" class="form-input" id="new-user-display" placeholder="e.g. Sara Ahmed">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Optional Security PIN</label>
+      <input type="password" class="form-input" id="new-user-pin" placeholder="Leave empty for no PIN" maxlength="6">
+    </div>
+    <div style="display:flex; gap:10px; margin-top:20px;">
+      <button type="button" class="btn-select-user" style="background:#334155;" onclick="closeCreateModal()">Cancel</button>
+      <button type="button" class="btn-select-user" id="btn-save-new-user">Create Profile</button>
+    </div>
+  </div>
+</div>
+
+<!-- CREATE CLIENT SCANNER USER MODAL -->
+<div class="modal-backdrop" id="modal-create-client">
+  <div class="modal-box" style="border-color:var(--accent); box-shadow:0 0 40px rgba(56,189,248,0.4);">
+    <div class="modal-title" style="color:var(--accent);">
+      <i class="fa-solid fa-user-shield"></i> Create Client Scanner Account
+    </div>
+    <p style="font-size:11.5px; color:var(--text-muted); margin-bottom:14px; line-height:1.4;">
+      Creates login credentials for external clients to access the 1-Day &amp; Master Confluence Terminal. Clients have <b>read-only</b> access and cannot see trading executions or server settings.
+    </p>
+    <div class="form-group">
+      <label class="form-label">Username *</label>
+      <input type="text" class="form-input" id="new-client-username" placeholder="e.g. client_khalid" required>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password *</label>
+      <input type="text" class="form-input" id="new-client-password" placeholder="e.g. EgxAlpha2026!" required>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Client Name / Note</label>
+      <input type="text" class="form-input" id="new-client-display" placeholder="e.g. Dr. Khalid (VIP Client)">
+    </div>
+    <div style="display:flex; gap:10px; margin-top:20px;">
+      <button type="button" class="btn-select-user" style="background:#334155;" onclick="closeCreateClientModal()">Cancel</button>
+      <button type="button" class="btn-select-user" style="background:linear-gradient(135deg, #38bdf8, #818cf8); color:#030712;" id="btn-save-new-client" onclick="saveNewClientUser()">
+        <i class="fa-solid fa-check"></i> Create Account
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let activeUser = 'Ahmed';
+
+  async function loadUsers() {
+    try {
+      const [usersRes, activeRes] = await Promise.all([
+        fetch('/api/users').then(r => r.json()).catch(() => null),
+        fetch('/api/users/current').then(r => r.json()).catch(() => null)
+      ]);
+
+      if (activeRes && activeRes.username) {
+        activeUser = activeRes.username;
+        document.getElementById('current-active-label').textContent = activeRes.displayName || activeRes.username;
+      }
+
+      const users = usersRes?.users || [
+        { username: 'Ahmed', displayName: 'Ahmed Elgazzar', role: 'admin', color: '#38bdf8' }
+      ];
+
+      renderUserCards(users);
+    } catch (e) {
+      console.error('Failed to load users:', e);
+    }
+  }
+
+  function renderUserCards(users) {
+    const container = document.getElementById('users-container');
+    let html = '';
+
+    users.forEach(u => {
+      const isCurrent = u.username.toLowerCase() === activeUser.toLowerCase();
+      const initials = (u.displayName || u.username).split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
+
+      html += `
+        <div class="user-card ${isCurrent ? 'active-user' : ''}" id="card-${u.username}">
+          ${isCurrent ? '<div class="active-badge-tag"><i class="fa-solid fa-check"></i> ACTIVE SESSION</div>' : ''}
+          
+          <div class="card-top">
+            <div class="user-avatar-hex" style="background: linear-gradient(135deg, ${u.color || '#0284c7'}, #0f172a); border-color:${u.color || '#38bdf8'};">
+              ${initials}
+            </div>
+            <div>
+              <div class="user-meta-title">${u.displayName || u.username}</div>
+              <div class="user-meta-role" style="color:${u.color || '#38bdf8'};">
+                <i class="fa-solid ${u.role === 'admin' ? 'fa-shield-halved' : 'fa-user-tag'}"></i> ${u.role === 'admin' ? 'Master Admin' : 'Quantitative Trader'}
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-ribbon">
+            <div class="stat-box">
+              <span class="stat-label">Thndr Status</span>
+              <span class="stat-val" style="color:${u.thndrConfigured ? 'var(--green)' : '#f59e0b'}; font-size:12px;">
+                <i class="fa-solid ${u.thndrConfigured ? 'fa-link' : 'fa-link-slash'}"></i> ${u.thndrConfigured ? 'Connected' : 'Unlinked'}
+              </span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Autopilot</span>
+              <span class="stat-val" style="color:var(--green); font-size:12px;">
+                <i class="fa-solid fa-robot"></i> 24/7 Active
+              </span>
+            </div>
+          </div>
+
+          <div style="font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:8px;">
+            Quick Launch Hub
+          </div>
+          
+          <div class="quick-launch-grid">
+            <a href="javascript:void(0)" onclick="switchAndGo('${u.username}', '/')" class="btn-site-launch">
+              <i class="fa-solid fa-gauge-high"></i> Dashboard
+            </a>
+            <a href="javascript:void(0)" onclick="switchAndGo('${u.username}', '/analytics')" class="btn-site-launch">
+              <i class="fa-solid fa-chart-line"></i> Analytics
+            </a>
+            <a href="javascript:void(0)" onclick="switchAndGo('${u.username}', '/nas')" class="btn-site-launch">
+              <i class="fa-solid fa-hard-drive"></i> NAS Files
+            </a>
+            <a href="javascript:void(0)" onclick="switchAndGo('${u.username}', '/expenses')" class="btn-site-launch">
+              <i class="fa-solid fa-wallet"></i> Expenses
+            </a>
+            <a href="javascript:void(0)" onclick="switchAndGo('${u.username}', '/connect')" class="btn-site-launch" style="grid-column:1/-1;">
+              <i class="fa-solid fa-plug"></i> Thndr Broker Login
+            </a>
+          </div>
+
+          <button type="button" class="btn-select-user" onclick="switchUser('${u.username}')">
+            <i class="fa-solid fa-right-to-bracket"></i> ${isCurrent ? 'Continue as ' + u.username : 'Switch to ' + u.username}
+          </button>
+        </div>
+      `;
+    });
+
+    // Append Add User Card
+    html += `
+      <div class="create-card" onclick="openCreateModal()">
+        <div class="create-icon"><i class="fa-solid fa-plus"></i></div>
+        <div style="font-weight:800; font-size:16px; color:#ffffff; margin-bottom:4px;">Add New Profile</div>
+        <div style="font-size:12px; color:var(--text-muted); max-width:220px;">Create an isolated trader book, private broker session & analytics vault.</div>
+      </div>
+    `;
+
+    container.innerHTML = html;
+  }
+
+  async function switchUser(username) {
+    try {
+      const res = await fetch('/api/users/switch', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username })
+      }).then(r => r.json()).catch(() => null);
+
+      if (res && res.ok) {
+        localStorage.setItem('thoth_active_user', username);
+        activeUser = username;
+        window.location.href = '/';
+      } else {
+        alert(res?.error || 'Failed to switch user.');
+      }
+    } catch (e) {
+      alert('Network error switching user: ' + e.message);
+    }
+  }
+
+  async function switchAndGo(username, destination) {
+    try {
+      await fetch('/api/users/switch', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username })
+      });
+      localStorage.setItem('thoth_active_user', username);
+      window.location.href = destination;
+    } catch (e) {
+      window.location.href = destination;
+    }
+  }
+
+  function openCreateModal() {
+    document.getElementById('modal-create-user').style.display = 'flex';
+    document.getElementById('new-user-name').focus();
+  }
+
+  function closeCreateModal() {
+    document.getElementById('modal-create-user').style.display = 'none';
+  }
+
+  document.getElementById('btn-save-new-user')?.addEventListener('click', async () => {
+    const username = document.getElementById('new-user-name').value.trim();
+    const displayName = document.getElementById('new-user-display').value.trim();
+    const pin = document.getElementById('new-user-pin').value.trim();
+
+    if (!username || username.length < 2) {
+      alert('Username must be at least 2 characters.');
+      return;
+    }
+
+    try {
+      const res = await fetch('/api/users/create', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, displayName: displayName || username, pin })
+      }).then(r => r.json()).catch(() => null);
+
+      if (res && res.ok) {
+        closeCreateModal();
+        loadUsers();
+      } else {
+        alert(res?.error || 'Failed to create user.');
+      }
+    } catch (e) {
+      alert('Network error: ' + e.message);
+    }
+  });
+
+  // ---------------------------------------------------------------
+  // External Client Scanner Accounts Management
+  // ---------------------------------------------------------------
+  let clientUsers = [];
+
+  async function loadClientUsers() {
+    try {
+      const res = await fetch('/api/admin/scanner-users');
+      const data = await res.json();
+      if (data.ok && Array.isArray(data.users)) {
+        clientUsers = data.users;
+        renderClientUsers(clientUsers);
+      }
+    } catch (err) {
+      console.error('Failed to load client users:', err);
+    }
+  }
+
+  function renderClientUsers(users) {
+    const tbody = document.getElementById('client-users-tbody');
+    const countEl = document.getElementById('client-accounts-count');
+    if (countEl) countEl.innerText = `${users.length} Client${users.length === 1 ? '' : 's'}`;
+
+    if (!users || !users.length) {
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="5" style="text-align:center; padding:24px; color:var(--text-muted);">
+            No client accounts created yet. Click <b>+ Create Client Account</b> to generate login credentials for visitors.
+          </td>
+        </tr>
+      `;
+      return;
+    }
+
+    tbody.innerHTML = users.map(u => {
+      const createdStr = u.createdAt ? new Date(u.createdAt).toLocaleDateString() : 'N/A';
+      return `
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.04);">
+          <td style="padding:10px;">
+            <b style="color:var(--accent); font-size:13px;">${u.username}</b>
+          </td>
+          <td style="padding:10px; color:#e2e8f0;">
+            ${u.displayName || u.username} ${u.note ? `<span style="font-size:11px; color:#94a3b8;">(${u.note})</span>` : ''}
+          </td>
+          <td style="padding:10px; color:#94a3b8; font-size:11px;">
+            ${createdStr}
+          </td>
+          <td style="padding:10px;">
+            <span style="display:inline-flex; align-items:center; gap:4px; font-size:10.5px; font-weight:800; color:var(--green); background:rgba(16,185,129,0.15); padding:2px 8px; border-radius:4px; border:1px solid rgba(16,185,129,0.3);">
+              <i class="fa-solid fa-circle" style="font-size:7px;"></i> Active
+            </span>
+          </td>
+          <td style="padding:10px; text-align:right; white-space:nowrap;">
+            <button type="button" class="btn-select-user" style="padding:4px 10px; font-size:11px; border-radius:6px; margin:0 4px 0 0; background:rgba(168,85,247,0.2); border:1px solid rgba(168,85,247,0.4); color:#e9d5ff;" onclick="copyClientInvite('${u.username}', '${u.displayName || u.username}')" title="Copy login invite message for WhatsApp">
+              <i class="fa-brands fa-whatsapp"></i> Copy Login
+            </button>
+            <button type="button" class="btn-select-user" style="padding:4px 10px; font-size:11px; border-radius:6px; margin:0; background:rgba(244,63,94,0.15); border:1px solid rgba(244,63,94,0.3); color:#fca5a5;" onclick="deleteClientUser('${u.username}')" title="Revoke client access">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function openCreateClientModal() {
+    document.getElementById('modal-create-client').style.display = 'flex';
+    document.getElementById('new-client-username').value = '';
+    document.getElementById('new-client-password').value = '';
+    document.getElementById('new-client-display').value = '';
+    document.getElementById('new-client-username').focus();
+  }
+
+  function closeCreateClientModal() {
+    document.getElementById('modal-create-client').style.display = 'none';
+  }
+
+  async function saveNewClientUser() {
+    const username = document.getElementById('new-client-username').value.trim();
+    const password = document.getElementById('new-client-password').value;
+    const displayName = document.getElementById('new-client-display').value.trim();
+    const btn = document.getElementById('btn-save-new-client');
+
+    if (!username || username.length < 3) {
+      alert('Username must be at least 3 characters (letters, numbers).');
+      return;
+    }
+    if (!password || password.length < 4) {
+      alert('Password must be at least 4 characters.');
+      return;
+    }
+
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Creating...';
+
+    try {
+      const res = await fetch('/api/admin/scanner-users/create', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password, displayName })
+      });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || 'Failed to create client user');
+
+      closeCreateClientModal();
+      loadClientUsers();
+
+      // Offer to copy credentials immediately
+      if (confirm(`Account "${username}" created successfully!\n\nWould you like to copy the WhatsApp login invitation to your clipboard?`)) {
+        copyClientInvite(username, displayName || username, password);
+      }
+    } catch (err) {
+      alert('Error creating account: ' + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fa-solid fa-check"></i> Create Account';
+    }
+  }
+
+  async function deleteClientUser(username) {
+    if (!confirm(`Revoke and permanently delete client account "${username}"?`)) return;
+
+    try {
+      const res = await fetch('/api/admin/scanner-users/delete', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username })
+      });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || 'Failed to delete');
+      loadClientUsers();
+    } catch (err) {
+      alert('Error deleting account: ' + err.message);
+    }
+  }
+
+  function copyClientInvite(username, displayName, password = null) {
+    const portalUrl = `${window.location.origin}/scanner`;
+    const pwdText = password ? `\n🔑 Password: ${password}` : `\n🔑 Password: (Your assigned password)`;
+    const text = `🌟 *Welcome to EGX Confluence Quant Terminal*\n\nHello ${displayName},\nYou have been granted authorized access to the Institutional EGX Confluence Matrix & 1-Day Tactical Swing Scanner.\n\n🌐 *Portal Access Link:* ${portalUrl}\n👤 *Username:* ${username}${pwdText}\n\n_Please keep your credentials confidential._`;
+
+    navigator.clipboard.writeText(text).then(() => {
+      alert('WhatsApp invitation text copied to clipboard! You can paste it directly to the client on WhatsApp.');
+    }).catch(() => {
+      prompt('Copy this invitation text:', text);
+    });
+  }
+
+  loadUsers();
+  loadClientUsers();
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#060911"/>
+  <!-- T letterform -->
+  <rect x="100" y="130" width="312" height="52" rx="8" fill="#00f2fe"/>
+  <rect x="216" y="182" width="80" height="200" rx="8" fill="#00f2fe"/>
+  <!-- Chart arrow through T -->
+  <polyline points="152,360 220,270 270,310 360,180" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+  <polygon points="360,180 320,185 355,220" fill="#ffffff" opacity="0.85"/>
+</svg>

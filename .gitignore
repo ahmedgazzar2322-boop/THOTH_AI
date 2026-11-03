@@ -6,8 +6,12 @@ package-lock.json
 
 # Environment variables & credentials
 .env
+.env.*
+!.env.example
 *.env.local
 **/.env
+**/.env.*
+!**/.env.example
 
 # Python caches
 __pycache__/
@@ -27,3 +31,31 @@ Thumbs.db
 .config/
 skill-observations/
 superpowers-mcp/
+
+# TLS material and captured sessions — never commit these
+certs/
+data/rumble_session.json
+
+# Media and archive bundles
+*.mp4
+*.tar.gz
+public/*.tar.gz
+
+# Logs
+*.log
+
+# SQLite databases & temp storage
+data/*.db
+data/*.db-shm
+data/*.db-wal
+data/thndr_session/
+data/whatsapp_session/
+nas_storage/
+nas_repo_temp/
+backups/
+scratch/
+*.bak
+*.bak.*
+*.png
+*.xlsx
+*.db

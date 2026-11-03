@@ -1,8 +1,20 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7BLJY0M8QF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-7BLJY0M8QF');
+  </script>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#090B0D">
   <title>Payment &amp; Subscription Checkout • Sabeq // سابق</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="Official checkout and payment page for Sabeq Quantitative EGX Intelligence. Pay securely via InstaPay, Mobile Wallets, Banque du Caire, or Debit Card.">
@@ -57,8 +69,12 @@
     }
 
     html, body {
-      overflow-x: hidden;
-      max-width: 100%;
+      overflow-x: hidden !important;
+      width: 100% !important;
+      max-width: 100vw !important;
+      box-sizing: border-box;
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
@@ -69,6 +85,7 @@
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
       transition: opacity 0.2s ease, transform 0.2s ease;
+      position: relative;
     }
 
     body.page-closing {
@@ -81,16 +98,15 @@
       font-family: 'Cairo', sans-serif;
     }
 
-    /* Ambient Glow Background */
+    /* Ambient Glow Background - viewport-safe */
     body::before {
       content: '';
       position: fixed;
-      top: -20%;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 1000px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(182, 227, 108, 0.05) 0%, rgba(9, 11, 13, 0) 70%);
+      inset: 0;
+      width: 100vw;
+      max-width: 100%;
+      height: 100%;
+      background: radial-gradient(circle 600px at 50% 0%, rgba(182, 227, 108, 0.05) 0%, rgba(9, 11, 13, 0) 70%);
       pointer-events: none;
       z-index: 0;
     }
@@ -409,14 +425,28 @@
     /* Grid Layout: Left Details + Right Order Summary */
     .checkout-grid {
       display: grid;
-      grid-template-columns: 1fr 380px;
+      grid-template-columns: minmax(0, 1fr) 380px;
       gap: 28px;
       align-items: start;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+    }
+
+    .checkout-main-col {
+      min-width: 0;
+      max-width: 100%;
+      width: 100%;
+      box-sizing: border-box;
     }
 
     @media (max-width: 960px) {
       .checkout-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 20px;
+        width: 100% !important;
+        max-width: 100% !important;
       }
       .header-center-badge {
         display: none;
@@ -430,7 +460,7 @@
       html, body {
         overflow-x: hidden !important;
         max-width: 100vw !important;
-        width: 100%;
+        width: 100% !important;
       }
       .checkout-header {
         padding: 10px 14px;
@@ -478,16 +508,63 @@
         white-space: nowrap;
       }
       .payment-layout {
-        padding: 16px 12px 60px;
-        max-width: 100% !important;
-        width: 100%;
+        padding: 14px 10px 60px !important;
+        max-width: 100vw !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
         overflow-x: hidden;
       }
-      .card-block {
-        padding: 16px 14px;
+      .card-block,
+      .order-summary-card {
+        padding: 16px 12px !important;
         max-width: 100% !important;
-        width: 100%;
-        overflow-x: hidden;
+        width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+        border-radius: 14px !important;
+        overflow: hidden !important;
+      }
+      .btn-submit-payment {
+        padding: 14px 12px !important;
+        font-size: 14px !important;
+        white-space: normal !important;
+        word-break: break-word !important;
+        text-align: center !important;
+        line-height: 1.35 !important;
+        height: auto !important;
+      }
+      .btn-direct-instapay {
+        padding: 12px 10px !important;
+        font-size: 13px !important;
+        white-space: normal !important;
+        word-break: break-word !important;
+        text-align: center !important;
+        line-height: 1.35 !important;
+        height: auto !important;
+      }
+      .summary-row {
+        font-size: 12.5px !important;
+        gap: 6px !important;
+      }
+      .summary-row.total-row {
+        font-size: 14.5px !important;
+      }
+      .summary-total-amount {
+        font-size: 20px !important;
+      }
+      .info-strip {
+        padding: 10px 12px !important;
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+      }
+      .info-value {
+        font-size: 15px !important;
+        word-break: break-all !important;
+      }
+      .beneficiary-strip {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 6px !important;
       }
       .user-account-strip {
         flex-direction: column;
@@ -505,6 +582,9 @@
         justify-content: center;
         text-align: center;
         padding: 7px 10px;
+      }
+      .form-input {
+        font-size: 16px !important;
       }
     }
 
@@ -531,6 +611,79 @@
     .card-title i {
       color: var(--accent);
       font-size: 18px;
+    }
+
+    /* Step 1: Duration Selector Pills */
+    .duration-pills-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 4px;
+      flex-wrap: wrap;
+    }
+    .duration-btn {
+      flex: 1;
+      min-width: 110px;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-family: inherit;
+    }
+    .duration-btn:hover {
+      color: #fff;
+    }
+    .duration-btn.active {
+      background: var(--accent);
+      color: #090B0D;
+      box-shadow: 0 4px 14px rgba(182, 227, 108, 0.35);
+      font-weight: 800;
+    }
+    .dur-save-tag {
+      font-size: 9.5px;
+      font-weight: 800;
+      background: rgba(16, 185, 129, 0.16);
+      color: #10b981;
+      padding: 1px 6px;
+      border-radius: 99px;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      white-space: nowrap;
+    }
+    .duration-btn.active .dur-save-tag {
+      background: rgba(0, 0, 0, 0.25);
+      color: #090B0D;
+      border-color: rgba(0, 0, 0, 0.3);
+    }
+    .btn-vodafone-ussd {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(239, 68, 68, 0.18);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      color: #fca5a5;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-vodafone-ussd:hover {
+      background: #dc2626;
+      color: #fff;
     }
 
     /* Step 1: Plan Picker Selector */
@@ -1506,6 +1659,9 @@
     }
   </style>
 
+  <!-- Universal Marketing Attribution & Conversion Tracker -->
+  <script src="/marketing-tracker.js"></script>
+
   <!-- Meta Pixel Code -->
   <script>
     !function(f,b,e,v,n,t,s)
@@ -1679,7 +1835,7 @@
             <span id="txtPendingNoticeBadge">Pending Verification • قيد المراجعة</span>
           </div>
           <h3 id="txtPendingNoticeTitle" class="pending-notice-title">You Have a Payment Transfer Pending Verification</h3>
-          <p id="txtPendingNoticeDesc" class="pending-notice-desc">We have received your payment transfer receipt. Our desk is currently verifying the transaction. Access will be unlocked automatically once approved.</p>
+          <p id="txtPendingNoticeDesc" class="pending-notice-desc">We have received your payment transfer receipt. Our operations desk is auditing the transaction. Terminal access activates automatically upon ledger confirmation.</p>
           <div class="pending-notice-meta" id="pendingNoticeMeta"></div>
         </div>
       </div>
@@ -1702,72 +1858,58 @@
             <span id="titleStep1">Step 1: Choose or Confirm Your Plan</span>
           </div>
 
+          <!-- Duration Selector Pills -->
+          <div class="duration-pills-row" role="tablist" aria-label="Subscription Durations">
+            <button type="button" class="duration-btn" id="durBtn_1m" onclick="selectDuration('1m')">
+              <span id="txtPayDur1m">1 شهر (30 يوم)</span>
+            </button>
+            <button type="button" class="duration-btn" id="durBtn_3m" onclick="selectDuration('3m')">
+              <span id="txtPayDur3m">3 أشهر (ربع سنوي)</span>
+              <span class="dur-save-tag">وفر حتى 46%</span>
+            </button>
+            <button type="button" class="duration-btn" id="durBtn_6m" onclick="selectDuration('6m')">
+              <span id="txtPayDur6m">6 أشهر (نصف سنوي)</span>
+              <span class="dur-save-tag">وفر حتى 50%</span>
+            </button>
+            <button type="button" class="duration-btn active" id="durBtn_1y" onclick="selectDuration('1y')">
+              <span id="txtPayDur1y">1 سنة (سنوي كامل)</span>
+              <span class="dur-save-tag">الأكثر توفيراً 🔥</span>
+            </button>
+          </div>
+
           <div class="plan-selector-grid" role="radiogroup" aria-label="Subscription Plans">
-            <!-- 3 Months (Quarterly) - Default -->
-            <div class="plan-pill active" id="pill_quarterly_3m" onclick="selectPlan('quarterly_3m')" role="radio" aria-checked="true" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPlan('quarterly_3m');}">
+            <!-- 1. Sabeq Radar (EGX Only) -->
+            <div class="plan-pill" id="pill_radar" onclick="selectTrack('radar')" role="radio" aria-checked="false" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTrack('radar');}">
               <div class="plan-pill-header">
                 <div style="display:flex; align-items:center; gap:8px;">
-                  <div class="plan-radio-circle" id="radio_quarterly_3m"><i class="fa-solid fa-check"></i></div>
-                  <span class="plan-name" id="name_quarterly_3m">3 Months (Quarterly)</span>
+                  <div class="plan-radio-circle" id="radio_radar"><i class="fa-solid fa-check"></i></div>
+                  <span class="plan-name" id="name_radar">سابق رادار | Sabeq Radar</span>
                 </div>
-                <span class="plan-tag" id="tag_quarterly_3m">Save 17%</span>
+                <span class="plan-tag" id="tag_radar" style="background:rgba(56, 189, 248, 0.15); border:1px solid rgba(56, 189, 248, 0.4); color:#38bdf8;">EGX Only</span>
               </div>
               <div class="plan-price-row">
-                <span class="plan-price" dir="ltr"><bdi>999</bdi></span>
-                <span class="plan-currency" id="cur_quarterly_3m">EGP</span>
-                <span class="plan-orig-price" dir="ltr"><bdi>1,200</bdi></span>
+                <span class="plan-price" id="price_radar_disp" dir="ltr"><bdi>3,499</bdi></span>
+                <span class="plan-currency" id="cur_radar">ج.م / سنة</span>
+                <span class="plan-orig-price" id="orig_radar_disp" dir="ltr"><bdi>4,800</bdi></span>
               </div>
-              <div class="plan-rate-hint" id="hint_quarterly_3m">333 EGP/month • 90 Days</div>
+              <div class="plan-rate-hint" id="hint_radar">30+ سهم مصري • كافة الآفاق الـ 4</div>
             </div>
 
-            <!-- 1 Year (Annual) - Best Value -->
-            <div class="plan-pill" id="pill_yearly_1y" onclick="selectPlan('yearly_1y')" role="radio" aria-checked="false" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPlan('yearly_1y');}">
+            <!-- 2. Sabeq Infinity (EGX + US + UAE) -->
+            <div class="plan-pill active" id="pill_infinity" onclick="selectTrack('infinity')" role="radio" aria-checked="true" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTrack('infinity');}">
               <div class="plan-pill-header">
                 <div style="display:flex; align-items:center; gap:8px;">
-                  <div class="plan-radio-circle" id="radio_yearly_1y"><i class="fa-solid fa-check"></i></div>
-                  <span class="plan-name" id="name_yearly_1y">1 Year (Annual)</span>
+                  <div class="plan-radio-circle" id="radio_infinity"><i class="fa-solid fa-check"></i></div>
+                  <span class="plan-name" id="name_infinity" style="color:var(--accent);">سابق إنفينيتي | Sabeq Infinity</span>
                 </div>
-                <span class="plan-tag best-value" id="tag_yearly_1y">Best Value • Save 38%</span>
+                <span class="plan-tag best-value" id="tag_infinity">الأقوى • 3 أسواق • وفر 56%</span>
               </div>
               <div class="plan-price-row">
-                <span class="plan-price" dir="ltr"><bdi>2,999</bdi></span>
-                <span class="plan-currency" id="cur_yearly_1y">EGP</span>
-                <span class="plan-orig-price" dir="ltr"><bdi>4,800</bdi></span>
+                <span class="plan-price" id="price_infinity_disp" dir="ltr" style="color:var(--accent);"><bdi>7,999</bdi></span>
+                <span class="plan-currency" id="cur_infinity" style="color:var(--accent);">ج.م / سنة</span>
+                <span class="plan-orig-price" id="orig_infinity_disp" dir="ltr"><bdi>18,000</bdi></span>
               </div>
-              <div class="plan-rate-hint" id="hint_yearly_1y">249 EGP/month • 365 Days</div>
-            </div>
-
-            <!-- 6 Months (Semi-Annual) -->
-            <div class="plan-pill" id="pill_semiannual_6m" onclick="selectPlan('semiannual_6m')" role="radio" aria-checked="false" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPlan('semiannual_6m');}">
-              <div class="plan-pill-header">
-                <div style="display:flex; align-items:center; gap:8px;">
-                  <div class="plan-radio-circle" id="radio_semiannual_6m"><i class="fa-solid fa-check"></i></div>
-                  <span class="plan-name" id="name_semiannual_6m">6 Months (Semi-Annual)</span>
-                </div>
-                <span class="plan-tag" id="tag_semiannual_6m">Save 25%</span>
-              </div>
-              <div class="plan-price-row">
-                <span class="plan-price" dir="ltr"><bdi>1,799</bdi></span>
-                <span class="plan-currency" id="cur_semiannual_6m">EGP</span>
-                <span class="plan-orig-price" dir="ltr"><bdi>2,400</bdi></span>
-              </div>
-              <div class="plan-rate-hint" id="hint_semiannual_6m">299 EGP/month • 180 Days</div>
-            </div>
-
-            <!-- 1 Month (Starter) -->
-            <div class="plan-pill" id="pill_monthly_1m" onclick="selectPlan('monthly_1m')" role="radio" aria-checked="false" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPlan('monthly_1m');}">
-              <div class="plan-pill-header">
-                <div style="display:flex; align-items:center; gap:8px;">
-                  <div class="plan-radio-circle" id="radio_monthly_1m"><i class="fa-solid fa-check"></i></div>
-                  <span class="plan-name" id="name_monthly_1m">1 Month (Starter)</span>
-                </div>
-                <span class="plan-tag" id="tag_monthly_1m">Starter</span>
-              </div>
-              <div class="plan-price-row">
-                <span class="plan-price" dir="ltr"><bdi>400</bdi></span>
-                <span class="plan-currency" id="cur_monthly_1m">EGP</span>
-              </div>
-              <div class="plan-rate-hint" id="hint_monthly_1m">Standard monthly access • 30 Days</div>
+              <div class="plan-rate-hint" id="hint_infinity" style="color:#fff; font-weight:700;">مصر 🇪🇬 + أمريكا 🇺🇸 + الإمارات 🇦🇪 (138+ سهم)</div>
             </div>
           </div>
 
@@ -1776,11 +1918,11 @@
             <div class="selected-plan-banner-left">
               <i class="fa-solid fa-circle-check" style="color:var(--accent); font-size:16px;"></i>
               <span id="txtBannerChosenPrefix" style="color:var(--text-secondary); font-size:12px;">Active Plan:</span>
-              <b id="bannerChosenPlanName" style="color:#fff; font-size:13.5px;">3 Months (Quarterly)</b>
-              <span class="banner-pill-price" id="bannerChosenPrice" dir="ltr">999 EGP</span>
+              <b id="bannerChosenPlanName" style="color:#fff; font-size:13.5px;">سابق إنفينيتي (1 سنة)</b>
+              <span class="banner-pill-price" id="bannerChosenPrice" dir="ltr">7,999 EGP</span>
             </div>
             <div class="selected-plan-banner-right" id="bannerChosenSavings">
-              <span class="badge-savings" id="badgeChosenSavings">Save 201 EGP (17% OFF)</span>
+              <span class="badge-savings" id="badgeChosenSavings">Save 10,001 EGP (56% OFF)</span>
             </div>
           </div>
         </div>
@@ -1797,6 +1939,11 @@
               <i class="fa-solid fa-bolt"></i>
               <span id="tabInstapay">InstaPay (إنستاباي)</span>
               <span class="tab-badge-active" id="badgeInstaActive">Active 24/7</span>
+            </button>
+            <button type="button" class="method-tab" id="tabVodafoneBtn" onclick="switchMethod('vodafone_cash')">
+              <i class="fa-solid fa-mobile-screen" style="color:#ef4444;"></i>
+              <span id="tabVodafone">Vodafone Cash (فودافون كاش)</span>
+              <span class="tab-badge-active" style="background:rgba(239,68,68,0.2); color:#f87171;" id="badgeVodaActive">جديد • نشط</span>
             </button>
             <button type="button" class="method-tab" id="tabCardBtn" disabled style="opacity:0.65; cursor:not-allowed;" title="Coming Soon • قريباً">
               <i class="fa-solid fa-credit-card"></i>
@@ -1834,7 +1981,7 @@
                 </button>
               </div>
 
-              <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:12px; color:var(--text-secondary); margin-top:10px;">
+              <div class="beneficiary-strip" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:12px; color:var(--text-secondary); margin-top:10px;">
                 <span><i class="fa-solid fa-circle-user" style="color:var(--accent);"></i> <span id="lblRecip">Beneficiary:</span> <b style="color:#fff;">Ahmed Hussein Elgazzar</b></span>
                 <span><i class="fa-solid fa-building-columns" style="color:var(--accent);"></i> <span id="lblBankName">Bank:</span> <b style="color:#fff;">Banque du Caire (بنك القاهرة)</b></span>
               </div>
@@ -1852,6 +1999,41 @@
               <div class="instruction-step">
                 <div class="step-number">3</div>
                 <span id="step3Text">Take a screenshot of the successful confirmation screen or copy the reference number.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Method 2: Vodafone Cash -->
+          <div class="method-content" id="methodContent_vodafone_cash">
+            <div class="instapay-box" style="border-color:rgba(239,68,68,0.35); background:rgba(239,68,68,0.06);">
+              <div class="info-strip" style="border-color:rgba(239,68,68,0.35);">
+                <div>
+                  <span class="info-label" id="lblVodaPhone" style="color:#f87171;">Vodafone Cash Wallet Phone</span>
+                  <div class="info-value" style="color:#f87171; font-size:18px;">01096240521</div>
+                </div>
+                <button type="button" class="btn-copy" onclick="copyText('01096240521', this)">
+                  <i class="fa-regular fa-copy"></i> <span class="copy-txt">Copy</span>
+                </button>
+              </div>
+
+              <div class="beneficiary-strip" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:12px; color:var(--text-secondary); margin-top:10px;">
+                <span><i class="fa-solid fa-circle-user" style="color:#f87171;"></i> <span id="lblVodaRecip">Beneficiary:</span> <b style="color:#fff;">Ahmed Hussein Elgazzar</b></span>
+                <span><i class="fa-solid fa-wallet" style="color:#f87171;"></i> <span id="lblVodaNetwork">Network:</span> <b style="color:#fff;">Vodafone Cash Egypt (فودافون كاش)</b></span>
+              </div>
+            </div>
+
+            <div class="instruction-steps">
+              <div class="instruction-step">
+                <div class="step-number" style="background:rgba(239,68,68,0.18); color:#f87171;">1</div>
+                <span id="step1TextVoda">Open the Ana Vodafone app or your Vodafone Cash mobile wallet.</span>
+              </div>
+              <div class="instruction-step">
+                <div class="step-number" style="background:rgba(239,68,68,0.18); color:#f87171;">2</div>
+                <span id="step2TextVoda">Transfer the selected plan amount to Vodafone Cash wallet <b>01096240521</b> (Ahmed Hussein Elgazzar).</span>
+              </div>
+              <div class="instruction-step">
+                <div class="step-number" style="background:rgba(239,68,68,0.18); color:#f87171;">3</div>
+                <span id="step3TextVoda">Take a screenshot of the successful transfer SMS confirmation message and attach it below.</span>
               </div>
             </div>
           </div>
@@ -2036,7 +2218,7 @@
         <i class="fa-solid fa-clock-rotate-left fa-spin-pulse" id="modalIcon"></i>
       </div>
       <h2 id="successTitle">Receipt Submitted — Payment Pending Verification</h2>
-      <p id="successDesc">Your subscription transfer has been queued for review. Our operations desk is verifying your receipt, and terminal access will be unlocked automatically once approved (typically within 15–30 minutes).</p>
+      <p id="successDesc">Your subscription transfer has been queued for review. Our operations desk is auditing your receipt, and terminal execution access activates automatically upon verification (typically within 15–30 minutes).</p>
 
       <!-- Transaction Details Card -->
       <div class="modal-details-card" id="modalDetailsCard">
@@ -2199,70 +2381,179 @@
     }
 
     // State
-    let selectedTier = 'quarterly_3m';
+    let selectedDuration = '1y';
+    let selectedTrack = 'infinity';
+    let selectedTier = 'infinity_1y';
+    let selectedPaymentMethod = 'instapay';
     let base64Receipt = null;
     let appliedDiscount = null; // { code, amount, type }
-    let currentLanguage = localStorage.getItem('sabeq_lang') || 'en';
+    let currentLanguage = localStorage.getItem('sabeq_lang') || 'ar';
 
-    // Official Tier Specifications
+    // Official Tier Specifications (All 8 Duration Plans + Backward Compatibility Aliases)
     const TIERS_DATA = {
-      quarterly_3m: {
-        id: 'quarterly_3m',
-        name: '3 Months (Quarterly)',
-        nameAr: 'اشتراك 3 شهور (ربع سنوي)',
-        duration: '90 Days (Quarterly)',
-        durationAr: '90 يوماً (ربع سنوي)',
-        origPrice: 1200,
-        finalPrice: 999,
-        savings: 201,
-        badge: 'Save 17%',
-        badgeAr: 'وفر 17%',
-        hint: '333 EGP/month • 90 Days',
-        hintAr: '333 ج.م / شهر • 90 يوماً'
-      },
-      yearly_1y: {
-        id: 'yearly_1y',
-        name: '1 Year (Annual)',
-        nameAr: 'اشتراك سنة كاملة (سنوي)',
-        duration: '365 Days (Annual)',
-        durationAr: '365 يوماً (سنة كاملة)',
-        origPrice: 4800,
-        finalPrice: 2999,
-        savings: 1801,
-        badge: 'Best Value • Save 38%',
-        badgeAr: 'أفضل قيمة • وفر 38%',
-        hint: '249 EGP/month • 365 Days',
-        hintAr: '249 ج.م / شهر • 365 يوماً'
-      },
-      semiannual_6m: {
-        id: 'semiannual_6m',
-        name: '6 Months (Semi-Annual)',
-        nameAr: 'اشتراك 6 شهور (نصف سنوي)',
-        duration: '180 Days (Semi-Annual)',
-        durationAr: '180 يوماً (نصف سنوي)',
-        origPrice: 2400,
-        finalPrice: 1799,
-        savings: 601,
-        badge: 'Save 25%',
-        badgeAr: 'وفر 25%',
-        hint: '299 EGP/month • 180 Days',
-        hintAr: '299 ج.م / شهر • 180 يوماً'
-      },
-      monthly_1m: {
-        id: 'monthly_1m',
-        name: '1 Month (Starter)',
-        nameAr: 'اشتراك شهر واحد',
-        duration: '30 Days',
-        durationAr: '30 يوماً',
+      // Track 1: Sabeq Radar (EGX Only)
+      radar_1m: {
+        id: 'radar_1m',
+        track: 'radar',
+        durationKey: '1m',
+        name: 'Sabeq Radar (1 Month)',
+        nameAr: 'سابق رادار (شهر واحد)',
+        duration: '30 Days Access',
+        durationAr: '30 يوماً وصول كامل',
         origPrice: 400,
         finalPrice: 400,
         savings: 0,
-        badge: 'Starter',
-        badgeAr: 'باقة المبتدئين',
-        hint: 'Standard monthly access • 30 Days',
-        hintAr: 'اشتراك شهري قياسي • 30 يوماً'
+        badge: 'EGX Only',
+        badgeAr: 'السوق المصري فقط',
+        hint: 'EGX Stocks Only • 30 Days',
+        hintAr: 'البورصة المصرية فقط • 30 يوماً',
+        curText: 'EGP / mo',
+        curTextAr: 'ج.م / شهر',
+        markets: ['egx']
+      },
+      radar_3m: {
+        id: 'radar_3m',
+        track: 'radar',
+        durationKey: '3m',
+        name: 'Sabeq Radar (3 Months)',
+        nameAr: 'سابق رادار (3 أشهر)',
+        duration: '90 Days Access',
+        durationAr: '90 يوماً وصول كامل',
+        origPrice: 1200,
+        finalPrice: 1080,
+        savings: 120,
+        badge: 'Save 10%',
+        badgeAr: 'وفر 10%',
+        hint: '360 EGP/mo • Save 120 EGP',
+        hintAr: '360 ج.م شهرياً • وفر 120 ج.م',
+        curText: 'EGP / 3mo',
+        curTextAr: 'ج.م / 3 أشهر',
+        markets: ['egx']
+      },
+      radar_6m: {
+        id: 'radar_6m',
+        track: 'radar',
+        durationKey: '6m',
+        name: 'Sabeq Radar (6 Months)',
+        nameAr: 'سابق رادار (6 أشهر)',
+        duration: '180 Days Access',
+        durationAr: '180 يوماً وصول كامل',
+        origPrice: 2400,
+        finalPrice: 1999,
+        savings: 401,
+        badge: 'Save 17%',
+        badgeAr: 'وفر 17%',
+        hint: '333 EGP/mo • Save 401 EGP',
+        hintAr: '333 ج.م شهرياً • وفر 401 ج.م',
+        curText: 'EGP / 6mo',
+        curTextAr: 'ج.م / 6 أشهر',
+        markets: ['egx']
+      },
+      radar_1y: {
+        id: 'radar_1y',
+        track: 'radar',
+        durationKey: '1y',
+        name: 'Sabeq Radar (1 Year)',
+        nameAr: 'سابق رادار (1 سنة)',
+        duration: '365 Days Access',
+        durationAr: '365 يوماً وصول كامل',
+        origPrice: 4800,
+        finalPrice: 3499,
+        savings: 1301,
+        badge: 'Save 27%',
+        badgeAr: 'وفر 27%',
+        hint: '~291 EGP/mo • Save 1,301 EGP',
+        hintAr: '~291 ج.م شهرياً • وفر 1,301 ج.م',
+        curText: 'EGP / yr',
+        curTextAr: 'ج.م / سنة',
+        markets: ['egx']
+      },
+
+      // Track 2: Sabeq Infinity (EGX + US + UAE)
+      infinity_1m: {
+        id: 'infinity_1m',
+        track: 'infinity',
+        durationKey: '1m',
+        name: 'Sabeq Infinity (1 Month)',
+        nameAr: 'سابق إنفينيتي (شهر واحد)',
+        duration: '30 Days All-Access',
+        durationAr: '30 يوماً وصول شامل',
+        origPrice: 1500,
+        finalPrice: 899,
+        savings: 601,
+        badge: 'Save 40%',
+        badgeAr: 'وفر 40%',
+        hint: 'Egypt 🇪🇬 + USA 🇺🇸 + UAE 🇦🇪',
+        hintAr: 'مصر 🇪🇬 + أمريكا 🇺🇸 + الإمارات 🇦🇪',
+        curText: 'EGP / mo',
+        curTextAr: 'ج.م / شهر',
+        markets: ['egx', 'us', 'uae']
+      },
+      infinity_3m: {
+        id: 'infinity_3m',
+        track: 'infinity',
+        durationKey: '3m',
+        name: 'Sabeq Infinity (3 Months)',
+        nameAr: 'سابق إنفينيتي (3 أشهر)',
+        duration: '90 Days All-Access',
+        durationAr: '90 يوماً وصول شامل',
+        origPrice: 4500,
+        finalPrice: 2425,
+        savings: 2075,
+        badge: 'Save 46%',
+        badgeAr: 'وفر 46%',
+        hint: '~808 EGP/mo • Save 2,075 EGP',
+        hintAr: '~808 ج.م شهرياً • وفر 2,075 ج.م',
+        curText: 'EGP / 3mo',
+        curTextAr: 'ج.م / 3 أشهر',
+        markets: ['egx', 'us', 'uae']
+      },
+      infinity_6m: {
+        id: 'infinity_6m',
+        track: 'infinity',
+        durationKey: '6m',
+        name: 'Sabeq Infinity (6 Months)',
+        nameAr: 'سابق إنفينيتي (6 أشهر)',
+        duration: '180 Days All-Access',
+        durationAr: '180 يوماً وصول شامل',
+        origPrice: 9000,
+        finalPrice: 4499,
+        savings: 4501,
+        badge: 'Save 50%',
+        badgeAr: 'وفر 50%',
+        hint: '~750 EGP/mo • Save 4,501 EGP',
+        hintAr: '~750 ج.م شهرياً • وفر 4,501 ج.م',
+        curText: 'EGP / 6mo',
+        curTextAr: 'ج.م / 6 أشهر',
+        markets: ['egx', 'us', 'uae']
+      },
+      infinity_1y: {
+        id: 'infinity_1y',
+        track: 'infinity',
+        durationKey: '1y',
+        name: 'Sabeq Infinity (1 Year)',
+        nameAr: 'سابق إنفينيتي (1 سنة)',
+        duration: '365 Days All-Access',
+        durationAr: '365 يوماً وصول شامل',
+        origPrice: 18000,
+        finalPrice: 7999,
+        savings: 10001,
+        badge: 'Save 56% 🔥',
+        badgeAr: 'وفر 56% 🔥',
+        hint: '~666 EGP/mo • Save 10,001 EGP',
+        hintAr: '~666 ج.م شهرياً • وفر 10,001 ج.م',
+        curText: 'EGP / yr',
+        curTextAr: 'ج.م / سنة',
+        markets: ['egx', 'us', 'uae']
       }
     };
+
+    // Backward Compatibility Aliases
+    TIERS_DATA.current_egx = TIERS_DATA.radar_1m;
+    TIERS_DATA.all_markets_899 = TIERS_DATA.infinity_1m;
+    TIERS_DATA.quarterly_3m = TIERS_DATA.infinity_3m;
+    TIERS_DATA.semiannual_6m = TIERS_DATA.infinity_6m;
+    TIERS_DATA.yearly_1y = TIERS_DATA.infinity_1y;
 
     // Translations Dictionary
     const I18N = {
@@ -2301,7 +2592,7 @@
         promptAuth: 'Please sign in or register to link this payment with your account.',
         promptReceipt: '⚠️ Required: Please upload or paste the transfer screenshot confirmation.',
         successTitle: 'Receipt Submitted — Payment Pending Verification',
-        successDesc: 'Your subscription transfer has been queued and is under review. Our operations desk is verifying your receipt, and terminal access will be unlocked automatically once approved (typically within 15–30 minutes).',
+        successDesc: 'Your subscription transfer has been queued and is under review. Our operations desk is auditing your receipt, and terminal execution access activates automatically upon verification (typically within 15–30 minutes).',
         openTerminal: 'Check Sabeq Terminal Status',
         modalStatusBadge: 'Status: Pending Verification • Review Active',
         modalRefLabel: 'Reference Number:',
@@ -2313,15 +2604,26 @@
         modalCloseBtn: 'Dismiss / Return to Page',
         pendingBannerBadge: 'Pending Verification • Review Active',
         pendingBannerTitle: 'You Have a Payment Transfer Pending Verification',
-        pendingBannerDesc: 'We have received your payment transfer receipt. Our operations desk is currently verifying your transaction. Access will unlock automatically once approved without paying again.',
+        pendingBannerDesc: 'We have received your payment transfer receipt. Our operations desk is auditing your transaction. Access activates automatically upon ledger confirmation without duplicate submission.',
         pendingBannerWa: 'Fast-Track on WhatsApp',
         tabInstapay: 'InstaPay (إنستاباي)',
+        tabVodafone: 'Vodafone Cash (فودافون كاش)',
         tabCard: 'Debit / Card (بطاقة)',
         badgeInsta: 'Active 24/7',
+        badgeVoda: 'Active',
         badgeCard: 'Soon • قريباً',
         cardSoonTitle: 'Automated Card Processing Coming Soon',
-        cardSoonDesc: 'Direct debit / credit card payment gateway via Visa or Mastercard is undergoing final regulatory clearance. Please use instant InstaPay for immediate 24/7 account activation with 0% transaction fees.',
-        btnSwitchInstapay: 'Use Instant InstaPay (Active 24/7)'
+        cardSoonDesc: 'Direct debit / credit card payment gateway via Visa or Mastercard is undergoing final regulatory clearance. Please use instant InstaPay or Vodafone Cash for immediate account activation with 0% transaction fees.',
+        btnSwitchInstapay: 'Use Instant InstaPay (Active 24/7)',
+        dur1m: '1 Month (30 Days)',
+        dur3m: '3 Months (Quarterly)',
+        dur6m: '6 Months (Semi-Annual)',
+        dur1y: '1 Year (Annual)',
+        lblVodaRecip: 'Beneficiary:',
+        lblVodaNetwork: 'Network:',
+        step1TextVoda: 'Open the Ana Vodafone app or your Vodafone Cash mobile wallet.',
+        step2TextVoda: 'Transfer the selected plan amount to Vodafone Cash wallet <b>01096240521</b> (Ahmed Hussein Elgazzar).',
+        step3TextVoda: 'Take a screenshot of the successful transfer SMS confirmation message and attach it below.'
       },
       ar: {
         closeBtn: 'إغلاق',
@@ -2333,10 +2635,10 @@
         accountBtn: 'إعدادات الحساب',
         signoutBtn: 'تسجيل الخروج',
         heroTitle: 'تأكيد ودفع اشتراك منصة سابق',
-        heroSub: 'اختر باقة التداول الكمي المناسبة، وقم بالتحويل عبر إنستاباي، ثم أرفق إشعار التحويل لتفعيل حسابك فوراً.',
+        heroSub: 'اختر باقة التداول الكمي المناسبة، وقم بالتحويل عبر إنستاباي أو فودافون كاش، ثم أرفق إشعار التحويل لتفعيل حسابك فوراً.',
         step1: 'الخطوة 1: اختيار أو تأكيد الباقة',
         bannerChosenPrefix: 'الباقة المحددة:',
-        step2: 'الخطوة 2: بيانات التحويل البنكي المعتمدة',
+        step2: 'الخطوة 2: بيانات التحويل المعتمدة (إنستاباي / فودافون كاش)',
         step3: 'الخطوة 3: التحقق وتفعيل الحساب فوراً',
         directLink: 'فتح تطبيق إنستاباي مباشرة للتحويل',
         phoneLabel: 'رقم هاتف إنستاباي المعتمد',
@@ -2373,12 +2675,23 @@
         pendingBannerDesc: 'تم استلام إشعار وإيصال تحويلك بنجاح وجاري التحقق من العملية الآن. سيتم فتح وصولك لمنصة سـابـق تلقائياً فور الاعتماد دون الحاجة لإعادة الدفع.',
         pendingBannerWa: 'تسريع التفعيل عبر واتساب',
         tabInstapay: 'إنستاباي (InstaPay)',
+        tabVodafone: 'فودافون كاش (Vodafone)',
         tabCard: 'بطاقة بنكية (Debit Card)',
         badgeInsta: 'مفعل 24/7',
+        badgeVoda: 'جديد • نشط',
         badgeCard: 'قريباً • Soon',
         cardSoonTitle: 'الدفع بالبطاقات البنكية قريباً',
-        cardSoonDesc: 'بوابة الدفع الإلكتروني المباشر بالفيزا والماستركارد قيد التفعيل والاعتماد البنكي النهائي حالياً. يرجى استخدام إنستاباي للتفعيل الفوري بدون أي رسوم إضافية 24/7.',
-        btnSwitchInstapay: 'التحويل الفوري عبر إنستاباي (مفعل 24/7)'
+        cardSoonDesc: 'بوابة الدفع الإلكتروني المباشر بالفيزا والماستركارد قيد التفعيل والاعتماد البنكي النهائي حالياً. يرجى استخدام إنستاباي أو فودافون كاش للتفعيل الفوري بدون أي رسوم إضافية.',
+        btnSwitchInstapay: 'التحويل الفوري عبر إنستاباي (مفعل 24/7)',
+        dur1m: '1 شهر (30 يوم)',
+        dur3m: '3 أشهر (ربع سنوي)',
+        dur6m: '6 أشهر (نصف سنوي)',
+        dur1y: '1 سنة (سنوي كامل)',
+        lblVodaRecip: 'المستفيد:',
+        lblVodaNetwork: 'الشبكة:',
+        step1TextVoda: 'افتح تطبيق أنا فودافون أو محفظتك الإلكترونية فودافون كاش.',
+        step2TextVoda: 'حول قيمة الباقة المختارة إلى محفظة فودافون كاش رقم <b>01096240521</b> (أحمد حسين الجزار).',
+        step3TextVoda: 'التقط لقطة شاشة لرسالة SMS التأكيدية بنجاح التحويل وأرفقها بالأسفل.'
       }
     };
 
@@ -2430,13 +2743,28 @@
      * Plan Normalization Helper (Supports friendly aliases)
      */
     function normalizePlanId(id) {
-      if (!id) return 'quarterly_3m';
+      if (!id) return 'infinity_1y';
       const clean = String(id).trim().toLowerCase();
-      if (['quarterly_3m', 'quarterly', '3m', '3months', 'quarter', 'q3m'].includes(clean)) return 'quarterly_3m';
-      if (['yearly_1y', 'yearly', 'annual', 'annual_12m', '1y', '12m', '1year', 'year', 'y1y'].includes(clean)) return 'yearly_1y';
-      if (['semiannual_6m', 'semiannual', 'semi_annual', 'semi', '6m', '6months', 's6m'].includes(clean)) return 'semiannual_6m';
-      if (['monthly_1m', 'monthly', 'starter', '1m', '1month', 'month', 'm1m'].includes(clean)) return 'monthly_1m';
-      return TIERS_DATA[clean] ? clean : 'quarterly_3m';
+      if (clean === 'current_egx' || clean === 'egx') return 'radar_1m';
+      if (clean === 'all_markets_899' || clean === 'all_markets' || clean === 'all') return 'infinity_1m';
+      if (clean === 'quarterly_3m' || clean === 'quarterly') return 'infinity_3m';
+      if (clean === 'semiannual_6m' || clean === 'semiannual') return 'infinity_6m';
+      if (clean === 'yearly_1y' || clean === 'yearly' || clean === 'annual') return 'infinity_1y';
+      return TIERS_DATA[clean] ? clean : 'infinity_1y';
+    }
+
+    function selectDuration(dur) {
+      selectedDuration = dur;
+      ['1m', '3m', '6m', '1y'].forEach(d => {
+        const btn = document.getElementById(`durBtn_${d}`);
+        if (btn) btn.classList.toggle('active', d === dur);
+      });
+      selectPlan(`${selectedTrack}_${dur}`);
+    }
+
+    function selectTrack(track) {
+      selectedTrack = track;
+      selectPlan(`${track}_${selectedDuration}`);
     }
 
     /**
@@ -2446,15 +2774,26 @@
       tierId = normalizePlanId(tierId);
       selectedTier = tierId;
 
-      // Update pills and accessibility state
-      Object.keys(TIERS_DATA).forEach(id => {
-        const pill = document.getElementById(`pill_${id}`);
-        const isActive = (id === tierId);
-        if (pill) {
-          pill.classList.toggle('active', isActive);
-          pill.setAttribute('aria-checked', isActive ? 'true' : 'false');
-        }
+      const t = TIERS_DATA[tierId] || TIERS_DATA.infinity_1y;
+      selectedTrack = t.track;
+      selectedDuration = t.durationKey;
+
+      // Update pills
+      ['1m', '3m', '6m', '1y'].forEach(d => {
+        const btn = document.getElementById(`durBtn_${d}`);
+        if (btn) btn.classList.toggle('active', d === selectedDuration);
       });
+
+      const pillRadar = document.getElementById('pill_radar');
+      const pillInf = document.getElementById('pill_infinity');
+      if (pillRadar) {
+        pillRadar.classList.toggle('active', selectedTrack === 'radar');
+        pillRadar.setAttribute('aria-checked', selectedTrack === 'radar' ? 'true' : 'false');
+      }
+      if (pillInf) {
+        pillInf.classList.toggle('active', selectedTrack === 'infinity');
+        pillInf.setAttribute('aria-checked', selectedTrack === 'infinity' ? 'true' : 'false');
+      }
 
       // Update URL query string smoothly without reload
       try {
@@ -2474,8 +2813,45 @@
      */
     function updateOrderSummary() {
       const isAr = currentLanguage === 'ar';
-      const tier = TIERS_DATA[selectedTier] || TIERS_DATA.quarterly_3m;
+      const tier = TIERS_DATA[selectedTier] || TIERS_DATA.infinity_1y;
 
+      // Update Card 1: Radar
+      const curRadar = TIERS_DATA[`radar_${selectedDuration}`];
+      if (curRadar) {
+        const pR = document.getElementById('price_radar_disp');
+        if (pR) pR.innerText = curRadar.finalPrice.toLocaleString();
+        const oR = document.getElementById('orig_radar_disp');
+        if (oR) {
+          oR.innerText = curRadar.origPrice.toLocaleString();
+          oR.style.display = curRadar.origPrice > curRadar.finalPrice ? 'inline' : 'none';
+        }
+        const tR = document.getElementById('tag_radar');
+        if (tR) tR.innerText = isAr ? curRadar.badgeAr : curRadar.badge;
+        const cR = document.getElementById('cur_radar');
+        if (cR) cR.innerText = isAr ? curRadar.curTextAr : curRadar.curText;
+        const hR = document.getElementById('hint_radar');
+        if (hR) hR.innerText = isAr ? curRadar.hintAr : curRadar.hint;
+      }
+
+      // Update Card 2: Infinity
+      const curInf = TIERS_DATA[`infinity_${selectedDuration}`];
+      if (curInf) {
+        const pI = document.getElementById('price_infinity_disp');
+        if (pI) pI.innerText = curInf.finalPrice.toLocaleString();
+        const oI = document.getElementById('orig_infinity_disp');
+        if (oI) {
+          oI.innerText = curInf.origPrice.toLocaleString();
+          oI.style.display = curInf.origPrice > curInf.finalPrice ? 'inline' : 'none';
+        }
+        const tI = document.getElementById('tag_infinity');
+        if (tI) tI.innerText = isAr ? curInf.badgeAr : curInf.badge;
+        const cI = document.getElementById('cur_infinity');
+        if (cI) cI.innerText = isAr ? curInf.curTextAr : curInf.curText;
+        const hI = document.getElementById('hint_infinity');
+        if (hI) hI.innerText = isAr ? curInf.hintAr : curInf.hint;
+      }
+
+      // Sidebar Details
       const nameEl = document.getElementById('sidebarPlanName');
       if (nameEl) nameEl.innerText = isAr ? tier.nameAr : tier.name;
 
@@ -2547,6 +2923,13 @@
           : `Transfer exactly <b style="color:var(--accent); font-family:'JetBrains Mono';">${total.toLocaleString()} EGP</b> for <b>${tier.name}</b> to phone <b>01100093333</b> (Ahmed Hussein Elgazzar).`;
       }
 
+      const step2TextVoda = document.getElementById('step2TextVoda');
+      if (step2TextVoda) {
+        step2TextVoda.innerHTML = isAr
+          ? `قم بتحويل مبلغ <b style="color:#f87171; font-family:'JetBrains Mono';">${total.toLocaleString()} ج.م</b> لباقة <b>${tier.nameAr}</b> إلى محفظة فودافون كاش <b>01096240521</b> (أحمد حسين الجزار).`
+          : `Transfer exactly <b style="color:#f87171; font-family:'JetBrains Mono';">${total.toLocaleString()} EGP</b> for <b>${tier.name}</b> to Vodafone Cash wallet <b>01096240521</b> (Ahmed Hussein Elgazzar).`;
+      }
+
       // Update Direct InstaPay Link text
       const directLinkEl = document.getElementById('txtDirectLink');
       if (directLinkEl) {
@@ -2569,13 +2952,25 @@
      */
     function switchMethod(method) {
       if (method === 'card') {
-        showToast(currentLanguage === 'ar' ? 'الدفع بالبطاقة البنكية قريباً. يرجى استخدام إنستاباي للدفع الفوري.' : 'Debit Card payment is coming soon. Please use InstaPay for instant access.', 'warning');
+        showToast(currentLanguage === 'ar' ? 'الدفع بالبطاقة البنكية قريباً. يرجى استخدام إنستاباي أو فودافون كاش للدفع الفوري.' : 'Debit Card payment is coming soon. Please use InstaPay or Vodafone Cash for instant access.', 'warning');
         return;
       }
+      selectedPaymentMethod = method;
+      try {
+        if (window.SabeqTracker) {
+          window.SabeqTracker.addPaymentInfo({
+            method: method,
+            planTier: selectedTier,
+            value: TIERS_DATA[selectedTier]?.finalPrice || 400,
+            currency: 'EGP'
+          });
+        }
+      } catch (_) {}
+
       document.querySelectorAll('.method-tab').forEach(t => t.classList.remove('active'));
       document.querySelectorAll('.method-content').forEach(c => c.classList.remove('active'));
 
-      const targetTab = Array.from(document.querySelectorAll('.method-tab')).find(t => t.getAttribute('onclick')?.includes(method));
+      const targetTab = document.getElementById(method === 'vodafone_cash' ? 'tabVodafoneBtn' : 'tabInstapayBtn');
       if (targetTab) targetTab.classList.add('active');
 
       const targetContent = document.getElementById(`methodContent_${method}`);
@@ -2901,6 +3296,11 @@
 
       const phone = document.getElementById('senderPhone').value.trim();
       const ref = document.getElementById('refNumber').value.trim();
+      const cleanP = phone.replace(/[^0-9]/g, '');
+      if (!cleanP || cleanP.length < 10) {
+        showToast(isAr ? 'يرجى إدخال رقم هاتف صحيح مسجل على واتساب (مثال: 01043031932) لاستلام إشعار التأكيد.' : 'Please enter a valid WhatsApp phone number (e.g. 01043031932) to receive confirmation.', 'warning');
+        return;
+      }
       const btn = document.getElementById('btnSubmitPayment');
 
       btn.disabled = true;
@@ -2918,12 +3318,26 @@
             senderPhone: phone,
             receiptImage: base64Receipt,
             planTier: selectedTier,
+            method: selectedPaymentMethod,
             promoCode: appliedDiscount?.code || null
           })
         });
 
         const d = await res.json();
         if (!d.ok) throw new Error(d.error || 'Submission failed');
+
+        // Dispatch Universal Marketing Purchase Event (Meta, Google Ads, TikTok)
+        try {
+          if (window.SabeqTracker) {
+            window.SabeqTracker.purchase({
+              planName: TIERS_DATA[selectedTier]?.name || 'Sabeq Subscription',
+              planTier: selectedTier,
+              value: TIERS_DATA[selectedTier]?.finalPrice || 400,
+              currency: 'EGP',
+              referenceNumber: d.referenceNumber || ref
+            });
+          }
+        } catch (_) {}
 
         // Show Enhanced Pending Verification Modal with transaction details
         showPendingPaymentModal({
@@ -3023,10 +3437,14 @@
 
       const tabInstaEl = document.getElementById('tabInstapay');
       if (tabInstaEl) tabInstaEl.innerText = t.tabInstapay;
+      const tabVodaEl = document.getElementById('tabVodafone');
+      if (tabVodaEl) tabVodaEl.innerText = t.tabVodafone;
       const tabCardEl = document.getElementById('tabCard');
       if (tabCardEl) tabCardEl.innerText = t.tabCard;
       const badgeInstaEl = document.getElementById('badgeInstaActive');
       if (badgeInstaEl) badgeInstaEl.innerText = t.badgeInsta;
+      const badgeVodaEl = document.getElementById('badgeVodaActive');
+      if (badgeVodaEl) badgeVodaEl.innerText = t.badgeVoda;
       const badgeCardEl = document.getElementById('badgeCardSoon');
       if (badgeCardEl) badgeCardEl.innerText = t.badgeCard;
       const cardSoonTitleEl = document.getElementById('cardSoonTitle');
@@ -3035,6 +3453,28 @@
       if (cardSoonDescEl) cardSoonDescEl.innerText = t.cardSoonDesc;
       const btnSwitchInstaEl = document.getElementById('btnSwitchInstapay');
       if (btnSwitchInstaEl) btnSwitchInstaEl.innerText = t.btnSwitchInstapay;
+
+      // Duration selector button labels
+      const d1 = document.getElementById('txtPayDur1m');
+      if (d1) d1.innerText = t.dur1m;
+      const d3 = document.getElementById('txtPayDur3m');
+      if (d3) d3.innerText = t.dur3m;
+      const d6 = document.getElementById('txtPayDur6m');
+      if (d6) d6.innerText = t.dur6m;
+      const dy = document.getElementById('txtPayDur1y');
+      if (dy) dy.innerText = t.dur1y;
+
+      // Vodafone Cash details
+      const lblVRec = document.getElementById('lblVodaRecip');
+      if (lblVRec) lblVRec.innerText = t.lblVodaRecip;
+      const lblVNet = document.getElementById('lblVodaNetwork');
+      if (lblVNet) lblVNet.innerText = t.lblVodaNetwork;
+      const s1Voda = document.getElementById('step1TextVoda');
+      if (s1Voda) s1Voda.innerHTML = t.step1TextVoda;
+      const s2Voda = document.getElementById('step2TextVoda');
+      if (s2Voda) s2Voda.innerHTML = t.step2TextVoda;
+      const s3Voda = document.getElementById('step3TextVoda');
+      if (s3Voda) s3Voda.innerHTML = t.step3TextVoda;
 
       // Translate all plan pills in the grid
       Object.keys(TIERS_DATA).forEach(id => {

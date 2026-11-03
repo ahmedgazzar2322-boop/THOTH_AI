@@ -1,0 +1,2216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7BLJY0M8QF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-7BLJY0M8QF');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0B0E10">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  
+  <title>Quantitative Trading Academy &amp; Technical Encyclopedia • Sabeq // سابق</title>
+  <meta name="description" content="Master stock technical analysis for the Egyptian Exchange (EGX). 66 candlestick formations with reliability ratings, 50 indicators (Dynamic VWAP, RSI, Camarilla), and the 7 institutional trading pillars.">
+  <meta name="keywords" content="EGX trading academy, stock technical analysis, candlestick patterns, technical indicators, dynamic VWAP, Camarilla pivots, Egyptian stock tutorial, Sabeq academy">
+  <link rel="canonical" href="https://sabeq.org/academy">
+  
+  <!-- Hreflang Localization -->
+  <link rel="alternate" hreflang="en" href="https://sabeq.org/academy">
+  <link rel="alternate" hreflang="ar" href="https://sabeq.org/ar">
+  <link rel="alternate" hreflang="x-default" href="https://sabeq.org/academy">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://sabeq.org/academy">
+  <meta property="og:site_name" content="Sabeq // سابق">
+  <meta property="og:title" content="Quantitative Trading Academy &amp; Technical Encyclopedia • Sabeq">
+  <meta property="og:description" content="Comprehensive technical analysis repository: 66 candlestick patterns, 50 indicators, and 7 institutional trading laws for EGX equities.">
+  <meta property="og:image" content="https://sabeq.org/sabeq_desktop_screen.png">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://sabeq.org/academy">
+  <meta name="twitter:title" content="Quantitative Trading Academy &amp; Technical Encyclopedia • Sabeq">
+  <meta name="twitter:description" content="Comprehensive technical analysis repository: 66 candlestick patterns, 50 indicators, and 7 institutional trading laws for EGX equities.">
+  <meta name="twitter:image" content="https://sabeq.org/sabeq_desktop_screen.png">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://sabeq.org/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Quant Academy",
+            "item": "https://sabeq.org/academy"
+          }
+        ]
+      },
+      {
+        "@type": "Course",
+        "name": "Institutional Quantitative Trading & Technical Analysis for EGX Equities",
+        "description": "Comprehensive curriculum covering candlestick recognition, indicator confluence, friction defense, and institutional execution on the Egyptian Exchange.",
+        "provider": {
+          "@type": "Organization",
+          "name": "Sabeq",
+          "url": "https://sabeq.org"
+        }
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://sabeq.org/academy#article",
+        "headline": "Quantitative Technical Analysis Encyclopedia: 66 Candlesticks, 50 Indicators & 7 Institutional Trading Laws",
+        "author": {
+          "@type": "Organization",
+          "name": "Sabeq Quantitative Research Team"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Sabeq",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://sabeq.org/icons/sabeq_logo.svg"
+          }
+        },
+        "description": "Comprehensive reference catalog of financial market microstructure, candlestick patterns, mathematical oscillators, and risk management."
+      }
+    ]
+  }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Cairo:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <link rel="icon" type="image/svg+xml" href="/icons/sabeq_logo.svg">
+  <link rel="alternate icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="manifest" href="/manifest.json">
+
+  <style>
+    :root {
+      --bg: #0B0E10;
+      --surface: #141A1D;
+      --surface-card: #161D20;
+      --surface-hover: #1C2428;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-chartreuse: rgba(182, 227, 108, 0.35);
+      --accent: #B6E36C;
+      --accent-light: #C8F26A;
+      --profit: #10B981;
+      --loss: #EF4444;
+      --gold: #F59E0B;
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; -webkit-font-smoothing: antialiased; }
+    body { background-color: var(--bg); color: var(--text-primary); min-height: 100vh; display: flex; flex-direction: column; line-height: 1.6; }
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+    .nav-bar { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px 24px; margin-top: 16px; background: rgba(20, 26, 29, 0.75); border: 1px solid var(--border); border-radius: var(--radius-lg); backdrop-filter: blur(16px); position: sticky; top: 16px; z-index: 100; }
+    .brand-lockup { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+    .brand-icon-box { width: 38px; height: 38px; border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #0D1113; border: 1px solid rgba(255, 255, 255, 0.12); flex-shrink: 0; }
+    .brand-icon-box img { width: 100%; height: 100%; object-fit: cover; }
+    .brand-name { font-size: 20px; font-weight: 800; letter-spacing: -0.04em; color: var(--text-primary); display: flex; align-items: baseline; gap: 6px; }
+    .brand-arabic { font-family: 'Cairo', sans-serif; font-size: 15px; font-weight: 700; color: var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 20px; }
+    @media (max-width: 880px) { .nav-links { display: none; } }
+    .nav-link { color: var(--text-secondary); text-decoration: none; font-size: 14px; font-weight: 600; }
+    .nav-link:hover { color: var(--accent); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 18px; border-radius: var(--radius-sm); font-size: 13.5px; font-weight: 700; text-decoration: none; cursor: pointer; border: none; }
+    .btn-accent { background: var(--accent); color: #0D1113; }
+    .btn-ghost { background: rgba(255, 255, 255, 0.05); color: var(--text-primary); border: 1px solid var(--border); }
+
+    .breadcrumb-nav { margin-top: 24px; font-size: 13px; color: var(--text-muted); display: flex; align-items: center; gap: 8px; }
+    .breadcrumb-nav a { color: var(--text-secondary); text-decoration: none; }
+    .breadcrumb-nav a:hover { color: var(--accent); }
+
+    /* Academy Hero */
+    .page-hero { padding: 40px 0 30px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 999px; background: rgba(182, 227, 108, 0.08); border: 1px solid rgba(182, 227, 108, 0.25); font-size: 12.5px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
+    .page-headline { font-size: clamp(28px, 4.5vw, 48px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.2; max-width: 920px; }
+    .page-tagline { font-size: 16.5px; color: var(--text-secondary); max-width: 740px; }
+
+    /* Filter Nav Tabs */
+    .nav-tab-strip { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 36px; }
+    .tab-pill { padding: 10px 20px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--text-secondary); font-size: 13.5px; font-weight: 700; cursor: pointer; text-decoration: none; transition: all 0.2s ease; }
+    .tab-pill.active, .tab-pill:hover { background: var(--accent); color: #000; border-color: var(--accent); }
+
+    /* Grid Layouts */
+    .catalog-section { margin-bottom: 50px; }
+    .catalog-title { font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+    .catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+
+    .pattern-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 22px; display: flex; flex-direction: column; gap: 12px; transition: all 0.2s ease; }
+    .pattern-card:hover { border-color: rgba(182, 227, 108, 0.4); transform: translateY(-2px); }
+    .p-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .p-name { font-size: 16px; font-weight: 800; color: #fff; }
+    .p-badge { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .p-desc { font-size: 13.5px; color: var(--text-secondary); line-height: 1.6; flex: 1; }
+    .p-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 10px; font-size: 12px; color: var(--text-muted); }
+    .p-stat strong { color: #fff; font-family: 'JetBrains Mono', monospace; }
+    .p-stat code { font-family: 'JetBrains Mono', monospace; color: var(--accent); }
+
+    /* 7 Pillars Section */
+    .pillars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 20px; }
+    .pillar-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; position: relative; overflow: hidden; }
+    .pillar-box:hover { border-color: var(--border-chartreuse); }
+    .pillar-num { font-size: 12px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+    .pillar-title { font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 6px; }
+    .pillar-metric { font-size: 13px; font-weight: 700; color: var(--profit); display: flex; align-items: center; gap: 6px; }
+
+    /* CTA Card */
+    .cta-card { background: linear-gradient(135deg, #141A1D 0%, #172125 100%); border: 1px solid var(--border-chartreuse); border-radius: var(--radius-xl); padding: 46px 28px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px; margin: 40px 0; }
+
+    .footer { border-top: 1px solid var(--border); padding: 40px 0; margin-top: 40px; text-align: center; color: var(--text-muted); font-size: 12.5px; }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; margin-bottom: 12px; }
+    .footer-links a { color: var(--text-secondary); text-decoration: none; }
+    .footer-links a:hover { color: var(--accent); }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <header class="nav-bar">
+      <a href="/" class="brand-lockup">
+        <div class="brand-icon-box">
+          <img src="/icons/sabeq_logo.svg" alt="Sabeq" width="38" height="38">
+        </div>
+        <div class="brand-name">sabeq <span class="brand-arabic">سابق</span></div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/indices" class="nav-link">Indices Radar</a>
+        <a href="/stocks" class="nav-link">Stocks Directory</a>
+        <a href="/academy" class="nav-link" style="color:var(--accent);">Academy</a>
+        <a href="/pricing" class="nav-link">Pricing</a>
+        <a href="/about" class="nav-link">About</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="/ar" class="btn btn-ghost" style="padding:8px 12px; font-size:12.5px; border-radius:999px; gap:6px;"><i class="fa-solid fa-globe" style="color:var(--accent);"></i> <span>عربي</span></a>
+        <a href="/login" class="btn btn-ghost">Sign In</a>
+        <a href="/login?redirect=/terminal" class="btn btn-accent">
+          <span>Open Terminal</span>
+          <i class="fa-solid fa-arrow-right" style="font-size:11px;"></i>
+        </a>
+      </div>
+    </header>
+
+    <main id="main-content">
+
+      <div class="breadcrumb-nav">
+        <a href="/"><i class="fa-solid fa-home"></i> Home</a>
+        <span>/</span>
+        <span style="color:var(--text-primary); font-weight:700;">Quant Academy &amp; Technical Encyclopedia</span>
+      </div>
+
+      <section class="page-hero">
+        <div class="hero-badge">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <span>INSTITUTIONAL QUANT ACADEMY &amp; MASTER CATALOG</span>
+        </div>
+        <h1 class="page-headline">Technical Analysis Encyclopedia &amp; Candlestick Catalog</h1>
+        <p class="page-tagline">
+          Master the exact mathematical models, candlestick formations, and institutional execution rules engineered specifically for Egyptian Exchange liquidity and friction dynamics.
+        </p>
+
+        <div class="nav-tab-strip">
+          <a href="#candlesticks" class="tab-pill active">66 Candlestick Formations</a>
+          <a href="#structural" class="tab-pill">14 Chart Patterns</a>
+          <a href="#indicators" class="tab-pill">50 Technical Indicators</a>
+          <a href="#checklist" class="tab-pill">7 Institutional Laws</a>
+        </div>
+      </section>
+
+      <!-- 7 Institutional Laws Section -->
+      <section class="catalog-section" id="checklist">
+        <h2 class="catalog-title">
+          <i class="fa-solid fa-scale-balanced" style="color:var(--accent);"></i>
+          <span>The 7-Pillar Institutional Checklist for EGX Equities</span>
+        </h2>
+        <div class="pillars-grid">
+          
+    <div class="pillar-box">
+      <div class="pillar-num">Pillar 01</div>
+      <div class="pillar-title">TIMEFRAME ALIGNMENT & MULTI-TIMEFRAME ANALYSIS</div>
+      <ul style="list-style:none; padding:0; margin-top:12px;">
+        
+    <li style="display:flex; align-items:flex-start; gap:8px; margin-bottom:6px; font-size:13.5px; color:var(--text-secondary);">
+      <i class="fa-solid fa-check" style="color:var(--accent); margin-top:4px;"></i>
+      <span>Higher Timeframe (HTF): Weekly/Daily context (Determines primary trend)</span>
+    </li>
+  
+    <li style="display:flex; align-items:flex-start; gap:8px; margin-bottom:6px; font-size:13.5px; color:var(--text-secondary);">
+      <i class="fa-solid fa-check" style="color:var(--accent); margin-top:4px;"></i>
+      <span>Execution Timeframe: 4H/1H/15M (Finds entry setup)</span>
+    </li>
+  
+    <li style="display:flex; align-items:flex-start; gap:8px; margin-bottom:6px; font-size:13.5px; color:var(--text-secondary);">
+      <i class="fa-solid fa-check" style="color:var(--accent); margin-top:4px;"></i>
+      <span>Lower Timeframe (LTF): 5M/1M (Fine-tunes entry trigger)</span>
+    </li>
+  
+      </ul>
+    </div>
+  
+
+    <div class="pillar-box">
+      <div class="pillar-num">Pillar 02</div>
+      <div class="pillar-title">MARKET STRUCTURE & TREND</div>
+      <ul style="list-style:none; padding:0; margin-top:12px;">
+        
+    <li style="display:flex; align-items:flex-start; gap:8px; margin-bottom:6px; font-size:13.5px; color:var(--text-secondary);">
+      <i class="fa-solid fa-check" style="color:var(--accent); margin-top:4px;"></i>
+      <span>Dow Theory Structure: Higher Highs/Higher Lows (Uptrend) vs. Lower Highs/Lower Lows (Downtrend)</span>
+    </li>
+  
+    <li style="display:flex; align-items:flex-start; gap:8px; margin-bottom:6px; font-size:13.5px; color:var(--text-secondary);">
+      <i class="fa-solid fa-check" style="color:var(--accent); margin-top:4px;"></i>
+      <span>Market Structure Break (MSB) / Change of Character (ChoCh)</span>
+    </li>
+  
+    <li style="display:flex; align-items:flex-start; gap:8px; margin-bottom:6px; font-size:13.5px; color:var(--text-secondary);">
+      <i class="fa-solid fa-check" style="color:var(--accent); margin-top:4px;"></i>
+      <span>Break of Structure (BOS)</span>
+    </li>
+  
+    <li style="display:flex; align-items:flex-start; gap:8px; margin-bottom:6px; font-size:13.5px; color:var(--text-secondary);">
+      <i class="fa-solid fa-check" style="color:var(--accent); margin-top:4px;"></i>
+      <span>Phase: Accumulation, Markup, Distribution, or Markdown (Wyckoff Phases)</span>
+    </li>
+  
+      </ul>
+    </div>
+  
+
+    <div class="pillar-box">
+      <div class="pillar-num">Pillar 03</div>
+      <div class="pillar-title">KEY LEVELS (SUPPORT & RESISTANCE)</div>
+      <ul style="list-style:none; padding:0; margin-top:12px;">
+        
+    <li style="display:flex; align-items:flex-start; gap:8px; margin-bottom:6px; font-size:13.5px; color:var(--text-secondary);">
+      <i class="fa-solid fa-check" style="color:var(--accent); margin-top:4px;"></i>
+      <span>Horizontal Support / Resistance zones</span>
+    </li>
+  
+    <li style="display:flex; align-items:flex-start; gap:8px; margin-bottom:6px; font-size:13.5px; color:var(--text-secondary);">
+      <i class="fa-solid fa-check" style="color:var(--accent); margin-top:4px;"></i>
+      <span>Key psychological round numbers (e.g., 50, 100, 500 EGP)</span>
+    </li>
+  
+    <li style="display:flex; align-items:flex-start; gap:8px; margin-bottom:6px; font-size:13.5px; color:var(--text-secondary);">
+      <i class="fa-solid fa-check" style="color:var(--accent); margin-top:4px;"></i>
+      <span>Dynamic Support/Resistance (Moving Averages, Trendlines)</span>
+    </li>
+  
+    <li style="display:flex; align-items:flex-start; gap:8px; margin-bottom:6px; font-size:13.5px; color:var(--text-secondary);">
+      <i class="fa-solid fa-check" style="color:var(--accent); margin-top:4px;"></i>
+      <span>Liquidity Pools (Equal Highs / Equal Lows / Stop Runs)</span>
+    </li>
+  
+    <li style="display:flex; align-items:flex-start; gap:8px; margin-bottom:6px; font-size:13.5px; color:var(--text-secondary);">
+      <i class="fa-solid fa-check" style="color:var(--accent); margin-top:4px;"></i>
+      <span>Unfilled Gaps (Fair Value Gaps / Session Gaps)</span>
+    </li>
+  
+      </ul>
+    </div>
+  
+
+    <div class="pillar-box">
+      <div class="pillar-num">Pillar 04</div>
+      <div class="pillar-title">CANDLESTICK & CHART PATTERNS</div>
+      <ul style="list-style:none; padding:0; margin-top:12px;">
+        
+    <li style="display:flex; align-items:flex-start; gap:8px; margin-bottom:6px; font-size:13.5px; color:var(--text-secondary);">
+      <i class="fa-solid fa-check" style="color:var(--accent); margin-top:4px;"></i>
+      <span>Reversal / Continuation candlestick triggers on current timeframe</span>
+    </li>
+  
+    <li style="display:flex; align-items:flex-start; gap:8px; margin-bottom:6px; font-size:13.5px; color:var(--text-secondary);">
+      <i class="fa-solid fa-check" style="color:var(--accent); margin-top:4px;"></i>
+      <span>Structural pattern completion (Head & Shoulders, Wedges, Triangles, Double Bottom)</span>
+    </li>
+  
+    <li style="display:flex; align-items:flex-start; gap:8px; margin-bottom:6px; font-size:13.5px; color:var(--text-secondary);">
+      <i class="fa-solid fa-check" style="color:var(--accent); margin-top:4px;"></i>
+      <span>Confirmation candle close (Waiting for candle to close before signal validation)</span>
+    </li>
+  
+    <li style="display:flex; align-items:flex-start; gap:8px; margin-bottom:6px; font-size:13.5px; color:var(--text-secondary);">
+      <i class="fa-solid fa-check" style="color:var(--accent); margin-top:4px;"></i>
+      <span>Shadow/Wick Rejections at major key structural levels</span>
+    </li>
+  
+      </ul>
+    </div>
+  
+
+    <div class="pillar-box">
+      <div class="pillar-num">Pillar 05</div>
+      <div class="pillar-title">INDICATOR CONFLUENCE</div>
+      <ul style="list-style:none; padding:0; margin-top:12px;">
+        
+    <li style="display:flex; align-items:flex-start; gap:8px; margin-bottom:6px; font-size:13.5px; color:var(--text-secondary);">
+      <i class="fa-solid fa-check" style="color:var(--accent); margin-top:4px;"></i>
+      <span>Trend Indicator alignment (e.g., Price above 50 & 200 EMA)</span>
+    </li>
+  
+    <li style="display:flex; align-items:flex-start; gap:8px; margin-bottom:6px; font-size:13.5px; color:var(--text-secondary);">
+      <i class="fa-solid fa-check" style="color:var(--accent); margin-top:4px;"></i>
+      <span>Momentum Divergence (Bullish/Bearish Divergence on RSI/MACD)</span>
+    </li>
+  
+    <li style="display:flex; align-items:flex-start; gap:8px; margin-bottom:6px; font-size:13.5px; color:var(--text-secondary);">
+      <i class="fa-solid fa-check" style="color:var(--accent); margin-top:4px;"></i>
+      <span>Overbought / Oversold conditions on Multi-Oscillator matrix</span>
+    </li>
+  
+    <li style="display:flex; align-items:flex-start; gap:8px; margin-bottom:6px; font-size:13.5px; color:var(--text-secondary);">
+      <i class="fa-solid fa-check" style="color:var(--accent); margin-top:4px;"></i>
+      <span>Volatility Squeeze detection (Bollinger Band Compression / Keltner Squeeze)</span>
+    </li>
+  
+      </ul>
+    </div>
+  
+
+    <div class="pillar-box">
+      <div class="pillar-num">Pillar 06</div>
+      <div class="pillar-title">VOLUME & MARKET BREADTH</div>
+      <ul style="list-style:none; padding:0; margin-top:12px;">
+        
+    <li style="display:flex; align-items:flex-start; gap:8px; margin-bottom:6px; font-size:13.5px; color:var(--text-secondary);">
+      <i class="fa-solid fa-check" style="color:var(--accent); margin-top:4px;"></i>
+      <span>Volume confirmation on breakout (High volume confirms, low volume warns of fakeouts)</span>
+    </li>
+  
+    <li style="display:flex; align-items:flex-start; gap:8px; margin-bottom:6px; font-size:13.5px; color:var(--text-secondary);">
+      <i class="fa-solid fa-check" style="color:var(--accent); margin-top:4px;"></i>
+      <span>Point of Control (POC) / High Volume Nodes (HVN) from Volume Profile</span>
+    </li>
+  
+    <li style="display:flex; align-items:flex-start; gap:8px; margin-bottom:6px; font-size:13.5px; color:var(--text-secondary);">
+      <i class="fa-solid fa-check" style="color:var(--accent); margin-top:4px;"></i>
+      <span>Institutional presence (High relative volume spikes / R-Vol > 1.5)</span>
+    </li>
+  
+      </ul>
+    </div>
+  
+
+    <div class="pillar-box">
+      <div class="pillar-num">Pillar 07</div>
+      <div class="pillar-title">RISK & TRADE MANAGEMENT</div>
+      <ul style="list-style:none; padding:0; margin-top:12px;">
+        
+    <li style="display:flex; align-items:flex-start; gap:8px; margin-bottom:6px; font-size:13.5px; color:var(--text-secondary);">
+      <i class="fa-solid fa-check" style="color:var(--accent); margin-top:4px;"></i>
+      <span>Position Size calculation (Risk capped at 1-2% of account equity)</span>
+    </li>
+  
+    <li style="display:flex; align-items:flex-start; gap:8px; margin-bottom:6px; font-size:13.5px; color:var(--text-secondary);">
+      <i class="fa-solid fa-check" style="color:var(--accent); margin-top:4px;"></i>
+      <span>Invalid Level (Logical Technical Stop-Loss placement below swing pivot)</span>
+    </li>
+  
+    <li style="display:flex; align-items:flex-start; gap:8px; margin-bottom:6px; font-size:13.5px; color:var(--text-secondary);">
+      <i class="fa-solid fa-check" style="color:var(--accent); margin-top:4px;"></i>
+      <span>Target Levels (Take Profit at R1, R2, or measured pattern move)</span>
+    </li>
+  
+    <li style="display:flex; align-items:flex-start; gap:8px; margin-bottom:6px; font-size:13.5px; color:var(--text-secondary);">
+      <i class="fa-solid fa-check" style="color:var(--accent); margin-top:4px;"></i>
+      <span>Minimum Risk-to-Reward Ratio (Minimum 1:2 or 1:3 R:R setup)</span>
+    </li>
+  
+    <li style="display:flex; align-items:flex-start; gap:8px; margin-bottom:6px; font-size:13.5px; color:var(--text-secondary);">
+      <i class="fa-solid fa-check" style="color:var(--accent); margin-top:4px;"></i>
+      <span>Trailing Stop strategy definition (Chandelier / ATR / Parabolic SAR)</span>
+    </li>
+  
+      </ul>
+    </div>
+  
+        </div>
+      </section>
+
+      <!-- Candlestick Formations Section -->
+      <section class="catalog-section" id="candlesticks">
+        <h2 class="catalog-title">
+          <i class="fa-solid fa-chart-simple" style="color:var(--accent);"></i>
+          <span>66 Master Candlestick Formations &amp; Statistical Reliability</span>
+        </h2>
+        <div class="catalog-grid">
+          
+    <div class="pattern-card candle-item" data-sentiment="bullish">
+      <div class="p-top">
+        <span class="p-name">Bullish Breakaway</span>
+        <span class="p-badge" style="color:var(--profit); background:rgba(255,255,255,0.05);">Reversal (bullish)</span>
+      </div>
+      <p class="p-desc">A 5-candle reversal pattern where a strong down-move gaps down, consolidates, and breaks out upwards with a strong white/green candle.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>82%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>5</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bullish">
+      <div class="p-top">
+        <span class="p-name">Bullish Concealing Baby Swallow</span>
+        <span class="p-badge" style="color:var(--profit); background:rgba(255,255,255,0.05);">Reversal (bullish)</span>
+      </div>
+      <p class="p-desc">A 4-candle bullish reversal pattern consisting of consecutive marubozu candles and inverted hammers indicating seller exhaustion.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>90%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>4</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bullish">
+      <div class="p-top">
+        <span class="p-name">Bullish Doji Star</span>
+        <span class="p-badge" style="color:var(--profit); background:rgba(255,255,255,0.05);">Reversal (bullish)</span>
+      </div>
+      <p class="p-desc">A long bearish candle followed by a gapping doji, signaling uncertainty and an upcoming upward reversal.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>76%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>2</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bullish">
+      <div class="p-top">
+        <span class="p-name">Bullish Engulfing</span>
+        <span class="p-badge" style="color:var(--profit); background:rgba(255,255,255,0.05);">Reversal (bullish)</span>
+      </div>
+      <p class="p-desc">A large green/white candle whose body completely engulfs the preceding small red/black candle.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>84%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>2</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bullish">
+      <div class="p-top">
+        <span class="p-name">Bullish Hammer</span>
+        <span class="p-badge" style="color:var(--profit); background:rgba(255,255,255,0.05);">Reversal (bullish)</span>
+      </div>
+      <p class="p-desc">A single candle with a small body at the upper end and a long lower shadow (at least twice the length of the body), showing strong buying pressure off a support level.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>78%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>1</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bullish">
+      <div class="p-top">
+        <span class="p-name">Bullish Harami</span>
+        <span class="p-badge" style="color:var(--profit); background:rgba(255,255,255,0.05);">Reversal (bullish)</span>
+      </div>
+      <p class="p-desc">A long red candle followed by a smaller green candle contained within the body of the previous candle, indicating slowing downward momentum.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>72%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>2</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bullish">
+      <div class="p-top">
+        <span class="p-name">Bullish Harami Cross</span>
+        <span class="p-badge" style="color:var(--profit); background:rgba(255,255,255,0.05);">Reversal (bullish)</span>
+      </div>
+      <p class="p-desc">A long red candle followed by a Doji contained within its body, reflecting indecision at a potential bottom.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>75%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>2</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bullish">
+      <div class="p-top">
+        <span class="p-name">Bullish Homing Pigeon</span>
+        <span class="p-badge" style="color:var(--profit); background:rgba(255,255,255,0.05);">Reversal (bullish)</span>
+      </div>
+      <p class="p-desc">A two-candle pattern where a smaller red candle is completely engulfed by the body of a preceding larger red candle.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>74%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>2</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bullish">
+      <div class="p-top">
+        <span class="p-name">Bullish Inverted Hammer</span>
+        <span class="p-badge" style="color:var(--profit); background:rgba(255,255,255,0.05);">Reversal (bullish)</span>
+      </div>
+      <p class="p-desc">A single candle with a long upper shadow and small body at the lower end occurring after a downtrend, signaling potential buying interest.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>70%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>1</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bullish">
+      <div class="p-top">
+        <span class="p-name">Bullish Kicking</span>
+        <span class="p-badge" style="color:var(--profit); background:rgba(255,255,255,0.05);">Reversal (bullish)</span>
+      </div>
+      <p class="p-desc">A two-candle pattern starting with a bearish marubozu, followed by a gap up into a bullish marubozu.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>92%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>2</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bullish">
+      <div class="p-top">
+        <span class="p-name">Bullish Ladder Bottom</span>
+        <span class="p-badge" style="color:var(--profit); background:rgba(255,255,255,0.05);">Reversal (bullish)</span>
+      </div>
+      <p class="p-desc">A 5-candle reversal pattern in a downtrend showing weakening selling pressure, culminating in an inverted hammer and a strong upward gap/candle.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>86%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>5</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bullish">
+      <div class="p-top">
+        <span class="p-name">Bullish Mat Hold</span>
+        <span class="p-badge" style="color:var(--profit); background:rgba(255,255,255,0.05);">Continuation (bullish)</span>
+      </div>
+      <p class="p-desc">A strong bullish candle followed by three small resting lower candles, capped by another strong green candle resuming the uptrend.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>88%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>5</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bullish">
+      <div class="p-top">
+        <span class="p-name">Bullish Matching Low</span>
+        <span class="p-badge" style="color:var(--profit); background:rgba(255,255,255,0.05);">Reversal (bullish)</span>
+      </div>
+      <p class="p-desc">Two consecutive red candles closing at the exact same price level, creating strong support.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>70%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>2</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bullish">
+      <div class="p-top">
+        <span class="p-name">Bullish Meeting Lines</span>
+        <span class="p-badge" style="color:var(--profit); background:rgba(255,255,255,0.05);">Reversal (bullish)</span>
+      </div>
+      <p class="p-desc">A red candle followed by a green candle that opens lower but closes at the exact same price as the previous candle's close.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>73%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>2</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bullish">
+      <div class="p-top">
+        <span class="p-name">Bullish Morning Doji Star</span>
+        <span class="p-badge" style="color:var(--profit); background:rgba(255,255,255,0.05);">Reversal (bullish)</span>
+      </div>
+      <p class="p-desc">A three-candle pattern: a long red candle, a lower gapping Doji, and a strong green candle closing deep into the first candle's body.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>88%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>3</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bullish">
+      <div class="p-top">
+        <span class="p-name">Bullish Morning Star</span>
+        <span class="p-badge" style="color:var(--profit); background:rgba(255,255,255,0.05);">Reversal (bullish)</span>
+      </div>
+      <p class="p-desc">A three-candle pattern: long red candle, small gapping body (red or green), and a strong green candle confirming a bottom reversal.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>85%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>3</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bullish">
+      <div class="p-top">
+        <span class="p-name">Bullish Piercing Line</span>
+        <span class="p-badge" style="color:var(--profit); background:rgba(255,255,255,0.05);">Reversal (bullish)</span>
+      </div>
+      <p class="p-desc">A two-candle pattern: a long red candle followed by a green candle that opens below the low and closes above the 50% midpoint of the first candle.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>80%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>2</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bullish">
+      <div class="p-top">
+        <span class="p-name">Bullish Rising 3 Methods</span>
+        <span class="p-badge" style="color:var(--profit); background:rgba(255,255,255,0.05);">Continuation (bullish)</span>
+      </div>
+      <p class="p-desc">A continuous pattern with one long green candle, followed by three small red candles staying within its range, followed by another long green candle.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>84%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>5</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bullish">
+      <div class="p-top">
+        <span class="p-name">Bullish Separating Lines</span>
+        <span class="p-badge" style="color:var(--profit); background:rgba(255,255,255,0.05);">Continuation (bullish)</span>
+      </div>
+      <p class="p-desc">In an uptrend, a red candle is followed by a green candle that opens at the exact same price as the red candle's open and rallies higher.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>77%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>2</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bullish">
+      <div class="p-top">
+        <span class="p-name">Bullish Side-By-Side White Lines</span>
+        <span class="p-badge" style="color:var(--profit); background:rgba(255,255,255,0.05);">Continuation (bullish)</span>
+      </div>
+      <p class="p-desc">Two green candles of similar size opening at the same price level following an upward gap in an uptrend.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>75%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>3</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bullish">
+      <div class="p-top">
+        <span class="p-name">Bullish Stick Sandwich</span>
+        <span class="p-badge" style="color:var(--profit); background:rgba(255,255,255,0.05);">Reversal (bullish)</span>
+      </div>
+      <p class="p-desc">A green candle sandwiched between two red candles that share the same closing price level.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>76%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>3</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bullish">
+      <div class="p-top">
+        <span class="p-name">Bullish 3 Inside Up</span>
+        <span class="p-badge" style="color:var(--profit); background:rgba(255,255,255,0.05);">Reversal (bullish)</span>
+      </div>
+      <p class="p-desc">A three-candle confirmation pattern consisting of a Bullish Harami followed by a third green candle closing above the first candle's high.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>83%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>3</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bullish">
+      <div class="p-top">
+        <span class="p-name">Bullish 3 Outside Up</span>
+        <span class="p-badge" style="color:var(--profit); background:rgba(255,255,255,0.05);">Reversal (bullish)</span>
+      </div>
+      <p class="p-desc">A three-candle pattern consisting of a Bullish Engulfing candle followed by a third green candle that closes at a new high.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>85%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>3</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bullish">
+      <div class="p-top">
+        <span class="p-name">Bullish 3 Stars in the South</span>
+        <span class="p-badge" style="color:var(--profit); background:rgba(255,255,255,0.05);">Reversal (bullish)</span>
+      </div>
+      <p class="p-desc">Three consecutive red candles with progressively smaller bodies and higher lows, signaling seller exhaustion.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>80%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>3</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bullish">
+      <div class="p-top">
+        <span class="p-name">Bullish 3 White Soldiers</span>
+        <span class="p-badge" style="color:var(--profit); background:rgba(255,255,255,0.05);">Reversal (bullish)</span>
+      </div>
+      <p class="p-desc">Three consecutive long green candles with short wicks, each opening within the previous candle's body and closing near its high.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>88%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>3</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bullish">
+      <div class="p-top">
+        <span class="p-name">Bullish Tri-Star</span>
+        <span class="p-badge" style="color:var(--profit); background:rgba(255,255,255,0.05);">Reversal (bullish)</span>
+      </div>
+      <p class="p-desc">Three consecutive Doji candles where the middle Doji gaps below the outer two, showing extreme indecision turning into a reversal.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>82%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>3</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bullish">
+      <div class="p-top">
+        <span class="p-name">Bullish Unique 3 River Bottom</span>
+        <span class="p-badge" style="color:var(--profit); background:rgba(255,255,255,0.05);">Reversal (bullish)</span>
+      </div>
+      <p class="p-desc">A long red candle, followed by a lower hammer-like candle with a long lower shadow, capped by a small green candle.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>79%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>3</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bullish">
+      <div class="p-top">
+        <span class="p-name">Bullish Upside Gap 3 Methods</span>
+        <span class="p-badge" style="color:var(--profit); background:rgba(255,255,255,0.05);">Continuation (bullish)</span>
+      </div>
+      <p class="p-desc">A continuous pattern featuring two long green candles with a gap between them, followed by a red candle that fills the gap.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>78%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>3</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bullish">
+      <div class="p-top">
+        <span class="p-name">Bullish Upside Tasuki Gap</span>
+        <span class="p-badge" style="color:var(--profit); background:rgba(255,255,255,0.05);">Continuation (bullish)</span>
+      </div>
+      <p class="p-desc">An upward gap between two green candles, followed by a red candle that opens inside the second candle's body and closes inside the gap without fully filling it.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>77%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>3</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bullish">
+      <div class="p-top">
+        <span class="p-name">Bullish 3-Line Strike</span>
+        <span class="p-badge" style="color:var(--profit); background:rgba(255,255,255,0.05);">Reversal (bullish)</span>
+      </div>
+      <p class="p-desc">Three strong red candles in a downtrend followed by a fourth massive green candle that completely engulfs the open of the first candle.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>86%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>4</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bullish">
+      <div class="p-top">
+        <span class="p-name">Bullish Abandoned Baby</span>
+        <span class="p-badge" style="color:var(--profit); background:rgba(255,255,255,0.05);">Reversal (bullish)</span>
+      </div>
+      <p class="p-desc">A three-candle pattern featuring a red candle, an isolated Doji gapping below it, and a green candle gapping above the Doji.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>91%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>3</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bullish">
+      <div class="p-top">
+        <span class="p-name">Bullish Belt Hold</span>
+        <span class="p-badge" style="color:var(--profit); background:rgba(255,255,255,0.05);">Reversal (bullish)</span>
+      </div>
+      <p class="p-desc">A bullish marubozu candle that opens at its low (no lower wick) during a downtrend and rallies strongly.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>79%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>1</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bearish">
+      <div class="p-top">
+        <span class="p-name">Bearish 2 Crows</span>
+        <span class="p-badge" style="color:var(--loss); background:rgba(255,255,255,0.05);">Reversal (bearish)</span>
+      </div>
+      <p class="p-desc">A long green candle followed by two red candles where the second red candle engulfs the first small red candle.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>80%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>3</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bearish">
+      <div class="p-top">
+        <span class="p-name">Bearish 3-Line Strike</span>
+        <span class="p-badge" style="color:var(--loss); background:rgba(255,255,255,0.05);">Reversal (bearish)</span>
+      </div>
+      <p class="p-desc">Three long green candles followed by a single massive red candle that engulfs the range of all three previous candles.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>85%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>4</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bearish">
+      <div class="p-top">
+        <span class="p-name">Bearish Abandoned Baby</span>
+        <span class="p-badge" style="color:var(--loss); background:rgba(255,255,255,0.05);">Reversal (bearish)</span>
+      </div>
+      <p class="p-desc">A green candle followed by an isolated top Doji that gaps above it, followed by a green/red candle gapping down below the Doji.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>90%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>3</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bearish">
+      <div class="p-top">
+        <span class="p-name">Bearish Advance Block</span>
+        <span class="p-badge" style="color:var(--loss); background:rgba(255,255,255,0.05);">Reversal (bearish)</span>
+      </div>
+      <p class="p-desc">Three green candles in an uptrend with progressively smaller bodies and longer upper wicks, indicating weakening buying power.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>78%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>3</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bearish">
+      <div class="p-top">
+        <span class="p-name">Bearish Belt Hold</span>
+        <span class="p-badge" style="color:var(--loss); background:rgba(255,255,255,0.05);">Reversal (bearish)</span>
+      </div>
+      <p class="p-desc">A long red candle that opens at the absolute high of the day and declines sharply throughout the session.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>81%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>1</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bearish">
+      <div class="p-top">
+        <span class="p-name">Bearish Breakaway</span>
+        <span class="p-badge" style="color:var(--loss); background:rgba(255,255,255,0.05);">Reversal (bearish)</span>
+      </div>
+      <p class="p-desc">A 5-candle reversal pattern in an uptrend where a strong green candle is followed by three smaller candles, finished by a massive downward breakout candle.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>83%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>5</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bearish">
+      <div class="p-top">
+        <span class="p-name">Bearish Downside Gap 3 Methods</span>
+        <span class="p-badge" style="color:var(--loss); background:rgba(255,255,255,0.05);">Continuation (bearish)</span>
+      </div>
+      <p class="p-desc">Two falling red candles separated by a gap, followed by a green candle that fills the gap before the trend continues downward.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>79%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>3</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bearish">
+      <div class="p-top">
+        <span class="p-name">Bearish Downside Tasuki Gap</span>
+        <span class="p-badge" style="color:var(--loss); background:rgba(255,255,255,0.05);">Continuation (bearish)</span>
+      </div>
+      <p class="p-desc">A downward gap between two red candles, followed by a green candle opening inside the second candle's body and closing in the gap without closing it completely.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>78%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>3</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bearish">
+      <div class="p-top">
+        <span class="p-name">Bearish Engulfing</span>
+        <span class="p-badge" style="color:var(--loss); background:rgba(255,255,255,0.05);">Reversal (bearish)</span>
+      </div>
+      <p class="p-desc">A large red candle whose body completely overlaps/engulfs the preceding smaller green candle.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>85%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>2</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bearish">
+      <div class="p-top">
+        <span class="p-name">Bearish Evening Doji Star</span>
+        <span class="p-badge" style="color:var(--loss); background:rgba(255,255,255,0.05);">Reversal (bearish)</span>
+      </div>
+      <p class="p-desc">A three-candle top reversal consisting of a long green candle, a gapping Doji at the top, and a long red candle.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>89%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>3</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bearish">
+      <div class="p-top">
+        <span class="p-name">Bearish Evening Star</span>
+        <span class="p-badge" style="color:var(--loss); background:rgba(255,255,255,0.05);">Reversal (bearish)</span>
+      </div>
+      <p class="p-desc">A three-candle pattern: long green candle, small body gapping up, and a long red candle closing past the midpoint of the first candle.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>86%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>3</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bearish">
+      <div class="p-top">
+        <span class="p-name">Bearish Falling 3 Methods</span>
+        <span class="p-badge" style="color:var(--loss); background:rgba(255,255,255,0.05);">Continuation (bearish)</span>
+      </div>
+      <p class="p-desc">A large red candle followed by three small green candles contained within its range, capped by another large red candle resuming the downtrend.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>84%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>5</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bearish">
+      <div class="p-top">
+        <span class="p-name">Bearish Hanging Man</span>
+        <span class="p-badge" style="color:var(--loss); background:rgba(255,255,255,0.05);">Reversal (bearish)</span>
+      </div>
+      <p class="p-desc">A single candle with a small body at the top of an uptrend and a long lower wick, indicating emerging selling pressure.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>76%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>1</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bearish">
+      <div class="p-top">
+        <span class="p-name">Bearish Harami</span>
+        <span class="p-badge" style="color:var(--loss); background:rgba(255,255,255,0.05);">Reversal (bearish)</span>
+      </div>
+      <p class="p-desc">A long green candle followed by a smaller red candle fully contained inside the green candle's body.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>73%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>2</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bearish">
+      <div class="p-top">
+        <span class="p-name">Bearish Harami Cross</span>
+        <span class="p-badge" style="color:var(--loss); background:rgba(255,255,255,0.05);">Reversal (bearish)</span>
+      </div>
+      <p class="p-desc">A long green candle followed by a Doji contained within its body at the peak of an uptrend.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>76%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>2</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bearish">
+      <div class="p-top">
+        <span class="p-name">Bearish Identical 3 Crows</span>
+        <span class="p-badge" style="color:var(--loss); background:rgba(255,255,255,0.05);">Reversal (bearish)</span>
+      </div>
+      <p class="p-desc">Three consecutive long red candles that open at or near the previous candle's close and drop lower.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>91%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>3</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bearish">
+      <div class="p-top">
+        <span class="p-name">Bearish In-Neck</span>
+        <span class="p-badge" style="color:var(--loss); background:rgba(255,255,255,0.05);">Continuation (bearish)</span>
+      </div>
+      <p class="p-desc">A red candle followed by a smaller green candle opening lower and closing slightly inside the previous red candle's close (below its real body).</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>74%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>2</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bearish">
+      <div class="p-top">
+        <span class="p-name">Bearish Inside Down</span>
+        <span class="p-badge" style="color:var(--loss); background:rgba(255,255,255,0.05);">Reversal (bearish)</span>
+      </div>
+      <p class="p-desc">A three-candle confirmation pattern consisting of a Bearish Harami followed by a third red candle closing lower than the first candle.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>84%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>3</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bearish">
+      <div class="p-top">
+        <span class="p-name">Bearish Kicking</span>
+        <span class="p-badge" style="color:var(--loss); background:rgba(255,255,255,0.05);">Reversal (bearish)</span>
+      </div>
+      <p class="p-desc">A bullish marubozu candle followed by an immediate gap down into a bearish marubozu candle.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>92%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>2</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bearish">
+      <div class="p-top">
+        <span class="p-name">Bearish Meeting Lines</span>
+        <span class="p-badge" style="color:var(--loss); background:rgba(255,255,255,0.05);">Reversal (bearish)</span>
+      </div>
+      <p class="p-desc">A green candle followed by a red candle opening higher but dropping to close at the exact same level as the previous green candle's close.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>75%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>2</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bearish">
+      <div class="p-top">
+        <span class="p-name">Bearish On-Neck</span>
+        <span class="p-badge" style="color:var(--loss); background:rgba(255,255,255,0.05);">Continuation (bearish)</span>
+      </div>
+      <p class="p-desc">A red candle followed by a green candle opening lower and closing at the exact low of the previous red candle's shadow/body.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>75%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>2</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bearish">
+      <div class="p-top">
+        <span class="p-name">Bearish Outside Down</span>
+        <span class="p-badge" style="color:var(--loss); background:rgba(255,255,255,0.05);">Reversal (bearish)</span>
+      </div>
+      <p class="p-desc">A Bearish Engulfing pattern followed by a third red candle closing below the second candle's low.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>86%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>3</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bearish">
+      <div class="p-top">
+        <span class="p-name">Bearish Separating Lines</span>
+        <span class="p-badge" style="color:var(--loss); background:rgba(255,255,255,0.05);">Continuation (bearish)</span>
+      </div>
+      <p class="p-desc">In a downtrend, a green candle is followed by a red candle opening at the exact same price as the green candle's open and falling sharply.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>78%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>2</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bearish">
+      <div class="p-top">
+        <span class="p-name">Bearish Shooting Star</span>
+        <span class="p-badge" style="color:var(--loss); background:rgba(255,255,255,0.05);">Reversal (bearish)</span>
+      </div>
+      <p class="p-desc">A candle with a small body at the bottom and a long upper wick at the peak of an uptrend, showing failed higher prices.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>82%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>1</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bearish">
+      <div class="p-top">
+        <span class="p-name">Bearish Side-By-Side White Lines</span>
+        <span class="p-badge" style="color:var(--loss); background:rgba(255,255,255,0.05);">Continuation (bearish)</span>
+      </div>
+      <p class="p-desc">In a downtrend, two green candles of similar size open at the same level following a gap down.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>76%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>3</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bearish">
+      <div class="p-top">
+        <span class="p-name">Bearish 3 Black Crows</span>
+        <span class="p-badge" style="color:var(--loss); background:rgba(255,255,255,0.05);">Reversal (bearish)</span>
+      </div>
+      <p class="p-desc">Three consecutive long red candles closing near their low levels with minimal wicks during an uptrend.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>89%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>3</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bearish">
+      <div class="p-top">
+        <span class="p-name">Bearish 3 Inside Down</span>
+        <span class="p-badge" style="color:var(--loss); background:rgba(255,255,255,0.05);">Reversal (bearish)</span>
+      </div>
+      <p class="p-desc">A Bearish Harami followed by a third red candle closing below the first candle's low.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>84%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>3</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bearish">
+      <div class="p-top">
+        <span class="p-name">Bearish 3 Outside Down</span>
+        <span class="p-badge" style="color:var(--loss); background:rgba(255,255,255,0.05);">Reversal (bearish)</span>
+      </div>
+      <p class="p-desc">A Bearish Engulfing pattern followed by a third red candle closing below the second candle's low.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>87%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>3</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bearish">
+      <div class="p-top">
+        <span class="p-name">Bearish Thrusting</span>
+        <span class="p-badge" style="color:var(--loss); background:rgba(255,255,255,0.05);">Continuation (bearish)</span>
+      </div>
+      <p class="p-desc">A red candle followed by a green candle opening lower and closing inside the red candle's body but below its midpoint.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>74%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>2</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bearish">
+      <div class="p-top">
+        <span class="p-name">Bearish Tri-Star</span>
+        <span class="p-badge" style="color:var(--loss); background:rgba(255,255,255,0.05);">Reversal (bearish)</span>
+      </div>
+      <p class="p-desc">Three Doji candles forming a peak where the middle Doji gaps higher than the adjacent two.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>83%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>3</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bearish">
+      <div class="p-top">
+        <span class="p-name">Bearish Upside Gap 2 Crows</span>
+        <span class="p-badge" style="color:var(--loss); background:rgba(255,255,255,0.05);">Reversal (bearish)</span>
+      </div>
+      <p class="p-desc">A green candle followed by two red candles where the second red candle gaps up but closes below the first red candle's close.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>81%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>3</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bearish">
+      <div class="p-top">
+        <span class="p-name">Bearish Dark Cloud Cover</span>
+        <span class="p-badge" style="color:var(--loss); background:rgba(255,255,255,0.05);">Reversal (bearish)</span>
+      </div>
+      <p class="p-desc">A long green candle followed by a red candle opening above the high of the green candle and closing more than halfway into its body.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>84%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>2</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bearish">
+      <div class="p-top">
+        <span class="p-name">Bearish Deliberation</span>
+        <span class="p-badge" style="color:var(--loss); background:rgba(255,255,255,0.05);">Reversal (bearish)</span>
+      </div>
+      <p class="p-desc">Two long green candles followed by a small-bodied green candle or Doji, signaling momentum exhaustion.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>77%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>3</strong></span>
+      </div>
+    </div>
+  
+
+    <div class="pattern-card candle-item" data-sentiment="bearish">
+      <div class="p-top">
+        <span class="p-name">Bearish Doji Star</span>
+        <span class="p-badge" style="color:var(--loss); background:rgba(255,255,255,0.05);">Reversal (bearish)</span>
+      </div>
+      <p class="p-desc">A green candle followed by a gapping Doji at the top of an uptrend.</p>
+      <div class="p-footer">
+        <span class="p-stat"><i class="fa-solid fa-fire"></i> Reliability: <strong>77%</strong></span>
+        <span class="p-stat"><i class="fa-solid fa-chart-simple"></i> Candles: <strong>2</strong></span>
+      </div>
+    </div>
+  
+        </div>
+      </section>
+
+      <!-- Structural Chart Patterns Section -->
+      <section class="catalog-section" id="structural">
+        <h2 class="catalog-title">
+          <i class="fa-solid fa-shapes" style="color:var(--accent);"></i>
+          <span>14 Classical Structural Chart Formations</span>
+        </h2>
+        <div class="catalog-grid">
+          
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Double Top</span>
+      <span class="p-badge" style="color:var(--accent);">BEARISH (Reversal)</span>
+    </div>
+    <p class="p-desc">undefined</p>
+    <div class="p-footer">
+      <span class="p-stat">Target: <strong>undefined</strong></span>
+      <span class="p-stat">Failure: <strong>undefined%</strong></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Double Bottom</span>
+      <span class="p-badge" style="color:var(--accent);">BULLISH (Reversal)</span>
+    </div>
+    <p class="p-desc">undefined</p>
+    <div class="p-footer">
+      <span class="p-stat">Target: <strong>undefined</strong></span>
+      <span class="p-stat">Failure: <strong>undefined%</strong></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Head and Shoulders</span>
+      <span class="p-badge" style="color:var(--accent);">BEARISH (Reversal)</span>
+    </div>
+    <p class="p-desc">undefined</p>
+    <div class="p-footer">
+      <span class="p-stat">Target: <strong>undefined</strong></span>
+      <span class="p-stat">Failure: <strong>undefined%</strong></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Inverse Head and Shoulders</span>
+      <span class="p-badge" style="color:var(--accent);">BULLISH (Reversal)</span>
+    </div>
+    <p class="p-desc">undefined</p>
+    <div class="p-footer">
+      <span class="p-stat">Target: <strong>undefined</strong></span>
+      <span class="p-stat">Failure: <strong>undefined%</strong></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Rising Wedge (Reversal)</span>
+      <span class="p-badge" style="color:var(--accent);">BEARISH (Reversal)</span>
+    </div>
+    <p class="p-desc">undefined</p>
+    <div class="p-footer">
+      <span class="p-stat">Target: <strong>undefined</strong></span>
+      <span class="p-stat">Failure: <strong>undefined%</strong></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Falling Wedge (Reversal)</span>
+      <span class="p-badge" style="color:var(--accent);">BULLISH (Reversal)</span>
+    </div>
+    <p class="p-desc">undefined</p>
+    <div class="p-footer">
+      <span class="p-stat">Target: <strong>undefined</strong></span>
+      <span class="p-stat">Failure: <strong>undefined%</strong></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Falling Wedge (Continuation)</span>
+      <span class="p-badge" style="color:var(--accent);">BULLISH (Continuation)</span>
+    </div>
+    <p class="p-desc">undefined</p>
+    <div class="p-footer">
+      <span class="p-stat">Target: <strong>undefined</strong></span>
+      <span class="p-stat">Failure: <strong>undefined%</strong></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Rising Wedge (Continuation)</span>
+      <span class="p-badge" style="color:var(--accent);">BEARISH (Continuation)</span>
+    </div>
+    <p class="p-desc">undefined</p>
+    <div class="p-footer">
+      <span class="p-stat">Target: <strong>undefined</strong></span>
+      <span class="p-stat">Failure: <strong>undefined%</strong></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Bullish Rectangle</span>
+      <span class="p-badge" style="color:var(--accent);">BULLISH (Continuation)</span>
+    </div>
+    <p class="p-desc">undefined</p>
+    <div class="p-footer">
+      <span class="p-stat">Target: <strong>undefined</strong></span>
+      <span class="p-stat">Failure: <strong>undefined%</strong></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Bearish Rectangle</span>
+      <span class="p-badge" style="color:var(--accent);">BEARISH (Continuation)</span>
+    </div>
+    <p class="p-desc">undefined</p>
+    <div class="p-footer">
+      <span class="p-stat">Target: <strong>undefined</strong></span>
+      <span class="p-stat">Failure: <strong>undefined%</strong></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Bullish Pennant</span>
+      <span class="p-badge" style="color:var(--accent);">BULLISH (Continuation)</span>
+    </div>
+    <p class="p-desc">undefined</p>
+    <div class="p-footer">
+      <span class="p-stat">Target: <strong>undefined</strong></span>
+      <span class="p-stat">Failure: <strong>undefined%</strong></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Bearish Pennant</span>
+      <span class="p-badge" style="color:var(--accent);">BEARISH (Continuation)</span>
+    </div>
+    <p class="p-desc">undefined</p>
+    <div class="p-footer">
+      <span class="p-stat">Target: <strong>undefined</strong></span>
+      <span class="p-stat">Failure: <strong>undefined%</strong></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Ascending Triangle</span>
+      <span class="p-badge" style="color:var(--accent);">NEUTRAL_BULLISH (Bilateral)</span>
+    </div>
+    <p class="p-desc">undefined</p>
+    <div class="p-footer">
+      <span class="p-stat">Target: <strong>undefined</strong></span>
+      <span class="p-stat">Failure: <strong>undefined%</strong></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Descending Triangle</span>
+      <span class="p-badge" style="color:var(--accent);">NEUTRAL_BEARISH (Bilateral)</span>
+    </div>
+    <p class="p-desc">undefined</p>
+    <div class="p-footer">
+      <span class="p-stat">Target: <strong>undefined</strong></span>
+      <span class="p-stat">Failure: <strong>undefined%</strong></span>
+    </div>
+  </div>
+
+        </div>
+      </section>
+
+      <!-- Top 50 Indicators Section -->
+      <section class="catalog-section" id="indicators">
+        <h2 class="catalog-title">
+          <i class="fa-solid fa-chart-line" style="color:var(--accent);"></i>
+          <span>50 Mathematical Indicators &amp; Oscillators</span>
+        </h2>
+        <div class="catalog-grid">
+          
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Simple Moving Average (SMA)</span>
+      <span class="p-badge" style="color:var(--accent);">TREND</span>
+    </div>
+    <p class="p-desc">Calculates average price over N periods to smooth price action.</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Chart Overlay</strong></span>
+      <span class="p-stat">ID: <code>sma</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Exponential Moving Average (EMA)</span>
+      <span class="p-badge" style="color:var(--accent);">TREND</span>
+    </div>
+    <p class="p-desc">Gives higher weight to recent price data for faster signal generation.</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Chart Overlay</strong></span>
+      <span class="p-stat">ID: <code>ema</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Weighted Moving Average (WMA)</span>
+      <span class="p-badge" style="color:var(--accent);">TREND</span>
+    </div>
+    <p class="p-desc">Assigns linear weighting to price points over time.</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Chart Overlay</strong></span>
+      <span class="p-stat">ID: <code>wma</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Hull Moving Average (HMA)</span>
+      <span class="p-badge" style="color:var(--accent);">TREND</span>
+    </div>
+    <p class="p-desc">Reduces lag while maintaining significant line smoothing.</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Chart Overlay</strong></span>
+      <span class="p-stat">ID: <code>hma</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Volume Weighted Moving Average (VWMA)</span>
+      <span class="p-badge" style="color:var(--accent);">TREND</span>
+    </div>
+    <p class="p-desc">Weights price changes by total traded volume.</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Chart Overlay</strong></span>
+      <span class="p-stat">ID: <code>vwma</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Triple Exponential Moving Average (TEMA)</span>
+      <span class="p-badge" style="color:var(--accent);">TREND</span>
+    </div>
+    <p class="p-desc">Uses multiple EMA calculations to eliminate lag completely.</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Chart Overlay</strong></span>
+      <span class="p-stat">ID: <code>tema</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Kaufman’s Adaptive Moving Average (KAMA)</span>
+      <span class="p-badge" style="color:var(--accent);">TREND</span>
+    </div>
+    <p class="p-desc">Dynamically adjusts smoothing based on market volatility.</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Chart Overlay</strong></span>
+      <span class="p-stat">ID: <code>kama</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Parabolic SAR</span>
+      <span class="p-badge" style="color:var(--accent);">TREND</span>
+    </div>
+    <p class="p-desc">Displays dots above/below price to define trailing stops and trend direction.</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Chart Overlay</strong></span>
+      <span class="p-stat">ID: <code>psar</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Supertrend</span>
+      <span class="p-badge" style="color:var(--accent);">TREND</span>
+    </div>
+    <p class="p-desc">Trailing stop indicator based on Average True Range (ATR) to indicate overall trend direction.</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Chart Overlay</strong></span>
+      <span class="p-stat">ID: <code>supertrend</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Ichimoku Kinko Hyo</span>
+      <span class="p-badge" style="color:var(--accent);">TREND</span>
+    </div>
+    <p class="p-desc">Comprehensive system featuring Cloud (Kumo), Tenkan-sen, Kijun-sen, and Lagging Span.</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Chart Overlay</strong></span>
+      <span class="p-stat">ID: <code>ichimoku</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Donchian Channels</span>
+      <span class="p-badge" style="color:var(--accent);">TREND</span>
+    </div>
+    <p class="p-desc">Plot high and low boundaries over N periods to highlight breakouts.</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Chart Overlay</strong></span>
+      <span class="p-stat">ID: <code>donchian</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Bollinger Bands</span>
+      <span class="p-badge" style="color:var(--accent);">TREND</span>
+    </div>
+    <p class="p-desc">Moving average with upper and lower standard deviation bands measuring volatility.</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Chart Overlay</strong></span>
+      <span class="p-stat">ID: <code>bb</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Keltner Channels</span>
+      <span class="p-badge" style="color:var(--accent);">TREND</span>
+    </div>
+    <p class="p-desc">Volatility channels plotted using ATR multiples around an EMA center line.</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Chart Overlay</strong></span>
+      <span class="p-stat">ID: <code>keltner</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Envelope Indicators</span>
+      <span class="p-badge" style="color:var(--accent);">TREND</span>
+    </div>
+    <p class="p-desc">Upper and lower percentage-based bands placed around a moving average.</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Chart Overlay</strong></span>
+      <span class="p-stat">ID: <code>envelope</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">ZigZag Indicator</span>
+      <span class="p-badge" style="color:var(--accent);">TREND</span>
+    </div>
+    <p class="p-desc">Filters out minor price noise to connect major tops and bottoms.</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Chart Overlay</strong></span>
+      <span class="p-stat">ID: <code>zigzag</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Relative Strength Index (RSI)</span>
+      <span class="p-badge" style="color:var(--accent);">MOMENTUM</span>
+    </div>
+    <p class="p-desc">Measures the speed and change of price movements on a 0–100 scale.</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Oscillator</strong></span>
+      <span class="p-stat">ID: <code>rsi</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Stochastic Oscillator</span>
+      <span class="p-badge" style="color:var(--accent);">MOMENTUM</span>
+    </div>
+    <p class="p-desc">Compares a closing price to its price range over a specific timeframe (%K and %D lines).</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Oscillator</strong></span>
+      <span class="p-stat">ID: <code>stoch</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Moving Average Convergence Divergence (MACD)</span>
+      <span class="p-badge" style="color:var(--accent);">MOMENTUM</span>
+    </div>
+    <p class="p-desc">Measures trend momentum via MACD line, signal line, and histogram.</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Oscillator</strong></span>
+      <span class="p-stat">ID: <code>macd</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Commodity Channel Index (CCI)</span>
+      <span class="p-badge" style="color:var(--accent);">MOMENTUM</span>
+    </div>
+    <p class="p-desc">Identifies cyclical trends by measuring price deviation from its statistical average.</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Oscillator</strong></span>
+      <span class="p-stat">ID: <code>cci</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Williams %R</span>
+      <span class="p-badge" style="color:var(--accent);">MOMENTUM</span>
+    </div>
+    <p class="p-desc">Momentum indicator measuring overbought and oversold levels on an inverted scale (0 to -100).</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Oscillator</strong></span>
+      <span class="p-stat">ID: <code>williams_r</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Average Directional Index (ADX)</span>
+      <span class="p-badge" style="color:var(--accent);">MOMENTUM</span>
+    </div>
+    <p class="p-desc">Quantifies trend strength regardless of direction (values above 25 indicate strong trends).</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Oscillator</strong></span>
+      <span class="p-stat">ID: <code>adx</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Rate of Change (ROC)</span>
+      <span class="p-badge" style="color:var(--accent);">MOMENTUM</span>
+    </div>
+    <p class="p-desc">Pure momentum oscillator measuring percentage price change between periods.</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Oscillator</strong></span>
+      <span class="p-stat">ID: <code>roc</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Awesome Oscillator (AO)</span>
+      <span class="p-badge" style="color:var(--accent);">MOMENTUM</span>
+    </div>
+    <p class="p-desc">Compares 34-period and 5-period simple moving averages of median prices.</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Oscillator</strong></span>
+      <span class="p-stat">ID: <code>ao</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Know Sure Thing (KST)</span>
+      <span class="p-badge" style="color:var(--accent);">MOMENTUM</span>
+    </div>
+    <p class="p-desc">Two-line momentum oscillator based on smoothed rate-of-change values.</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Oscillator</strong></span>
+      <span class="p-stat">ID: <code>kst</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Percentage Price Oscillator (PPO)</span>
+      <span class="p-badge" style="color:var(--accent);">MOMENTUM</span>
+    </div>
+    <p class="p-desc">Percentage difference between two moving averages (similar to MACD).</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Oscillator</strong></span>
+      <span class="p-stat">ID: <code>ppo</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Ultimate Oscillator</span>
+      <span class="p-badge" style="color:var(--accent);">MOMENTUM</span>
+    </div>
+    <p class="p-desc">Combines short-term, medium-term, and long-term momentum into a single oscillator value.</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Oscillator</strong></span>
+      <span class="p-stat">ID: <code>ultimate_osc</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">TRIX (Triple Exponentially Smoothed Average)</span>
+      <span class="p-badge" style="color:var(--accent);">MOMENTUM</span>
+    </div>
+    <p class="p-desc">Shows percentage rate of change of a triple exponentially smoothed moving average.</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Oscillator</strong></span>
+      <span class="p-stat">ID: <code>trix</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Detrended Price Oscillator (DPO)</span>
+      <span class="p-badge" style="color:var(--accent);">MOMENTUM</span>
+    </div>
+    <p class="p-desc">Removes long-term trends to highlight short-term price cycles.</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Oscillator</strong></span>
+      <span class="p-stat">ID: <code>dpo</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Chande Momentum Oscillator (CMO)</span>
+      <span class="p-badge" style="color:var(--accent);">MOMENTUM</span>
+    </div>
+    <p class="p-desc">Calculates momentum on both up and down days directly.</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Oscillator</strong></span>
+      <span class="p-stat">ID: <code>cmo</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Stochastic RSI</span>
+      <span class="p-badge" style="color:var(--accent);">MOMENTUM</span>
+    </div>
+    <p class="p-desc">Applies the Stochastic formula directly to RSI values for sensitive overbought/oversold signals.</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Oscillator</strong></span>
+      <span class="p-stat">ID: <code>stoch_rsi</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">On-Balance Volume (OBV)</span>
+      <span class="p-badge" style="color:var(--accent);">VOLUME</span>
+    </div>
+    <p class="p-desc">Cumulative volume index adding volume on up days and subtracting on down days.</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Oscillator</strong></span>
+      <span class="p-stat">ID: <code>obv</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Volume-Weighted Average Price (VWAP)</span>
+      <span class="p-badge" style="color:var(--accent);">VOLUME</span>
+    </div>
+    <p class="p-desc">Intra-day benchmark showing average price weighted by total volume.</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Chart Overlay</strong></span>
+      <span class="p-stat">ID: <code>vwap</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Accumulation/Distribution (A/D) Line</span>
+      <span class="p-badge" style="color:var(--accent);">VOLUME</span>
+    </div>
+    <p class="p-desc">Gauges supply and demand by measuring price position relative to high/low and volume.</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Oscillator</strong></span>
+      <span class="p-stat">ID: <code>ad_line</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Chaikin Money Flow (CMF)</span>
+      <span class="p-badge" style="color:var(--accent);">VOLUME</span>
+    </div>
+    <p class="p-desc">Measures Money Flow Volume over a specific period (typically 20 or 21 periods).</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Oscillator</strong></span>
+      <span class="p-stat">ID: <code>cmf</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Money Flow Index (MFI)</span>
+      <span class="p-badge" style="color:var(--accent);">VOLUME</span>
+    </div>
+    <p class="p-desc">Volume-weighted version of the RSI (often called volume RSI).</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Oscillator</strong></span>
+      <span class="p-stat">ID: <code>mfi</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Volume Profile / VPVR</span>
+      <span class="p-badge" style="color:var(--accent);">VOLUME</span>
+    </div>
+    <p class="p-desc">Displays trading activity at specific price levels rather than over time.</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Chart Overlay</strong></span>
+      <span class="p-stat">ID: <code>vpvr</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Ease of Movement (EOM)</span>
+      <span class="p-badge" style="color:var(--accent);">VOLUME</span>
+    </div>
+    <p class="p-desc">Relates price change to volume to evaluate how easily prices move.</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Oscillator</strong></span>
+      <span class="p-stat">ID: <code>eom</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Force Index</span>
+      <span class="p-badge" style="color:var(--accent);">VOLUME</span>
+    </div>
+    <p class="p-desc">Uses price and volume to assess the power behind rally or sell-off moves.</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Oscillator</strong></span>
+      <span class="p-stat">ID: <code>force_index</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Negative Volume Index (NVI)</span>
+      <span class="p-badge" style="color:var(--accent);">VOLUME</span>
+    </div>
+    <p class="p-desc">Identifies smart money moves on days when volume decreases.</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Oscillator</strong></span>
+      <span class="p-stat">ID: <code>nvi</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Positive Volume Index (PVI)</span>
+      <span class="p-badge" style="color:var(--accent);">VOLUME</span>
+    </div>
+    <p class="p-desc">Identifies unsophisticated money activity on high-volume days.</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Oscillator</strong></span>
+      <span class="p-stat">ID: <code>pvi</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Average True Range (ATR)</span>
+      <span class="p-badge" style="color:var(--accent);">VOLATILITYBREADTH</span>
+    </div>
+    <p class="p-desc">Measures pure market volatility over N periods without showing direction.</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Oscillator</strong></span>
+      <span class="p-stat">ID: <code>atr</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Bollinger Band Width</span>
+      <span class="p-badge" style="color:var(--accent);">VOLATILITYBREADTH</span>
+    </div>
+    <p class="p-desc">Measures the percentage distance between upper and lower Bollinger Bands to spot squeezes.</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Oscillator</strong></span>
+      <span class="p-stat">ID: <code>bb_width</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Chaikin Volatility</span>
+      <span class="p-badge" style="color:var(--accent);">VOLATILITYBREADTH</span>
+    </div>
+    <p class="p-desc">Measures the spread between high and low prices over time.</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Oscillator</strong></span>
+      <span class="p-stat">ID: <code>chaikin_vol</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Standard Deviation</span>
+      <span class="p-badge" style="color:var(--accent);">VOLATILITYBREADTH</span>
+    </div>
+    <p class="p-desc">Statistical measure of market volatility reflecting price dispersion from the mean.</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Oscillator</strong></span>
+      <span class="p-stat">ID: <code>stddev</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Advance-Decline Line (A/D Line)</span>
+      <span class="p-badge" style="color:var(--accent);">VOLATILITYBREADTH</span>
+    </div>
+    <p class="p-desc">Tracks breadth by subtracting declining stocks from advancing stocks.</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Oscillator</strong></span>
+      <span class="p-stat">ID: <code>advance_decline</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">McClellan Oscillator</span>
+      <span class="p-badge" style="color:var(--accent);">VOLATILITYBREADTH</span>
+    </div>
+    <p class="p-desc">Breadth indicator based on the difference between advancing and declining issues.</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Oscillator</strong></span>
+      <span class="p-stat">ID: <code>mcclellan</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Arms Index (TRIN)</span>
+      <span class="p-badge" style="color:var(--accent);">VOLATILITYBREADTH</span>
+    </div>
+    <p class="p-desc">Ratios advancing/declining stocks to advancing/declining volume to measure overall market sentiment.</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Oscillator</strong></span>
+      <span class="p-stat">ID: <code>trin</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Fibonacci Retracements/Extensions</span>
+      <span class="p-badge" style="color:var(--accent);">VOLATILITYBREADTH</span>
+    </div>
+    <p class="p-desc">Ratios (23.6%, 38.2%, 50%, 61.8%, 100%) used to find support/resistance and profit targets.</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Chart Overlay</strong></span>
+      <span class="p-stat">ID: <code>fibonacci</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">Pivot Points (Standard/Woodie/Camarilla)</span>
+      <span class="p-badge" style="color:var(--accent);">VOLATILITYBREADTH</span>
+    </div>
+    <p class="p-desc">Calculated support (S1, S2) and resistance (R1, R2) levels based on previous period OHLC data.</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Chart Overlay</strong></span>
+      <span class="p-stat">ID: <code>pivot_points</code></span>
+    </div>
+  </div>
+
+
+  <div class="pattern-card">
+    <div class="p-top">
+      <span class="p-name">VIX (Volatility Index)</span>
+      <span class="p-badge" style="color:var(--accent);">VOLATILITYBREADTH</span>
+    </div>
+    <p class="p-desc">Gauges 30-day expected market volatility derived from index option pricing.</p>
+    <div class="p-footer">
+      <span class="p-stat">Type: <strong>Oscillator</strong></span>
+      <span class="p-stat">ID: <code>vix</code></span>
+    </div>
+  </div>
+
+        </div>
+      </section>
+
+      <!-- CTA Card -->
+      <section class="cta-card">
+        <h2 style="font-size:26px; font-weight:800; color:#fff;">Put Quantitative Theory into Automated Practice</h2>
+        <p style="color:var(--text-secondary); max-width:600px;">
+          Rather than analyzing 66 candlestick patterns manually every session, let Sabeq scan all 260+ liquid EGX equities simultaneously and flag high-probability setups automatically.
+        </p>
+        <a href="/login?redirect=/terminal" class="btn btn-accent" style="padding:14px 28px; font-size:15px;">
+          <span>Explore Live Algorithmic Radar</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/ar">النسخة العربية</a>
+        <a href="/indices">Indices Radar</a>
+        <a href="/stocks">Stocks Directory</a>
+        <a href="/academy">Academy</a>
+        <a href="/pricing">Pricing</a>
+      </div>
+      <p style="font-size:11px;">&copy; 2026 Sabeq // سابق. Quantitative Intelligence for Egyptian Equities.</p>
+    </footer>
+
+  </div>
+
+</body>
+</html>

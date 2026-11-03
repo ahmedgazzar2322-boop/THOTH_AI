@@ -1,0 +1,351 @@
+openapi: 3.1.0
+info:
+  title: Sabeq Quantitative Trading Intelligence API
+  version: 1.0.0
+  description: |
+    Programmatic API for retrieving algorithmic swing trade predictions, real-time confluence scores, and index breadth on the Egyptian Exchange (EGX). Designed for autonomous AI agents, quant researchers, and algorithmic trading systems.
+
+    ### API Versioning Policy
+    Sabeq enforces URL path versioning (`/v1/`) combined with semantic `API-Version` response headers. Active stable version is `1.0.0`.
+
+    ### Deprecation Policy
+    Deprecated endpoints and fields follow standard RFC 8594 `Deprecation` and `Sunset` headers. A minimum 6-month formal deprecation notice is guaranteed prior to retirement of any endpoint.
+
+    ### Rate Limiting & Quotas
+    API traffic is governed by standard IETF RateLimit response headers (`RateLimit-Limit`, `RateLimit-Remaining`, `RateLimit-Reset`, `RateLimit-Policy`). When quota is exceeded, HTTP 429 Too Many Requests is returned with a `Retry-After` header and RFC 9457 Problem Details payload.
+  x-api-versioning:
+    strategy: URL path (/v1/) and response header (API-Version)
+    current_version: 1.0.0
+    supported_versions:
+      - 1.0.0
+    version_header: API-Version
+  x-deprecation-policy:
+    notice_period_months: 6
+    deprecation_headers:
+      - Deprecation
+      - Sunset
+      - Link
+    policy_url: https://sabeq.org/docs/deprecations
+    stability: stable
+  contact:
+    name: Sabeq Quantitative Technologies Support
+    email: support@sabeq.org
+    url: https://sabeq.org/contact
+  license:
+    name: Proprietary Commercial
+    url: https://sabeq.org/terms
+servers:
+  - url: https://sabeq.org/v1
+    description: Production Worldwide HTTPS Gateway (v1)
+  - url: https://sabeq.org/api
+    description: Production Standard Gateway
+  - url: http://192.168.1.41:3000/v1
+    description: Local High-Speed Trading LAN Host (v1)
+paths:
+  /v1/indices/overview:
+    get:
+      summary: EGX Indices Quantitative Radar Overview (v1)
+      description: Retrieves comprehensive quantitative ratings, mathematical confluence scores, RSI, MACD, risk-reward ratios, and multi-phase timelines for all 10 EGX indices.
+      operationId: getIndicesOverviewV1
+      parameters:
+        - name: swing
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [1w, 2w]
+            default: 2w
+      responses:
+        '200':
+          description: Array of evaluated EGX indices with quantitative indicators.
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
+            RateLimit-Policy:
+              $ref: '#/components/headers/RateLimit-Policy'
+            API-Version:
+              $ref: '#/components/headers/API-Version'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IndicesOverviewResponse'
+        '400':
+          $ref: '#/components/responses/400BadRequest'
+        '401':
+          $ref: '#/components/responses/401Unauthorized'
+        '404':
+          $ref: '#/components/responses/404NotFound'
+        '429':
+          $ref: '#/components/responses/429TooManyRequests'
+        '500':
+          $ref: '#/components/responses/500InternalServerError'
+  /api/indices/overview:
+    get:
+      summary: EGX Indices Quantitative Radar Overview (Legacy Alias)
+      description: Legacy alias routing directly to /v1/indices/overview.
+      operationId: getIndicesOverviewLegacy
+      parameters:
+        - name: swing
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [1w, 2w]
+            default: 2w
+      responses:
+        '200':
+          description: Array of evaluated EGX indices with quantitative indicators.
+        '400':
+          $ref: '#/components/responses/400BadRequest'
+        '404':
+          $ref: '#/components/responses/404NotFound'
+        '429':
+          $ref: '#/components/responses/429TooManyRequests'
+        '500':
+          $ref: '#/components/responses/500InternalServerError'
+  /v1/sabeq/top5:
+    get:
+      summary: Top 5 Algorithmic Swing Trade Picks (v1)
+      description: Returns top 5 EGX stock selections evaluated by mathematical confluence across 35+ technical indicators, VWAP defense, and institutional order flow with net 1.1% transaction friction pre-deducted.
+      operationId: getTop5PicksV1
+      parameters:
+        - name: swing
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [1d, 1w, 2w, 1m]
+            default: 1w
+      responses:
+        '200':
+          description: Ranked Top 5 stock opportunities.
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            API-Version:
+              $ref: '#/components/headers/API-Version'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Top5PicksResponse'
+        '400':
+          $ref: '#/components/responses/400BadRequest'
+        '401':
+          $ref: '#/components/responses/401Unauthorized'
+        '404':
+          $ref: '#/components/responses/404NotFound'
+        '429':
+          $ref: '#/components/responses/429TooManyRequests'
+        '500':
+          $ref: '#/components/responses/500InternalServerError'
+  /api/sabeq/top5:
+    get:
+      summary: Top 5 Algorithmic Swing Trade Picks (Legacy Alias)
+      description: Legacy alias routing directly to /v1/sabeq/top5.
+      operationId: getTop5PicksLegacy
+      responses:
+        '200':
+          description: Ranked Top 5 stock opportunities.
+        '400':
+          $ref: '#/components/responses/400BadRequest'
+        '404':
+          $ref: '#/components/responses/404NotFound'
+        '429':
+          $ref: '#/components/responses/429TooManyRequests'
+        '500':
+          $ref: '#/components/responses/500InternalServerError'
+  /cli:
+    get:
+      summary: Sabeq CLI Tool Documentation
+      description: Documentation and installation guide for Sabeq CLI (npx sabeq).
+      operationId: getCliDocs
+      responses:
+        '200':
+          description: HTML or Markdown CLI documentation.
+  /llms.txt:
+    get:
+      summary: Agent Instructions and LLM Index
+      description: Machine-readable markdown guidelines for autonomous LLM agents.
+      operationId: getLlmsTxt
+      responses:
+        '200':
+          description: Plain text or Markdown instructions.
+components:
+  headers:
+    RateLimit-Limit:
+      description: Maximum requests permitted in window (120 req/min).
+      schema:
+        type: integer
+        example: 120
+    RateLimit-Remaining:
+      description: Requests remaining in window.
+      schema:
+        type: integer
+        example: 115
+    RateLimit-Reset:
+      description: Seconds until window resets.
+      schema:
+        type: integer
+        example: 45
+    RateLimit-Policy:
+      description: Quota policy specification.
+      schema:
+        type: string
+        example: 120;w=60
+    Retry-After:
+      description: Seconds to wait before retry after 429.
+      schema:
+        type: integer
+        example: 60
+    API-Version:
+      description: Active API version.
+      schema:
+        type: string
+        example: 1.0.0
+  schemas:
+    ProblemDetails:
+      type: object
+      required:
+        - type
+        - title
+        - status
+        - error
+      properties:
+        type:
+          type: string
+          format: uri
+          example: https://sabeq.org/docs/errors#resource-not-found
+        title:
+          type: string
+          example: RESOURCE NOT FOUND
+        status:
+          type: integer
+          example: 404
+        detail:
+          type: string
+          example: The requested API endpoint was not found.
+        instance:
+          type: string
+          example: /v1/nonexistent
+        error:
+          type: object
+          required:
+            - code
+            - message
+            - hint
+          properties:
+            code:
+              type: string
+              example: ENDPOINT_NOT_FOUND
+            message:
+              type: string
+              example: The requested endpoint does not exist.
+            hint:
+              type: string
+              example: Consult https://sabeq.org/developers or https://sabeq.org/openapi.json
+            retry_after:
+              type: integer
+              example: 60
+            docs_url:
+              type: string
+              format: uri
+              example: https://sabeq.org/developers
+            timestamp:
+              type: string
+              format: date-time
+    IndicesOverviewResponse:
+      type: object
+      required:
+        - ok
+        - indices
+      properties:
+        ok:
+          type: boolean
+          example: true
+        indices:
+          type: array
+          items:
+            type: object
+    Top5PicksResponse:
+      type: object
+      required:
+        - ok
+        - top5Week
+      properties:
+        ok:
+          type: boolean
+          example: true
+        top5Week:
+          type: array
+          items:
+            type: object
+  responses:
+    '400BadRequest':
+      description: Bad Request.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetails'
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetails'
+    '401Unauthorized':
+      description: Unauthorized.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetails'
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetails'
+    '403Forbidden':
+      description: Forbidden.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetails'
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetails'
+    '404NotFound':
+      description: Not Found.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetails'
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetails'
+    '429TooManyRequests':
+      description: Too Many Requests.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetails'
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetails'
+    '500InternalServerError':
+      description: Internal Server Error.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetails'
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetails'
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sabeq_token

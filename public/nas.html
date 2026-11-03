@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7BLJY0M8QF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-7BLJY0M8QF');
+  </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b101d">
+<title>THOTH NAS // Personal Cloud & Flash Drive Server</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="nas.css">
+
+<style>
+  body {
+    background: #070b14;
+    color: #f1f5f9;
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 1.5rem;
+    min-height: 100vh;
+  }
+  .nas-standalone-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1600px;
+    margin: 0 auto 1.5rem auto;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .nas-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    font-family: 'Orbitron', monospace;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #38bdf8;
+    text-decoration: none;
+  }
+  .nas-logo i {
+    font-size: 1.5rem;
+    color: #38bdf8;
+  }
+</style>
+</head>
+<body>
+
+  <header class="nas-standalone-header">
+    <a href="/" class="nas-logo">
+      <i class="fa-solid fa-server"></i>
+      <span>THOTH NAS // 24/7 CLOUD</span>
+    </a>
+    <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+      <a href="/portal" class="nas-btn nas-btn-ghost"><i class="fa-solid fa-users"></i> Users</a>
+      <a href="/" class="nas-btn nas-btn-ghost"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+      <a href="/analytics" class="nas-btn nas-btn-ghost"><i class="fa-solid fa-chart-line"></i> Analytics</a>
+      <a href="/expenses" class="nas-btn nas-btn-ghost"><i class="fa-solid fa-wallet"></i> Expenses</a>
+      <a href="/connect" class="nas-btn nas-btn-ghost"><i class="fa-solid fa-plug"></i> Thndr</a>
+    </div>
+  </header>
+
+  <main class="nas-container">
+
+    <!-- Top Hero Deck: Live Status & Global Remote Hub -->
+    <div class="nas-hero-grid">
+      
+      <!-- Card 1: Storage Meter & Active Flash Drive -->
+      <div class="nas-card">
+        <div class="nas-card-header">
+          <div class="nas-card-title">
+            <i class="fa-solid fa-hard-drive"></i>
+            <span id="nas-active-drive-label">Storage Volume</span>
+          </div>
+          <span id="nas-usb-badge" class="nas-badge nas-badge-usb">
+            <i class="fa-solid fa-usb"></i> USB Storage
+          </span>
+        </div>
+
+        <div class="nas-storage-info">
+          <div class="nas-storage-numbers">
+            <span class="nas-storage-big" id="nas-used-gb">0 GB</span>
+            <span class="nas-storage-sub" id="nas-free-gb">0 GB Free</span>
+          </div>
+          <div class="nas-meter-track">
+            <div class="nas-meter-fill" id="nas-meter-fill" style="width: 0%;"></div>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 0.78rem; color: #94a3b8;">
+            <span id="nas-percent-used">0%</span>
+            <span id="nas-total-gb">of 0 GB Total</span>
+          </div>
+        </div>
+
+        <div class="nas-drive-select-row">
+          <select id="nas-drive-select" class="nas-drive-select" title="Switch Flash Drive or Partition"></select>
+          <button type="button" class="nas-btn nas-btn-ghost" id="nas-btn-refresh" title="Refresh Drives & Status">
+            <i class="fa-solid fa-rotate"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 2: 24/7 Global Remote Access Link -->
+      <div class="nas-card">
+        <div class="nas-card-header">
+          <div class="nas-card-title">
+            <i class="fa-solid fa-earth-americas"></i>
+            <span>Global Remote Access</span>
+          </div>
+          <span id="nas-remote-badge" class="nas-badge nas-badge-offline">
+            <i class="fa-solid fa-lock"></i> LAN Only
+          </span>
+        </div>
+
+        <div class="nas-remote-status">
+          <div class="nas-url-box">
+            <i class="fa-solid fa-link" style="color: #38bdf8; font-size: 0.85rem;"></i>
+            <input type="text" id="nas-remote-url-input" value="http://192.168.1.12:3000" readonly>
+            <button type="button" class="nas-btn nas-btn-ghost" style="padding: 0.3rem 0.5rem;" onclick="navigator.clipboard.writeText(document.getElementById('nas-remote-url-input').value); alert('Remote Link Copied!');">
+              <i class="fa-solid fa-copy"></i>
+            </button>
+          </div>
+
+          <div class="nas-btn-group">
+            <button type="button" class="nas-btn nas-btn-primary" id="nas-btn-toggle-tunnel">
+              <i class="fa-solid fa-cloud-arrow-up"></i> Enable Global Link
+            </button>
+            <button type="button" class="nas-btn nas-btn-ghost" id="nas-btn-qr" title="Scan QR code on Mobile">
+              <i class="fa-solid fa-qrcode"></i> Phone QR
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: 1-Click System Vaults & Snapshot Sync -->
+      <div class="nas-card">
+        <div class="nas-card-header">
+          <div class="nas-card-title">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>System Vault Snapshot</span>
+          </div>
+          <span class="nas-badge nas-badge-live">
+            <i class="fa-solid fa-check"></i> Ready
+          </span>
+        </div>
+
+        <p style="font-size: 0.83rem; color: #94a3b8; line-height: 1.4; margin-bottom: 0.8rem;">
+          Create an instant complete backup of THOTH_AI trade journals, databases, and configuration straight to your Flash Drive.
+        </p>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: #64748b; margin-bottom: 0.8rem;">
+          <span>Last Snapshot:</span>
+          <span id="nas-last-backup-tag" style="color: #cbd5e1; font-weight: 500;">Never</span>
+        </div>
+
+        <button type="button" class="nas-btn nas-btn-success" id="nas-btn-sync-vaults" style="width: 100%;">
+          <i class="fa-solid fa-cloud-arrow-up"></i> Backup Vaults to Flash
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Main Interactive File Explorer -->
+    <div class="nas-explorer-panel">
+      
+      <!-- Explorer Toolbar -->
+      <div class="nas-toolbar">
+        <div class="nas-breadcrumbs" id="nas-breadcrumbs"></div>
+
+        <div class="nas-actions-row">
+          <input type="text" id="nas-search-input" class="nas-search-input" placeholder="Search files..." autocomplete="off">
+          
+          <button type="button" class="nas-btn nas-btn-primary" id="nas-btn-new-folder">
+            <i class="fa-solid fa-folder-plus"></i> New Folder
+          </button>
+
+          <div class="nas-btn-group">
+            <button type="button" class="nas-btn nas-btn-primary" id="nas-view-grid-btn" title="Grid View">
+              <i class="fa-solid fa-grip"></i>
+            </button>
+            <button type="button" class="nas-btn nas-btn-ghost" id="nas-view-list-btn" title="List View">
+              <i class="fa-solid fa-list"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drag and Drop Upload Zone -->
+      <div class="nas-dropzone" id="nas-dropzone">
+        <input type="file" id="nas-file-input" multiple style="display: none;">
+        <div class="nas-dropzone-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+        <div class="nas-dropzone-text">Drag and drop files here, or click to browse</div>
+        <div class="nas-dropzone-sub">Upload directly to your connected Flash Drive</div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="nas-filter-bar">
+        <button type="button" class="nas-filter-btn active" data-filter="all">All Files</button>
+        <button type="button" class="nas-filter-btn" data-filter="folders"><i class="fa-solid fa-folder"></i> Folders</button>
+        <button type="button" class="nas-filter-btn" data-filter="image"><i class="fa-solid fa-file-image"></i> Photos</button>
+        <button type="button" class="nas-filter-btn" data-filter="video"><i class="fa-solid fa-file-video"></i> Videos</button>
+        <button type="button" class="nas-filter-btn" data-filter="audio"><i class="fa-solid fa-file-audio"></i> Music</button>
+        <button type="button" class="nas-filter-btn" data-filter="document"><i class="fa-solid fa-file-lines"></i> Documents</button>
+        <button type="button" class="nas-filter-btn" data-filter="code"><i class="fa-solid fa-file-code"></i> Code</button>
+        <button type="button" class="nas-filter-btn" data-filter="archive"><i class="fa-solid fa-file-zipper"></i> Archives</button>
+      </div>
+
+      <!-- File Viewport (Grid / List) -->
+      <div class="nas-file-viewport" id="nas-file-viewport">
+        <div style="text-align: center; padding: 3rem; color: #94a3b8;">
+          <i class="fa-solid fa-spinner fa-spin" style="font-size: 2rem; margin-bottom: 0.5rem;"></i>
+          <p>Scanning Flash Drive storage...</p>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Modals -->
+  <div class="nas-modal-backdrop" id="nas-preview-modal" style="display: none;">
+    <div class="nas-modal-box">
+      <div class="nas-modal-head">
+        <div class="nas-modal-title" id="nas-preview-modal-title">File Preview</div>
+        <button type="button" class="mini-btn nas-modal-close" title="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="nas-modal-body" id="nas-preview-modal-body"></div>
+    </div>
+  </div>
+
+  <div class="nas-modal-backdrop" id="nas-qr-modal" style="display: none;">
+    <div class="nas-modal-box" style="max-width: 440px; text-align: center;">
+      <div class="nas-modal-head">
+        <div class="nas-modal-title"><i class="fa-solid fa-qrcode"></i> Mobile Remote Connect</div>
+        <button type="button" class="mini-btn nas-modal-close" title="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="nas-modal-body" style="padding: 2rem;">
+        <p style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 1.25rem;">
+          Scan with your smartphone camera to access your Flash Drive NAS from anywhere in the world:
+        </p>
+        <div style="background: #fff; padding: 12px; border-radius: 12px; display: inline-block; margin-bottom: 1.25rem;">
+          <img id="nas-qr-image" src="" alt="QR Code" style="width: 220px; height: 220px; display: block;">
+        </div>
+        <div id="nas-qr-url-text" style="font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: #38bdf8; word-break: break-all;"></div>
+      </div>
+    </div>
+  </div>
+
+<script src="nas.js"></script>
+</body>
+</html>

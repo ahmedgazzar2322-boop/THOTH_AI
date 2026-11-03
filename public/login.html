@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7BLJY0M8QF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-7BLJY0M8QF');
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -572,6 +581,9 @@
     }
   </style>
 
+  <!-- Universal Marketing Attribution & Conversion Tracker -->
+  <script src="/marketing-tracker.js"></script>
+
   <!-- Meta Pixel Code -->
   <script>
     !function(f,b,e,v,n,t,s)
@@ -1048,12 +1060,13 @@
       document.cookie = `scanner_token=${encodeURIComponent(data.token)}; path=/; max-age=2592000; SameSite=Lax`;
       document.cookie = `sabeq_token=${encodeURIComponent(data.token)}; path=/; max-age=2592000; SameSite=Lax`;
 
-      showAlert('Signed in successfully! Loading Sabeq Terminal...', 'success');
+      const isPaid = !!(data.user?.isDeveloper || data.user?.subscription?.active);
+      showAlert(isPaid ? 'Signed in successfully! Loading Sabeq Terminal...' : 'Signed in successfully! Loading Customer Hub...', 'success');
 
       setTimeout(() => {
         const params = new URLSearchParams(window.location.search);
         const reqRedirect = params.get('redirect');
-        const target = reqRedirect || '/terminal';
+        const target = reqRedirect || (isPaid ? '/terminal' : '/portal');
         window.location.href = target;
       }, 400);
     }
@@ -1436,11 +1449,20 @@
         document.cookie = `scanner_token=${encodeURIComponent(data.token)}; path=/; max-age=2592000; SameSite=Lax`;
         document.cookie = `sabeq_token=${encodeURIComponent(data.token)}; path=/; max-age=2592000; SameSite=Lax`;
 
-        showAlert('Email verified! Account activated. Loading terminal...', 'success');
+        // Dispatch Universal Marketing Registration Event (Meta, Google Ads, TikTok)
+        try {
+          if (window.SabeqTracker) {
+            window.SabeqTracker.updateUserMatch(data.user || { email: activeRegData.email, phone: activeRegData.phone, name: activeRegData.displayName });
+            window.SabeqTracker.completeRegistration({ method: 'email_otp' });
+          }
+        } catch (_) {}
+
+        const isPaid = !!(data.user?.isDeveloper || data.user?.subscription?.active);
+        showAlert('Email verified! Account activated. Loading portal...', 'success');
 
         setTimeout(() => {
           const params = new URLSearchParams(window.location.search);
-          const target = params.get('redirect') || data.redirect || '/terminal';
+          const target = params.get('redirect') || data.redirect || (isPaid ? '/terminal' : '/portal');
           window.location.href = target;
         }, 500);
       } catch (err) {
@@ -1684,6 +1706,7 @@
         }
         const user = result.user;
         const idToken = await user.getIdToken();
+        const googleIdToken = result.credential ? (result.credential.idToken || null) : null;
 
         if (btn) {
           btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Authorizing session...</span>';
@@ -1694,6 +1717,7 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             idToken,
+            googleIdToken,
             email: user.email,
             displayName: user.displayName,
             photoUrl: user.photoURL,
@@ -1721,7 +1745,8 @@
         setTimeout(() => {
           const params = new URLSearchParams(window.location.search);
           const reqRedirect = params.get('redirect');
-          const target = reqRedirect || data.redirect || '/terminal';
+          const isPaid = !!(data.user?.isDeveloper || data.user?.subscription?.active);
+          const target = reqRedirect || data.redirect || (isPaid ? '/terminal' : '/portal');
           window.location.href = target;
         }, 500);
       } catch (err) {
@@ -1750,12 +1775,14 @@
           if (redirectRes && redirectRes.user) {
             const user = redirectRes.user;
             const idToken = await user.getIdToken();
+            const googleIdToken = redirectRes.credential ? (redirectRes.credential.idToken || null) : null;
             showAlert('Authorizing Google session...', 'info');
             const res = await fetch('/api/auth/google', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
                 idToken,
+                googleIdToken,
                 email: user.email,
                 displayName: user.displayName,
                 photoUrl: user.photoURL,
@@ -1770,7 +1797,8 @@
               document.cookie = `sabeq_token=${encodeURIComponent(data.token)}; path=/; max-age=2592000; SameSite=Lax`;
               const params = new URLSearchParams(window.location.search);
               const reqRedirect = params.get('redirect');
-              window.location.href = reqRedirect || data.redirect || '/terminal';
+              const isPaid = !!(data.user?.isDeveloper || data.user?.subscription?.active);
+              window.location.href = reqRedirect || data.redirect || (isPaid ? '/terminal' : '/portal');
               return;
             }
           }

@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <!-- Core Bilingual Authority Hubs -->
+  <url>
+    <loc>https://sabeq.org/</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sabeq.org/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sabeq.org/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sabeq.org/"/>
+    <image:image>
+      <image:loc>https://sabeq.org/icons/sabeq_logo.jpg</image:loc>
+      <image:title>Sabeq Quantitative Intelligence Logo</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://sabeq.org/sabeq_desktop_screen.png</image:loc>
+      <image:title>Sabeq Terminal Desktop Cockpit</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://sabeq.org/ar</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sabeq.org/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sabeq.org/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sabeq.org/"/>
+    <image:image>
+      <image:loc>https://sabeq.org/sabeq_desktop_screen.png</image:loc>
+      <image:title>منصة سابق لتحليلات وتوصيات البورصة المصرية</image:title>
+    </image:image>
+  </url>
+
+  <!-- Market Indexes & Radar Hubs -->
+  <url>
+    <loc>https://sabeq.org/indices</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sabeq.org/indices"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sabeq.org/ar"/>
+  </url>
+  <url>
+    <loc>https://sabeq.org/indices/egx30</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sabeq.org/indices/egx30"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sabeq.org/ar"/>
+  </url>
+  <url>
+    <loc>https://sabeq.org/indices/egx70</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sabeq.org/indices/egx70"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sabeq.org/ar"/>
+  </url>
+
+  <!-- EGX Stocks Directory & Top Ticker Intelligence -->
+  <url>
+    <loc>https://sabeq.org/stocks</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sabeq.org/stocks"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sabeq.org/ar"/>
+  </url>
+  <url>
+    <loc>https://sabeq.org/stocks/COMI</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sabeq.org/stocks/COMI"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sabeq.org/ar"/>
+  </url>
+  <url>
+    <loc>https://sabeq.org/stocks/TMGH</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sabeq.org/stocks/TMGH"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sabeq.org/ar"/>
+  </url>
+  <url>
+    <loc>https://sabeq.org/stocks/SWDY</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sabeq.org/stocks/SWDY"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sabeq.org/ar"/>
+  </url>
+  <url>
+    <loc>https://sabeq.org/stocks/BTFH</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sabeq.org/stocks/BTFH"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sabeq.org/ar"/>
+  </url>
+  <url>
+    <loc>https://sabeq.org/stocks/FWRY</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sabeq.org/stocks/FWRY"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sabeq.org/ar"/>
+  </url>
+  <url>
+    <loc>https://sabeq.org/stocks/ABUK</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sabeq.org/stocks/ABUK"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sabeq.org/ar"/>
+  </url>
+  <url>
+    <loc>https://sabeq.org/stocks/EAST</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sabeq.org/stocks/EAST"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sabeq.org/ar"/>
+  </url>
+  <url>
+    <loc>https://sabeq.org/stocks/EFIH</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sabeq.org/stocks/EFIH"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sabeq.org/ar"/>
+  </url>
+  <url>
+    <loc>https://sabeq.org/stocks/HRHO</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sabeq.org/stocks/HRHO"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sabeq.org/ar"/>
+  </url>
+  <url>
+    <loc>https://sabeq.org/stocks/ESRS</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sabeq.org/stocks/ESRS"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sabeq.org/ar"/>
+  </url>
+  <!-- Quant Academy & Knowledge Base -->
+  <url>
+    <loc>https://sabeq.org/academy</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sabeq.org/academy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sabeq.org/ar"/>
+  </url>
+
+  <!-- Platform Authority & Commercial Pages -->
+  <url>
+    <loc>https://sabeq.org/pricing</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sabeq.org/pricing"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sabeq.org/ar"/>
+  </url>
+  <url>
+    <loc>https://sabeq.org/about</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sabeq.org/about"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sabeq.org/ar"/>
+  </url>
+  <url>
+    <loc>https://sabeq.org/contact</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sabeq.org/contact"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sabeq.org/ar"/>
+  </url>
+  <url>
+    <loc>https://sabeq.org/cli</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://sabeq.org/product</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://sabeq.org/privacy</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
+  </url>
+  <url>
+    <loc>https://sabeq.org/terms</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
+  </url>
+
+  <!-- 11 Programmatic Quantitative Landing Pages -->
+  <url>
+    <loc>https://sabeq.org/stock-market-signals</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sabeq.org/stock-market-signals"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sabeq.org/ar"/>
+  </url>
+  <url>
+    <loc>https://sabeq.org/swing-trading-signals</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sabeq.org/swing-trading-signals"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sabeq.org/ar"/>
+  </url>
+  <url>
+    <loc>https://sabeq.org/stock-market-app</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sabeq.org/stock-market-app"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sabeq.org/ar"/>
+  </url>
+  <url>
+    <loc>https://sabeq.org/stock-alerts</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sabeq.org/stock-alerts"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sabeq.org/ar"/>
+  </url>
+  <url>
+    <loc>https://sabeq.org/stock-screener</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sabeq.org/stock-screener"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sabeq.org/ar"/>
+  </url>
+  <url>
+    <loc>https://sabeq.org/stock-technical-analysis</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sabeq.org/stock-technical-analysis"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sabeq.org/ar"/>
+  </url>
+  <url>
+    <loc>https://sabeq.org/buy-and-sell-signals</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sabeq.org/buy-and-sell-signals"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sabeq.org/ar"/>
+  </url>
+  <url>
+    <loc>https://sabeq.org/stock-price-targets</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sabeq.org/stock-price-targets"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sabeq.org/ar"/>
+  </url>
+  <url>
+    <loc>https://sabeq.org/trading-analysis-software</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sabeq.org/trading-analysis-software"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sabeq.org/ar"/>
+  </url>
+  <url>
+    <loc>https://sabeq.org/investment-research-platform</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sabeq.org/investment-research-platform"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sabeq.org/ar"/>
+  </url>
+  <url>
+    <loc>https://sabeq.org/stock-trading-terminal</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sabeq.org/stock-trading-terminal"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sabeq.org/ar"/>
+  </url>
+</urlset>

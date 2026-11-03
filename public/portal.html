@@ -1,0 +1,2113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7BLJY0M8QF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-7BLJY0M8QF');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>بوابة العملاء والمستثمرين • Sabeq سابق | Customer &amp; Member Portal</title>
+  <meta name="description" content="البوابة الذكية لعملاء ومستثمري سابق: رادار البورصة المصرية اللحظي، قائمة المراقبة وحاسبة الأرباح، إشارات السوينج المؤسسية، ومتابعة حالة الاشتراكات.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/icons/sabeq_logo.svg">
+
+  <style>
+    :root {
+      --bg: #070B0E;
+      --bg-subtle: #0D1216;
+      --card: rgba(16, 23, 28, 0.75);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --card-hover: rgba(23, 33, 40, 0.9);
+      --accent: #B6E36C;
+      --accent-glow: rgba(182, 227, 108, 0.25);
+      --cyan: #38bdf8;
+      --cyan-glow: rgba(56, 189, 248, 0.25);
+      --gold: #FBBF24;
+      --gold-glow: rgba(251, 191, 36, 0.2);
+      --profit: #34D399;
+      --loss: #F87171;
+      --danger: #ef4444;
+      --text: #F8FAFC;
+      --text-muted: #94A3B8;
+      --text-subtle: #64748B;
+      --font-ar: 'Cairo', sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 26px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-ar);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      position: relative;
+      background-image: 
+        radial-gradient(circle 800px at 80% -10%, rgba(182, 227, 108, 0.07) 0%, transparent 60%),
+        radial-gradient(circle 700px at 20% 40%, rgba(56, 189, 248, 0.05) 0%, transparent 60%);
+    }
+
+    /* Top Sticky Navigation */
+    .portal-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(7, 11, 14, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--card-border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .nav-brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-title span {
+      color: var(--accent);
+      font-family: var(--font-en);
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .brand-tagline {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .nav-center-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--card-border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    .session-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--profit);
+      box-shadow: 0 0 10px var(--profit);
+      animation: pulse 2s infinite;
+    }
+
+    .session-dot.closed {
+      background: var(--text-subtle);
+      box-shadow: none;
+      animation: none;
+    }
+
+    .session-dot.danger {
+      background: var(--loss);
+      box-shadow: 0 0 10px var(--loss);
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.15); }
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-nav-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+    }
+
+    .btn-nav-action:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-nav-accent {
+      background: var(--accent);
+      color: #070B0E;
+      border-color: var(--accent);
+    }
+
+    .btn-nav-accent:hover {
+      background: #c9f57a;
+      border-color: #c9f57a;
+      box-shadow: 0 0 16px var(--accent-glow);
+    }
+
+    /* Main Container */
+    .portal-container {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 20px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* Customer Status & Welcome Hero */
+    .customer-hero {
+      background: linear-gradient(135deg, rgba(16, 23, 28, 0.9) 0%, rgba(13, 18, 22, 0.75) 100%);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-xl);
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .user-profile-wrap {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .user-avatar-circle {
+      width: 62px;
+      height: 62px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(182, 227, 108, 0.2), rgba(56, 189, 248, 0.15));
+      border: 2px solid rgba(182, 227, 108, 0.35);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 900;
+      font-family: var(--font-en);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .user-details h1 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .user-meta-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .user-meta-sub span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .tier-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .tier-free {
+      background: rgba(148, 163, 184, 0.12);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #CBD5E1;
+    }
+
+    .tier-pending {
+      background: rgba(251, 191, 36, 0.15);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      color: var(--gold);
+      animation: glowGold 2s infinite alternate;
+    }
+
+    .tier-vip {
+      background: rgba(52, 211, 153, 0.15);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: var(--profit);
+      box-shadow: 0 0 20px rgba(52, 211, 153, 0.2);
+    }
+
+    .tier-dev {
+      background: rgba(192, 132, 252, 0.15);
+      border: 1px solid rgba(192, 132, 252, 0.4);
+      color: #C084FC;
+    }
+
+    @keyframes glowGold {
+      from { box-shadow: 0 0 5px rgba(251, 191, 36, 0.2); }
+      to { box-shadow: 0 0 20px rgba(251, 191, 36, 0.4); }
+    }
+
+    /* Pending Verification Notice Card */
+    .pending-alert-card {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.12) 0%, rgba(245, 158, 11, 0.05) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .pending-alert-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .pending-icon-pulse {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(251, 191, 36, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: var(--gold);
+    }
+
+    /* VIP Banner when Active */
+    .vip-active-card {
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.12) 0%, rgba(16, 185, 129, 0.05) 100%);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    /* Unsubscribed / Free Banner */
+    .unsubscribed-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    /* Grid Layouts */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 992px) {
+      .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .portal-container { padding: 16px 14px 60px; }
+      .customer-hero { padding: 20px; }
+      .portal-nav { padding: 10px 14px; }
+      .nav-center-pill { display: none; }
+    }
+
+    /* Section Headers */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title i {
+      color: var(--accent);
+      font-size: 16px;
+    }
+
+    .section-subtitle {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Cards */
+    .portal-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: all 0.25s ease;
+      position: relative;
+    }
+
+    .portal-card:hover {
+      border-color: rgba(255, 255, 255, 0.15);
+      background: var(--card-hover);
+    }
+
+    /* Market Index Cards */
+    .index-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .index-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .index-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .index-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .index-price {
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #FFFFFF;
+    }
+
+    .index-change {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .change-pos {
+      background: rgba(52, 211, 153, 0.15);
+      color: var(--profit);
+    }
+
+    .change-neg {
+      background: rgba(248, 113, 113, 0.15);
+      color: var(--loss);
+    }
+
+    /* Session Timeline Progress Bar */
+    .session-timeline-card {
+      background: rgba(16, 23, 28, 0.85);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .timeline-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      position: relative;
+    }
+
+    @media (max-width: 768px) {
+      .timeline-steps {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .timeline-step {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .timeline-step.active {
+      border-color: var(--accent);
+      background: rgba(182, 227, 108, 0.08);
+      box-shadow: 0 0 16px rgba(182, 227, 108, 0.15);
+    }
+
+    .timeline-step.danger-window.active {
+      border-color: var(--danger);
+      background: rgba(239, 68, 68, 0.1);
+      box-shadow: 0 0 16px rgba(239, 68, 68, 0.2);
+    }
+
+    .step-time {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .step-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .step-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* Personal Stock Watchlist & Calculator */
+    .watchlist-section {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .stock-chips-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .stock-chip {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--card-border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text);
+    }
+
+    .stock-chip:hover {
+      background: rgba(182, 227, 108, 0.12);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .table-responsive {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--card-border);
+      background: rgba(13, 18, 22, 0.6);
+    }
+
+    .portal-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      font-size: 13px;
+    }
+
+    .portal-table th {
+      background: rgba(255, 255, 255, 0.03);
+      padding: 12px 16px;
+      font-weight: 800;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--card-border);
+      white-space: nowrap;
+    }
+
+    .portal-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    .portal-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .stock-symbol-tag {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      color: var(--accent);
+      font-size: 14px;
+    }
+
+    .input-cell {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 6px;
+      padding: 6px 10px;
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      width: 110px;
+      outline: none;
+      transition: border 0.2s ease;
+    }
+
+    .input-cell:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 8px var(--accent-glow);
+    }
+
+    .btn-delete-row {
+      background: transparent;
+      border: none;
+      color: var(--text-subtle);
+      cursor: pointer;
+      font-size: 14px;
+      padding: 6px;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-delete-row:hover {
+      color: var(--loss);
+      background: rgba(248, 113, 113, 0.1);
+    }
+
+    /* VIP Signal Cards with Lock Overlay */
+    .vip-signal-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.25s ease;
+    }
+
+    .vip-signal-card:hover {
+      border-color: rgba(182, 227, 108, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .signal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .signal-stock {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .signal-horizon-pill {
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--cyan);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .signal-targets-box {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .target-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+    }
+
+    .target-label {
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .target-val {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .target-val.locked {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px dashed rgba(255, 255, 255, 0.2);
+      color: var(--gold);
+      font-size: 11.5px;
+      font-family: var(--font-ar);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Anti-Bleeding Rules Cards */
+    .rule-card {
+      background: rgba(13, 18, 22, 0.7);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .rule-card:hover {
+      border-color: rgba(182, 227, 108, 0.3);
+      background: rgba(182, 227, 108, 0.04);
+    }
+
+    .rule-number {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .rule-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .rule-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* VIP Plans Pricing Cards */
+    .plan-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-xl);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    .plan-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 15px 35px -10px var(--accent-glow);
+    }
+
+    .plan-card.popular {
+      border-color: var(--accent);
+      background: linear-gradient(135deg, rgba(20, 29, 36, 0.9) 0%, rgba(13, 18, 22, 0.85) 100%);
+    }
+
+    .popular-tag {
+      position: absolute;
+      top: -12px;
+      left: 24px;
+      background: var(--accent);
+      color: #070B0E;
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px var(--accent-glow);
+    }
+
+    .plan-price-box {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .plan-price {
+      font-family: var(--font-mono);
+      font-size: 36px;
+      font-weight: 900;
+      color: #FFFFFF;
+    }
+
+    .plan-currency {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .plan-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .plan-features li {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .plan-features li i {
+      color: var(--accent);
+      font-size: 12px;
+    }
+
+    /* Support Card */
+    .support-card {
+      background: linear-gradient(135deg, rgba(16, 23, 28, 0.95) 0%, rgba(20, 30, 38, 0.85) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: var(--radius-xl);
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .support-info {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .support-avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.15);
+      border: 2px solid var(--cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: var(--cyan);
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #0E1418;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-xl);
+      max-width: 480px;
+      width: 100%;
+      padding: 28px;
+      position: relative;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.9);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .modal-close:hover { color: #FFFFFF; }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .form-input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      color: #FFFFFF;
+      font-size: 13px;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .form-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 10px var(--accent-glow);
+    }
+
+    /* Toast */
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      background: #11181D;
+      border: 1px solid var(--accent);
+      color: #FFFFFF;
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 3000;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Sticky Navigation -->
+  <header class="portal-nav">
+    <a href="/portal" class="nav-brand">
+      <img src="/icons/sabeq_logo.svg" alt="Sabeq سابق" onerror="this.src='/favicon.ico'">
+      <div class="brand-text">
+        <div class="brand-title">سابق <span>SABEQ</span></div>
+        <div class="brand-tagline">بوابة المستثمرين والعملاء • Member Hub</div>
+      </div>
+    </a>
+
+    <!-- Center Market Status Pill -->
+    <div class="nav-center-pill" id="navSessionPill">
+      <div class="session-dot" id="sessionStatusDot"></div>
+      <span id="sessionStatusLabel" style="font-weight: 700;">جاري قراءة حالة البورصة...</span>
+      <span style="color: var(--text-subtle);">&bull;</span>
+      <span id="cairoClock" style="font-family: var(--font-mono); color: var(--text-muted);">--:-- CLT</span>
+    </div>
+
+    <!-- Actions / User Auth -->
+    <div class="nav-actions">
+      <!-- If Authenticated -->
+      <div id="authActionsLoggedIn" style="display: none; align-items: center; gap: 10px;">
+        <button type="button" class="btn-nav-action" onclick="openAccountModal()">
+          <i class="fa-solid fa-user-gear"></i>
+          <span id="navDisplayName">حسابي</span>
+        </button>
+        <a href="/terminal" id="btnNavTerminal" class="btn-nav-action btn-nav-accent" style="display: none;">
+          <i class="fa-solid fa-bolt"></i>
+          <span>المنصة المباشرة</span>
+        </a>
+        <a href="/logout" class="btn-nav-action" title="تسجيل الخروج">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+        </a>
+      </div>
+
+      <!-- If Guest -->
+      <div id="authActionsGuest" style="display: flex; align-items: center; gap: 8px;">
+        <a href="/login" class="btn-nav-action">
+          <i class="fa-solid fa-right-to-bracket"></i>
+          <span>تسجيل الدخول</span>
+        </a>
+        <a href="/signup" class="btn-nav-action btn-nav-accent">
+          <i class="fa-solid fa-user-plus"></i>
+          <span>فتح حساب مجاني</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="portal-container">
+
+    <!-- HERO SECTION: USER PROFILE & SUBSCRIPTION STATUS -->
+    <section class="customer-hero" id="heroSection">
+      <div class="hero-top-row">
+        <div class="user-profile-wrap">
+          <div class="user-avatar-circle" id="heroAvatar">S</div>
+          <div class="user-details">
+            <h1 id="heroGreeting">مرحباً بك في منصة سابق 👋</h1>
+            <div class="user-meta-sub">
+              <span id="heroTierBadge" class="tier-badge tier-free">
+                <i class="fa-solid fa-circle-dot"></i> عضوية استكشافية مجانية
+              </span>
+              <span id="heroEmail"><i class="fa-solid fa-envelope"></i> جاري التحميل...</span>
+              <span id="heroPhone" style="display: none;"><i class="fa-solid fa-phone"></i> -</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;" id="heroActionBtns">
+          <a href="#upgradeSection" class="btn-nav-action btn-nav-accent" id="btnHeroUpgrade">
+            <i class="fa-solid fa-crown"></i>
+            <span>ترقية الحساب إلى VIP</span>
+          </a>
+          <a href="https://wa.me/201043031932" target="_blank" class="btn-nav-action" style="color: #25D366; border-color: rgba(37, 211, 102, 0.3);">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span>الدعم الفني المباشر</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- State 1: Pending Verification Banner (if receipt uploaded) -->
+      <div id="bannerPendingVerification" class="pending-alert-card" style="display: none;">
+        <div class="pending-alert-info">
+          <div class="pending-icon-pulse"><i class="fa-solid fa-clock-rotate-left"></i></div>
+          <div>
+            <div style="font-size: 15px; font-weight: 800; color: var(--gold);">إيصال الدفع قيد التحقق الإداري الفوري</div>
+            <div style="font-size: 12.5px; color: var(--text-muted); margin-top: 2px;">
+              رقم المرجع: <strong id="pendingRefCode" style="font-family: var(--font-mono); color: #FFFFFF;">-</strong> •
+              الباقة: <span id="pendingPlanTitle" style="color: #FFFFFF;">-</span> • 
+              يتم التفعيل في غضون 15-30 دقيقة أثناء ساعات العمل.
+            </div>
+          </div>
+        </div>
+        <a id="btnPendingWhatsApp" href="https://wa.me/201043031932" target="_blank" class="btn-nav-action" style="background: var(--gold); color: #070B0E; border-color: var(--gold);">
+          <i class="fa-brands fa-whatsapp"></i>
+          <span>تسريع التفعيل عبر واتساب</span>
+        </a>
+      </div>
+
+      <!-- State 2: VIP Active Banner -->
+      <div id="bannerVipActive" class="vip-active-card" style="display: none;">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <div style="width: 44px; height: 44px; border-radius: 12px; background: rgba(52, 211, 153, 0.18); display: flex; align-items: center; justify-content: center; font-size: 20px; color: var(--profit);">
+            <i class="fa-solid fa-certificate"></i>
+          </div>
+          <div>
+            <div style="font-size: 15px; font-weight: 800; color: var(--profit);">اشتراك VIP مفعل بالكامل • صلاحية غير محدودة</div>
+            <div style="font-size: 12.5px; color: var(--text-muted); margin-top: 2px;">
+              باقي على تجديد الاشتراك: <strong id="vipDaysLeft" style="font-family: var(--font-mono); color: #FFFFFF;">-</strong> يوماً • 
+              الوصول لكافة رادارات السوينج والسيولة مفتوح.
+            </div>
+          </div>
+        </div>
+        <a href="/terminal" class="btn-nav-action btn-nav-accent">
+          <i class="fa-solid fa-display"></i>
+          <span>فتح شاشة التداول المباشرة (Terminal)</span>
+        </a>
+      </div>
+
+      <!-- State 3: Free Unsubscribed Banner -->
+      <div id="bannerFreeUnsubscribed" class="unsubscribed-card">
+        <div>
+          <div style="font-size: 14px; font-weight: 800; color: #FFFFFF;">أنت مسجل في العضوية المجانية الاستكشافية</div>
+          <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">
+            تتيح لك العضوية المجانية رادار المؤشرات العام، ومتابعة حتى 5 أسهم في قائمتك الخاصة، والاطلاع على قواعد الأمان المؤسسية.
+          </div>
+        </div>
+        <a href="#upgradeSection" class="btn-nav-action" style="color: var(--accent); border-color: rgba(182, 227, 108, 0.3);">
+          <i class="fa-solid fa-arrow-down"></i>
+          <span>اكتشف باقات VIP</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- LIVE MARKET PULSE: EGX30 / EGX70 / TBONDS -->
+    <section>
+      <div class="section-head">
+        <div>
+          <div class="section-title"><i class="fa-solid fa-satellite-dish"></i> نبض البورصة المصرية اللحظي • EGX Radar</div>
+          <div class="section-subtitle">بيانات المؤشرات العامة والسيولة المؤسسية لجميع العملاء والمستثمرين</div>
+        </div>
+        <a href="/indices" class="btn-nav-action" style="font-size: 11.5px;">
+          <span>تقرير المؤشرات الموسع</span>
+          <i class="fa-solid fa-arrow-left"></i>
+        </a>
+      </div>
+
+      <div class="grid-3" id="indicesGrid">
+        <!-- EGX 30 Card -->
+        <div class="portal-card index-card">
+          <div class="index-head">
+            <div>
+              <div class="index-name">مؤشر EGX 30 الرئيسي</div>
+              <div class="index-sub">أكبر 30 شركة قيادية بالبورصة المصرية</div>
+            </div>
+            <div id="egx30ChangeBadge" class="index-change change-pos">+1.41%</div>
+          </div>
+          <div class="index-price" id="egx30Price">31,924.38</div>
+          <div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); border-top: 1px solid var(--card-border); padding-top: 10px;">
+            <span>التقييم الكمي: <strong id="egx30Verdict" style="color: var(--profit);">شراء مؤكد (A+)</strong></span>
+            <span>قوة المؤشر: <strong id="egx30Score" style="font-family: var(--font-mono); color: #FFFFFF;">96/100</strong></span>
+          </div>
+        </div>
+
+        <!-- EGX 70 Card -->
+        <div class="portal-card index-card">
+          <div class="index-head">
+            <div>
+              <div class="index-name">مؤشر EGX 70 EWI</div>
+              <div class="index-sub">الشركات الصغيرة والمتوسطة متساوية الأوزان</div>
+            </div>
+            <div id="egx70ChangeBadge" class="index-change change-pos">+0.95%</div>
+          </div>
+          <div class="index-price" id="egx70Price">8,054.12</div>
+          <div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); border-top: 1px solid var(--card-border); padding-top: 10px;">
+            <span>التقييم الكمي: <strong id="egx70Verdict" style="color: var(--cyan);">شراء تكتيكي</strong></span>
+            <span>السيولة الفردية: <strong id="egx70Score" style="font-family: var(--font-mono); color: #FFFFFF;">88/100</strong></span>
+          </div>
+        </div>
+
+        <!-- Risk-Free Rate / T-Bonds -->
+        <div class="portal-card index-card">
+          <div class="index-head">
+            <div>
+              <div class="index-name">عائد أذون الخزانة المصرية</div>
+              <div class="index-sub">سعر الفائدة الخالي من المخاطر (CBE Benchmark)</div>
+            </div>
+            <div class="index-change" style="background: rgba(251, 191, 36, 0.15); color: var(--gold);">27.25% سنوياً</div>
+          </div>
+          <div class="index-price" style="color: var(--gold);">24.50% - 27.25%</div>
+          <div style="font-size: 12px; color: var(--text-muted); border-top: 1px solid var(--card-border); padding-top: 10px;">
+            <span>مقياس الفرصة البديلة: لا تقبل بصفقة في الأسهم بعائد متوقع أقل من 15% - 20%.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRADING SESSION TIMELINE & MARGIN ALERT -->
+    <section>
+      <div class="session-timeline-card">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+          <div>
+            <div style="font-size: 15px; font-weight: 800; color: #FFFFFF; display: flex; align-items: center; gap: 8px;">
+              <i class="fa-solid fa-clock" style="color: var(--accent);"></i>
+              <span>مراحل جلسة تداول البورصة المصرية وخريطة المخاطر اليومية</span>
+            </div>
+            <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">
+              التزامك بأوقات التداول يحميك من فخاخ الافتتاح ودوامات التسييل الإجباري.
+            </div>
+          </div>
+          <div id="timelineWarningBox" style="font-size: 12px; font-weight: 700; color: var(--gold); display: none;">
+            <i class="fa-solid fa-triangle-exclamation"></i> <span id="timelineWarningText">-</span>
+          </div>
+        </div>
+
+        <div class="timeline-steps">
+          <div class="timeline-step" id="step-open-surge">
+            <span class="step-time">10:00 - 10:15 ص</span>
+            <span class="step-title">اندفاع الافتتاح (FOMO)</span>
+            <span class="step-badge" style="color: var(--loss);">⛔ يُمنع الشراء نهائياً</span>
+          </div>
+
+          <div class="timeline-step" id="step-continuous">
+            <span class="step-time">10:15 - 12:30 م</span>
+            <span class="step-title">الجلسة الصباحية المستمرة</span>
+            <span class="step-badge" style="color: var(--profit);">🟢 منطقة التداول الطبيعي</span>
+          </div>
+
+          <div class="timeline-step danger-window" id="step-margin-cascade">
+            <span class="step-time">12:30 - 01:30 م</span>
+            <span class="step-title">تسييل المارجن (Margin Call)</span>
+            <span class="step-badge" style="color: var(--danger);">🚨 بيع جبري للسمسرة</span>
+          </div>
+
+          <div class="timeline-step" id="step-closing-session">
+            <span class="step-time">01:30 - 02:15 م</span>
+            <span class="step-title">الجلسة المسائية والارتداد</span>
+            <span class="step-badge" style="color: var(--cyan);">⚡ استقرار الأسعار</span>
+          </div>
+
+          <div class="timeline-step" id="step-closing-auction">
+            <span class="step-time">02:15 - 02:30 م</span>
+            <span class="step-title">مزاد الإغلاق (Closing)</span>
+            <span class="step-badge" style="color: var(--text-muted);">🔒 تسوية صفقات اليوم</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FREE CUSTOMER FEATURE: PERSONAL WATCHLIST & P&L CALCULATOR -->
+    <section class="watchlist-section">
+      <div class="section-head">
+        <div>
+          <div class="section-title"><i class="fa-solid fa-table-list"></i> قائمة المراقبة وحاسبة الأرباح الشخصية (مجاناً)</div>
+          <div class="section-subtitle">أضف حتى 5 أسهم، أدخل سعر الشراء وعدد الأسهم لاحتساب أرباحك الحالية لحظياً</div>
+        </div>
+        <div style="font-size: 12px; color: var(--text-muted);">
+          الأسهم المضافة: <strong id="watchlistCount" style="color: var(--accent);">0</strong> / 5
+        </div>
+      </div>
+
+      <!-- Quick Add Stock Chips -->
+      <div style="background: rgba(16, 23, 28, 0.6); border: 1px solid var(--card-border); border-radius: var(--radius-md); padding: 14px;">
+        <div style="font-size: 11.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 8px;">
+          إضافة سريعة بنقرة واحدة من الأسهم السائلة:
+        </div>
+        <div class="stock-chips-row" id="quickChipsContainer">
+          <!-- Rendered via JS -->
+        </div>
+
+        <!-- Custom Add Input -->
+        <div style="display: flex; gap: 8px; max-width: 400px; margin-top: 8px;">
+          <input type="text" id="inputCustomSymbol" class="form-input" placeholder="اكتب رمز السهم (مثال: COMI, CICH, SWDY)..." style="text-transform: uppercase;">
+          <button type="button" class="btn-nav-action btn-nav-accent" onclick="addCustomStockFromInput()">
+            <i class="fa-solid fa-plus"></i>
+            <span>إضافة</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Watchlist Table -->
+      <div class="table-responsive">
+        <table class="portal-table">
+          <thead>
+            <tr>
+              <th>السهم</th>
+              <th>السعر اللحظي</th>
+              <th>التغير اليومي</th>
+              <th>سعر الشراء (EGP)</th>
+              <th>عدد الأسهم</th>
+              <th>إجمالي التكلفة</th>
+              <th>القيمة الحالية</th>
+              <th>صافي الربح / الخسارة</th>
+              <th style="text-align: center;">حذف</th>
+            </tr>
+          </thead>
+          <tbody id="watchlistTbody">
+            <tr>
+              <td colspan="9" style="text-align: center; color: var(--text-muted); padding: 30px;">
+                <i class="fa-solid fa-folder-open fa-2x" style="opacity: 0.3; margin-bottom: 10px;"></i><br>
+                قائمة مراقبتك فارغة حالياً. انقر على أي سهم من الأسهم أعلاه لإضافته وحساب أرباحك فوراً.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Portfolio Summary Strip -->
+      <div class="grid-3" id="portfolioSummaryStrip" style="display: none;">
+        <div class="portal-card" style="padding: 16px;">
+          <div style="font-size: 11.5px; color: var(--text-muted); font-weight: 700;">إجمالي التكلفة الاستثمارية</div>
+          <div id="sumTotalCost" style="font-family: var(--font-mono); font-size: 20px; font-weight: 800; color: #FFFFFF; margin-top: 4px;">0 EGP</div>
+        </div>
+
+        <div class="portal-card" style="padding: 16px;">
+          <div style="font-size: 11.5px; color: var(--text-muted); font-weight: 700;">القيمة السوقية الحالية</div>
+          <div id="sumCurrentVal" style="font-family: var(--font-mono); font-size: 20px; font-weight: 800; color: var(--cyan); margin-top: 4px;">0 EGP</div>
+        </div>
+
+        <div class="portal-card" style="padding: 16px;">
+          <div style="font-size: 11.5px; color: var(--text-muted); font-weight: 700;">صافي العائد الإجمالي (P&amp;L)</div>
+          <div id="sumNetPnl" style="font-family: var(--font-mono); font-size: 20px; font-weight: 800; color: var(--profit); margin-top: 4px;">0 EGP (+0.0%)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIP CONFLUENCE SIGNALS TEASER -->
+    <section>
+      <div class="section-head">
+        <div>
+          <div class="section-title"><i class="fa-solid fa-bolt-lightning"></i> رادار صفقات السوينج المؤسسية (Confluence Signals)</div>
+          <div class="section-subtitle">نماذج حية تم رصدها بواسطة محرك الذكاء الاصطناعي لاقتناص موجات +10% إلى +25%</div>
+        </div>
+        <a href="#upgradeSection" class="btn-nav-action btn-nav-accent" style="font-size: 12px;">
+          <i class="fa-solid fa-lock-open"></i>
+          <span>فتح الأهداف بالكامل</span>
+        </a>
+      </div>
+
+      <div class="grid-3" id="vipSignalsGrid">
+        <!-- Rendered dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- INSTITUTIONAL ANTI-BLEEDING MANIFESTO -->
+    <section>
+      <div class="section-head">
+        <div>
+          <div class="section-title"><i class="fa-solid fa-shield-halved"></i> ميثاق سابق لحماية رأس المال • القواعد الـ 7 الذهبية</div>
+          <div class="section-subtitle">دستور صارم تم وضعه لمنع حرق السيولة في البورصة المصرية وتحقيق نمو تراكمي آمن</div>
+        </div>
+      </div>
+
+      <div class="grid-3" id="rulesGrid">
+        <!-- Rendered dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- VIP UPGRADE & PRICING PLANS -->
+    <section id="upgradeSection">
+      <div class="section-head" style="text-align: center; flex-direction: column; align-items: center; margin-bottom: 24px;">
+        <div class="section-title" style="font-size: 24px;"><i class="fa-solid fa-crown" style="color: var(--gold);"></i> باقات الاشتراك في منصة سابق VIP</div>
+        <div class="section-subtitle" style="font-size: 14px; max-width: 600px; text-align: center; margin-top: 4px;">
+          انضم لنخبة متداولي البورصة المصرية واحصل على إشارات الشراء المباشرة وأهداف الربح ووقف الخسارة ورادارات السيولة الذكية.
+        </div>
+      </div>
+
+      <div class="grid-3" id="plansGrid">
+        <!-- Rendered dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- DIRECT SUPPORT & WHATSAPP CONCIERGE -->
+    <section>
+      <div class="support-card">
+        <div class="support-info">
+          <div class="support-avatar"><i class="fa-solid fa-headset"></i></div>
+          <div>
+            <div style="font-size: 18px; font-weight: 800; color: #FFFFFF;">مكتب دعم وتوجيه عملاء سابق (Customer Concierge)</div>
+            <div style="font-size: 13px; color: var(--text-muted); margin-top: 2px;">
+              فريقنا ومؤسس المنصة متاحون لمساعدتك والإجابة على أي استفسارات أو تأكيد إيصالات الدفع.
+            </div>
+            <div style="font-size: 12px; color: var(--cyan); margin-top: 4px;">
+              <i class="fa-regular fa-clock"></i> مواعيد العمل: يومياً من 9:00 صباحاً حتى 11:00 مساءً بتوقيت القاهرة
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <a href="https://wa.me/201043031932?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B3%D8%A7%D8%A8%D9%82%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%D8%A7%D8%AA" target="_blank" class="btn-nav-action" style="background: #25D366; color: #070B0E; border-color: #25D366; font-size: 13.5px; padding: 10px 20px;">
+            <i class="fa-brands fa-whatsapp fa-lg"></i>
+            <span>محادثة واتساب مباشرة</span>
+          </a>
+          <a href="mailto:Support@sabeq.org" class="btn-nav-action" style="font-size: 13px; padding: 10px 18px;">
+            <i class="fa-solid fa-envelope"></i>
+            <span>Support@sabeq.org</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ACCOUNT SETTINGS MODAL -->
+  <div class="modal-overlay" id="accountModal">
+    <div class="modal-box">
+      <button type="button" class="modal-close" onclick="closeAccountModal()"><i class="fa-solid fa-xmark"></i></button>
+      <div style="font-size: 18px; font-weight: 800; color: #FFFFFF; margin-bottom: 6px;">
+        <i class="fa-solid fa-user-pen" style="color: var(--accent);"></i> إعدادات حساب العميل
+      </div>
+      <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 20px;">
+        تحديث الاسم ورقم الهاتف وكلمة المرور
+      </div>
+
+      <form id="accountForm" onsubmit="handleAccountFormSubmit(event)">
+        <div class="form-group">
+          <label class="form-label">الاسم المعروض (Display Name)</label>
+          <input type="text" id="accInputName" class="form-input" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">رقم الهاتف (WhatsApp / Phone)</label>
+          <input type="text" id="accInputPhone" class="form-input" placeholder="01XXXXXXXXX">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">البريد الإلكتروني (غير قابل للتعديل)</label>
+          <input type="email" id="accInputEmail" class="form-input" readonly style="opacity: 0.6; cursor: not-allowed;">
+        </div>
+
+        <div style="border-top: 1px solid var(--card-border); padding-top: 14px; margin-top: 16px;">
+          <div style="font-size: 12.5px; font-weight: 700; color: #FFFFFF; margin-bottom: 10px;">تغيير كلمة المرور (اختياري)</div>
+          <div class="form-group">
+            <label class="form-label">كلمة المرور الحالية</label>
+            <input type="password" id="accInputCurrentPass" class="form-input" placeholder="••••••••">
+          </div>
+          <div class="form-group">
+            <label class="form-label">كلمة المرور الجديدة</label>
+            <input type="password" id="accInputNewPass" class="form-input" placeholder="••••••••">
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-top: 20px;">
+          <button type="submit" class="btn-nav-action btn-nav-accent" id="btnSaveAccount" style="flex: 1; justify-content: center; padding: 10px;">
+            <span>حفظ التعديلات</span>
+          </button>
+          <button type="button" class="btn-nav-action" onclick="closeAccountModal()">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-msg" id="toastMsg">
+    <i class="fa-solid fa-circle-check" style="color: var(--accent);"></i>
+    <span id="toastText">تم بنجاح!</span>
+  </div>
+
+  <!-- CLIENT SCRIPT -->
+  <script>
+    // State Store
+    const state = {
+      user: null,
+      marketClock: null,
+      indices: [],
+      quotes: [],
+      vipSignals: [],
+      plans: [],
+      antiBleedingRules: [],
+      watchlist: [] // [{ symbol, nameAr, entryPrice, shares }]
+    };
+
+    // Initialize Page
+    document.addEventListener('DOMContentLoaded', () => {
+      loadSavedWatchlist();
+      fetchPortalData();
+      setInterval(fetchPortalData, 25000); // refresh every 25s
+    });
+
+    // Fetch All Portal Data
+    async function fetchPortalData() {
+      try {
+        const res = await fetch('/api/client/portal-data', { credentials: 'include' });
+        if (!res.ok) throw new Error('فشل جلب بيانات البوابة');
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || 'خطأ غير متوقع');
+
+        state.user = data.user;
+        state.marketClock = data.marketClock;
+        state.indices = data.indices || [];
+        state.quotes = data.quotes || [];
+        state.vipSignals = data.vipSignalsTeaser || [];
+        state.plans = data.plans || [];
+        state.antiBleedingRules = data.antiBleedingRules || [];
+
+        renderNavbar();
+        renderHero();
+        renderMarketClock();
+        renderIndices();
+        renderQuickChips();
+        renderWatchlistTable();
+        renderVipSignals();
+        renderAntiBleedingRules();
+        renderPlans();
+      } catch (err) {
+        console.error('[Portal Fetch Error]:', err);
+      }
+    }
+
+    // Render Navigation & Auth Pill
+    function renderNavbar() {
+      const u = state.user;
+      const loggedInWrap = document.getElementById('authActionsLoggedIn');
+      const guestWrap = document.getElementById('authActionsGuest');
+      const navDisplayName = document.getElementById('navDisplayName');
+      const btnNavTerminal = document.getElementById('btnNavTerminal');
+
+      if (u) {
+        loggedInWrap.style.display = 'flex';
+        guestWrap.style.display = 'none';
+        navDisplayName.textContent = u.displayName || u.email.split('@')[0];
+        
+        // Show Terminal button if active or dev
+        const isVip = !!(u.isDeveloper || (u.subscription && u.subscription.active));
+        btnNavTerminal.style.display = isVip ? 'inline-flex' : 'none';
+      } else {
+        loggedInWrap.style.display = 'none';
+        guestWrap.style.display = 'flex';
+      }
+    }
+
+    // Render Hero & Membership Status
+    function renderHero() {
+      const u = state.user;
+      const avatar = document.getElementById('heroAvatar');
+      const greeting = document.getElementById('heroGreeting');
+      const tierBadge = document.getElementById('heroTierBadge');
+      const emailSpan = document.getElementById('heroEmail');
+      const phoneSpan = document.getElementById('heroPhone');
+      
+      const bannerPending = document.getElementById('bannerPendingVerification');
+      const bannerVip = document.getElementById('bannerVipActive');
+      const bannerFree = document.getElementById('bannerFreeUnsubscribed');
+      const btnHeroUpgrade = document.getElementById('btnHeroUpgrade');
+
+      if (!u) {
+        // Guest mode
+        avatar.textContent = 'G';
+        greeting.textContent = 'أهلاً بك في منصة سابق للاستثمار والتحليل الكمي 👋';
+        tierBadge.className = 'tier-badge tier-free';
+        tierBadge.innerHTML = '<i class="fa-solid fa-user"></i> زائر جديد';
+        emailSpan.innerHTML = '<a href="/login" style="color:var(--accent); text-decoration:none;">سجل دخولك</a> للاحتفاظ بقائمتك ومتابعة صفقاتك';
+        phoneSpan.style.display = 'none';
+
+        bannerPending.style.display = 'none';
+        bannerVip.style.display = 'none';
+        bannerFree.style.display = 'flex';
+        return;
+      }
+
+      // Logged in
+      const name = u.displayName || u.email.split('@')[0];
+      avatar.textContent = name.charAt(0).toUpperCase();
+      greeting.textContent = `مرحباً، ${name} 👋`;
+      emailSpan.innerHTML = `<i class="fa-solid fa-envelope"></i> ${u.email}`;
+      
+      if (u.phone) {
+        phoneSpan.style.display = 'inline-flex';
+        phoneSpan.innerHTML = `<i class="fa-solid fa-phone"></i> ${u.phone}`;
+      } else {
+        phoneSpan.style.display = 'none';
+      }
+
+      const sub = u.subscription || { status: 'unpaid', active: false };
+      const pending = u.pendingPayment;
+
+      if (pending && pending.status === 'pending') {
+        // Pending verification
+        tierBadge.className = 'tier-badge tier-pending';
+        tierBadge.innerHTML = '<i class="fa-solid fa-hourglass-half"></i> قيد المراجعة الفورية';
+        
+        bannerPending.style.display = 'flex';
+        bannerVip.style.display = 'none';
+        bannerFree.style.display = 'none';
+
+        document.getElementById('pendingRefCode').textContent = pending.referenceNumber || pending.id;
+        document.getElementById('pendingPlanTitle').textContent = pending.planTitle || pending.planTier || 'باقة VIP';
+
+        const waBtn = document.getElementById('btnPendingWhatsApp');
+        const text = encodeURIComponent(`مرحباً سابق، قمت بتحويل الاشتراك ورقم العملية هو ${pending.referenceNumber || pending.id}. يرجى تأكيد التفعيل لحسابي: ${u.email}`);
+        waBtn.href = `https://wa.me/201043031932?text=${text}`;
+
+      } else if (u.isDeveloper || sub.active) {
+        // VIP / Developer Active
+        tierBadge.className = `tier-badge ${u.isDeveloper ? 'tier-dev' : 'tier-vip'}`;
+        tierBadge.innerHTML = `<i class="fa-solid fa-certificate"></i> ${u.isDeveloper ? 'حساب المطور الرئيسي' : 'مشترك VIP نشط'}`;
+
+        bannerPending.style.display = 'none';
+        bannerVip.style.display = 'flex';
+        bannerFree.style.display = 'none';
+
+        document.getElementById('vipDaysLeft').textContent = sub.daysLeft !== undefined ? sub.daysLeft : '30';
+        btnHeroUpgrade.style.display = 'none';
+
+      } else {
+        // Free / Unsubscribed
+        tierBadge.className = 'tier-badge tier-free';
+        tierBadge.innerHTML = '<i class="fa-solid fa-circle-dot"></i> عضوية استكشافية مجانية';
+
+        bannerPending.style.display = 'none';
+        bannerVip.style.display = 'none';
+        bannerFree.style.display = 'flex';
+      }
+    }
+
+    // Render Market Clock & Session Timeline
+    function renderMarketClock() {
+      const mc = state.marketClock;
+      if (!mc) return;
+
+      document.getElementById('cairoClock').textContent = mc.timeStr || '--:--';
+      const label = document.getElementById('sessionStatusLabel');
+      const dot = document.getElementById('sessionStatusDot');
+
+      label.textContent = mc.phaseNameAr || 'مغلق';
+      
+      dot.className = 'session-dot';
+      if (!mc.isOpen) {
+        dot.classList.add('closed');
+      } else if (mc.phase === 'MARGIN_CASCADE_WINDOW' || mc.phase === 'OPENING_SURGE') {
+        dot.classList.add('danger');
+      }
+
+      // Update Session Timeline Steps
+      const steps = [
+        { id: 'step-open-surge', phase: 'OPENING_SURGE' },
+        { id: 'step-continuous', phase: 'CONTINUOUS_SESSION' },
+        { id: 'step-margin-cascade', phase: 'MARGIN_CASCADE_WINDOW' },
+        { id: 'step-closing-session', phase: 'CLOSING_SESSION' },
+        { id: 'step-closing-auction', phase: 'CLOSING_AUCTION' }
+      ];
+
+      steps.forEach(s => {
+        const el = document.getElementById(s.id);
+        if (el) {
+          if (mc.phase === s.phase) {
+            el.classList.add('active');
+          } else {
+            el.classList.remove('active');
+          }
+        }
+      });
+
+      // Warning Box
+      const warnBox = document.getElementById('timelineWarningBox');
+      const warnText = document.getElementById('timelineWarningText');
+      if (mc.phaseWarning) {
+        warnBox.style.display = 'inline-flex';
+        warnText.textContent = mc.phaseWarning;
+      } else {
+        warnBox.style.display = 'none';
+      }
+    }
+
+    // Render EGX Indices
+    function renderIndices() {
+      const idxs = state.indices;
+      if (!Array.isArray(idxs)) return;
+
+      const egx30 = idxs.find(i => i.id === 'EGX30');
+      if (egx30) {
+        document.getElementById('egx30Price').textContent = Number(egx30.currentPrice).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const chgEl = document.getElementById('egx30ChangeBadge');
+        const pct = egx30.dayChangePct;
+        chgEl.textContent = (pct >= 0 ? '+' : '') + pct.toFixed(2) + '%';
+        chgEl.className = `index-change ${pct >= 0 ? 'change-pos' : 'change-neg'}`;
+        document.getElementById('egx30Verdict').textContent = egx30.verdictAr || 'إيجابي';
+        document.getElementById('egx30Score').textContent = `${egx30.confluenceScore || 90}/100`;
+      }
+
+      const egx70 = idxs.find(i => i.id === 'EGX70');
+      if (egx70) {
+        document.getElementById('egx70Price').textContent = Number(egx70.currentPrice).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const chgEl = document.getElementById('egx70ChangeBadge');
+        const pct = egx70.dayChangePct;
+        chgEl.textContent = (pct >= 0 ? '+' : '') + pct.toFixed(2) + '%';
+        chgEl.className = `index-change ${pct >= 0 ? 'change-pos' : 'change-neg'}`;
+        document.getElementById('egx70Verdict').textContent = egx70.verdictAr || 'إيجابي';
+        document.getElementById('egx70Score').textContent = `${egx70.confluenceScore || 85}/100`;
+      }
+    }
+
+    // Render Quick Stock Chips
+    function renderQuickChips() {
+      const container = document.getElementById('quickChipsContainer');
+      const symbols = state.quotes.slice(0, 10);
+      if (!symbols.length) return;
+
+      container.innerHTML = symbols.map(s => {
+        const inWatchlist = state.watchlist.some(w => w.symbol === s.symbol);
+        return `
+          <button type="button" class="stock-chip" onclick="toggleStockInWatchlist('${s.symbol}')" style="${inWatchlist ? 'border-color:var(--accent); background:rgba(182,227,108,0.15); color:var(--accent);' : ''}">
+            <i class="fa-solid ${inWatchlist ? 'fa-check' : 'fa-plus'}"></i>
+            <span>${s.symbol}</span>
+            <small style="opacity:0.7;">(${s.price} EGP)</small>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // Load Watchlist from LocalStorage
+    function loadSavedWatchlist() {
+      try {
+        const saved = localStorage.getItem('sabeq_customer_watchlist');
+        if (saved) {
+          state.watchlist = JSON.parse(saved);
+        } else {
+          // Default initial set for new visitors
+          state.watchlist = [
+            { symbol: 'COMI', nameAr: 'التجاري الدولي', entryPrice: 90.00, shares: 100 },
+            { symbol: 'CICH', nameAr: 'سي آي كابيتال', entryPrice: 6.50, shares: 1500 }
+          ];
+        }
+      } catch (_) {
+        state.watchlist = [];
+      }
+    }
+
+    // Save Watchlist to LocalStorage
+    function saveWatchlist() {
+      try {
+        localStorage.setItem('sabeq_customer_watchlist', JSON.stringify(state.watchlist));
+      } catch (_) {}
+    }
+
+    // Toggle stock from quick chips
+    function toggleStockInWatchlist(sym) {
+      const idx = state.watchlist.findIndex(w => w.symbol === sym);
+      if (idx > -1) {
+        state.watchlist.splice(idx, 1);
+        showToast(`تمت إزالة ${sym} من قائمتك`);
+      } else {
+        if (state.watchlist.length >= 5) {
+          alert('الحد الأقصى للعضوية المجانية هو 5 أسهم. يمكنك الترقية إلى VIP لمتابعة غير محدودة لجميع أسهم السوق!');
+          return;
+        }
+        const q = state.quotes.find(item => item.symbol === sym);
+        const price = q ? q.price : 10.0;
+        state.watchlist.push({
+          symbol: sym,
+          nameAr: q ? q.nameAr : sym,
+          entryPrice: price,
+          shares: 100
+        });
+        showToast(`تمت إضافة ${sym} إلى قائمتك`);
+      }
+      saveWatchlist();
+      renderQuickChips();
+      renderWatchlistTable();
+    }
+
+    // Add Custom Stock from input
+    function addCustomStockFromInput() {
+      const input = document.getElementById('inputCustomSymbol');
+      const sym = (input.value || '').trim().toUpperCase();
+      if (!sym) return;
+
+      if (state.watchlist.length >= 5) {
+        alert('الحد الأقصى للعضوية المجانية هو 5 أسهم. يمكنك الترقية إلى VIP لمتابعة غير محدودة!');
+        return;
+      }
+
+      if (state.watchlist.some(w => w.symbol === sym)) {
+        alert('هذا السهم موجود بالفعل في قائمتك.');
+        return;
+      }
+
+      const q = state.quotes.find(item => item.symbol === sym);
+      state.watchlist.push({
+        symbol: sym,
+        nameAr: q ? q.nameAr : sym,
+        entryPrice: q ? q.price : 20.0,
+        shares: 100
+      });
+
+      input.value = '';
+      saveWatchlist();
+      renderQuickChips();
+      renderWatchlistTable();
+      showToast(`تمت إضافة ${sym} بنجاح`);
+    }
+
+    // Delete Stock from table
+    function removeStock(sym) {
+      state.watchlist = state.watchlist.filter(w => w.symbol !== sym);
+      saveWatchlist();
+      renderQuickChips();
+      renderWatchlistTable();
+      showToast(`تم حذف ${sym}`);
+    }
+
+    // Update row inputs
+    function updateWatchlistRow(sym, field, val) {
+      const item = state.watchlist.find(w => w.symbol === sym);
+      if (item) {
+        item[field] = parseFloat(val) || 0;
+        saveWatchlist();
+        renderWatchlistTable();
+      }
+    }
+
+    // Render Watchlist Table & Recalculate Portfolio
+    function renderWatchlistTable() {
+      const tbody = document.getElementById('watchlistTbody');
+      const countEl = document.getElementById('watchlistCount');
+      const summaryStrip = document.getElementById('portfolioSummaryStrip');
+      countEl.textContent = state.watchlist.length;
+
+      if (!state.watchlist.length) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="9" style="text-align: center; color: var(--text-muted); padding: 30px;">
+              <i class="fa-solid fa-folder-open fa-2x" style="opacity: 0.3; margin-bottom: 10px;"></i><br>
+              قائمة مراقبتك فارغة حالياً. انقر على أي سهم من الأسهم أعلاه لإضافته وحساب أرباحك فوراً.
+            </td>
+          </tr>
+        `;
+        summaryStrip.style.display = 'none';
+        return;
+      }
+
+      let totalCostSum = 0;
+      let currentValSum = 0;
+
+      const rowsHtml = state.watchlist.map(item => {
+        const q = state.quotes.find(quote => quote.symbol === item.symbol) || { price: item.entryPrice || 10, changePct: 0 };
+        const livePrice = q.price || item.entryPrice || 0;
+        const changePct = q.changePct || 0;
+        const entryPrice = Number(item.entryPrice) || 0;
+        const shares = Number(item.shares) || 0;
+
+        const rowCost = entryPrice * shares;
+        const rowCurrentVal = livePrice * shares;
+        const rowPnl = rowCurrentVal - rowCost;
+        const rowPnlPct = rowCost > 0 ? (rowPnl / rowCost) * 100 : 0;
+
+        totalCostSum += rowCost;
+        currentValSum += rowCurrentVal;
+
+        const isProfit = rowPnl >= 0;
+
+        return `
+          <tr>
+            <td>
+              <div style="display:flex; flex-direction:column;">
+                <span class="stock-symbol-tag">${item.symbol}</span>
+                <span style="font-size:11.5px; color:var(--text-muted);">${item.nameAr || item.symbol}</span>
+              </div>
+            </td>
+            <td>
+              <strong style="font-family:var(--font-mono); color:#FFFFFF;">${livePrice.toFixed(2)} EGP</strong>
+            </td>
+            <td>
+              <span class="index-change ${changePct >= 0 ? 'change-pos' : 'change-neg'}" style="font-size:11.5px;">
+                ${changePct >= 0 ? '+' : ''}${changePct.toFixed(1)}%
+              </span>
+            </td>
+            <td>
+              <input type="number" step="0.01" class="input-cell" value="${entryPrice}" onchange="updateWatchlistRow('${item.symbol}', 'entryPrice', this.value)">
+            </td>
+            <td>
+              <input type="number" step="1" class="input-cell" value="${shares}" onchange="updateWatchlistRow('${item.symbol}', 'shares', this.value)">
+            </td>
+            <td style="font-family:var(--font-mono); color:#CBD5E1;">
+              ${rowCost.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} EGP
+            </td>
+            <td style="font-family:var(--font-mono); color:var(--cyan); font-weight:700;">
+              ${rowCurrentVal.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} EGP
+            </td>
+            <td>
+              <div style="display:flex; flex-direction:column;">
+                <span style="font-family:var(--font-mono); font-weight:800; color:${isProfit ? 'var(--profit)' : 'var(--loss)'};">
+                  ${isProfit ? '+' : ''}${rowPnl.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} EGP
+                </span>
+                <small style="font-family:var(--font-mono); font-size:11px; color:${isProfit ? 'var(--profit)' : 'var(--loss)'};">
+                  (${isProfit ? '+' : ''}${rowPnlPct.toFixed(1)}%)
+                </small>
+              </div>
+            </td>
+            <td style="text-align:center;">
+              <button type="button" class="btn-delete-row" title="حذف السهم" onclick="removeStock('${item.symbol}')">
+                <i class="fa-regular fa-trash-can"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.innerHTML = rowsHtml;
+
+      // Update Summary Strip
+      summaryStrip.style.display = 'grid';
+      const totalPnl = currentValSum - totalCostSum;
+      const totalPnlPct = totalCostSum > 0 ? (totalPnl / totalCostSum) * 100 : 0;
+      const isTotalProfit = totalPnl >= 0;
+
+      document.getElementById('sumTotalCost').textContent = `${totalCostSum.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} EGP`;
+      document.getElementById('sumCurrentVal').textContent = `${currentValSum.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} EGP`;
+      
+      const sumNetEl = document.getElementById('sumNetPnl');
+      sumNetEl.textContent = `${isTotalProfit ? '+' : ''}${totalPnl.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} EGP (${isTotalProfit ? '+' : ''}${totalPnlPct.toFixed(1)}%)`;
+      sumNetEl.style.color = isTotalProfit ? 'var(--profit)' : 'var(--loss)';
+    }
+
+    // Render VIP Signals
+    function renderVipSignals() {
+      const grid = document.getElementById('vipSignalsGrid');
+      const sigs = state.vipSignals;
+      if (!sigs.length) return;
+
+      const isVip = !!(state.user && (state.user.isDeveloper || state.user.subscription?.active));
+
+      grid.innerHTML = sigs.map(s => {
+        return `
+          <div class="vip-signal-card">
+            <div class="signal-header">
+              <div class="signal-stock">
+                <div style="font-size:18px; font-weight:900; color:#FFFFFF; display:flex; align-items:center; gap:8px;">
+                  <span style="color:var(--accent); font-family:var(--font-mono);">${s.symbol}</span>
+                  <span style="font-size:14px; color:var(--text-muted);">${s.nameAr}</span>
+                </div>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">${s.setupTitle}</div>
+              </div>
+              <span class="signal-horizon-pill">${s.horizon}</span>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted); border-top:1px solid var(--card-border); padding-top:10px;">
+              <span>معدل العائد للمخاطرة: <strong style="color:#FFFFFF; font-family:var(--font-mono);">${s.riskReward}</strong></span>
+              <span>نسبة ثقة الرادار: <strong style="color:var(--profit); font-family:var(--font-mono);">${s.confluenceScore}%</strong></span>
+            </div>
+
+            <div class="signal-targets-box">
+              <div class="target-row">
+                <span class="target-label">نطاق الدخول المقترح:</span>
+                <span class="target-val">${s.entryPrice}</span>
+              </div>
+              <div class="target-row">
+                <span class="target-label">الهدف الاستثماري الأول:</span>
+                <span class="target-val ${s.isLocked ? 'locked' : ''}">
+                  ${s.isLocked ? '<i class="fa-solid fa-lock"></i> ' + s.target1 : s.target1}
+                </span>
+              </div>
+              <div class="target-row">
+                <span class="target-label">الهدف الاستثماري الثاني:</span>
+                <span class="target-val ${s.isLocked ? 'locked' : ''}">
+                  ${s.isLocked ? '<i class="fa-solid fa-lock"></i> ' + s.target2 : s.target2}
+                </span>
+              </div>
+              <div class="target-row">
+                <span class="target-label">مستوى وقف الخسارة:</span>
+                <span class="target-val ${s.isLocked ? 'locked' : ''}" style="color:var(--loss);">
+                  ${s.isLocked ? '<i class="fa-solid fa-shield"></i> ' + s.stopLoss : s.stopLoss}
+                </span>
+              </div>
+            </div>
+
+            <div style="font-size:11.5px; color:var(--text-muted); line-height:1.5;">
+              <i class="fa-solid fa-circle-info" style="color:var(--cyan);"></i> ${s.rationaleAr}
+            </div>
+
+            ${s.isLocked ? `
+              <a href="#upgradeSection" class="btn-nav-action btn-nav-accent" style="justify-content:center; text-align:center; margin-top:4px;">
+                <i class="fa-solid fa-crown"></i>
+                <span>اشترك في VIP لكشف الأهداف</span>
+              </a>
+            ` : `
+              <a href="/terminal" class="btn-nav-action" style="justify-content:center; text-align:center; margin-top:4px; border-color:var(--profit); color:var(--profit);">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>عرض على شاشة التداول اللحظية</span>
+              </a>
+            `}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Render Anti-Bleeding Rules
+    function renderAntiBleedingRules() {
+      const grid = document.getElementById('rulesGrid');
+      const rules = state.antiBleedingRules;
+      if (!rules.length) return;
+
+      grid.innerHTML = rules.map(r => `
+        <div class="rule-card">
+          <div class="rule-number">RULE // ${r.num}</div>
+          <div class="rule-title">${r.titleAr}</div>
+          <div class="rule-desc">${r.ruleSummary}</div>
+        </div>
+      `).join('');
+    }
+
+    // Render VIP Plans
+    function renderPlans() {
+      const grid = document.getElementById('plansGrid');
+      const plans = state.plans;
+      if (!plans.length) return;
+
+      grid.innerHTML = plans.map(p => `
+        <div class="plan-card ${p.popular ? 'popular' : ''}">
+          ${p.popular ? '<div class="popular-tag">الأكثر طلباً وتوفيراً</div>' : ''}
+          <div>
+            <div style="font-size: 18px; font-weight: 800; color: #FFFFFF; margin-bottom: 6px;">${p.title}</div>
+            <div class="plan-price-box">
+              <span class="plan-price">${p.priceEgp}</span>
+              <span class="plan-currency">جنيه مصري / ${p.billingCycle}</span>
+            </div>
+            ${p.savings ? `<div style="font-size: 11.5px; font-weight: 800; color: var(--accent); margin-top: 4px;"><i class="fa-solid fa-tag"></i> ${p.savings}</div>` : ''}
+
+            <ul class="plan-features" style="margin-top: 20px;">
+              ${p.features.map(f => `<li><i class="fa-solid fa-check"></i> ${f}</li>`).join('')}
+            </ul>
+          </div>
+
+          <a href="/payment?plan=${p.tier}" class="btn-nav-action ${p.popular ? 'btn-nav-accent' : ''}" style="justify-content: center; padding: 12px; font-size: 13.5px;">
+            <span>الاشتراك عبر InstaPay / كاش</span>
+            <i class="fa-solid fa-arrow-left"></i>
+          </a>
+        </div>
+      `).join('');
+    }
+
+    // Account Modal Functions
+    function openAccountModal() {
+      const u = state.user;
+      if (!u) {
+        window.location.href = '/login';
+        return;
+      }
+      document.getElementById('accInputName').value = u.displayName || '';
+      document.getElementById('accInputPhone').value = u.phone || '';
+      document.getElementById('accInputEmail').value = u.email || '';
+      document.getElementById('accInputCurrentPass').value = '';
+      document.getElementById('accInputNewPass').value = '';
+      document.getElementById('accountModal').classList.add('active');
+    }
+
+    function closeAccountModal() {
+      document.getElementById('accountModal').classList.remove('active');
+    }
+
+    async function handleAccountFormSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btnSaveAccount');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>جاري الحفظ...</span>';
+
+      try {
+        const payload = {
+          displayName: document.getElementById('accInputName').value.trim(),
+          phone: document.getElementById('accInputPhone').value.trim(),
+          currentPassword: document.getElementById('accInputCurrentPass').value,
+          newPassword: document.getElementById('accInputNewPass').value
+        };
+
+        const res = await fetch('/api/user/update-profile', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || 'فشل تحديث البيانات');
+
+        showToast('تم حفظ تعديلات الحساب بنجاح!');
+        closeAccountModal();
+        fetchPortalData();
+      } catch (err) {
+        alert(err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>حفظ التعديلات</span>';
+      }
+    }
+
+    // Toast Function
+    function showToast(text) {
+      const toast = document.getElementById('toastMsg');
+      document.getElementById('toastText').textContent = text;
+      toast.style.display = 'inline-flex';
+      setTimeout(() => {
+        toast.style.display = 'none';
+      }, 3500);
+    }
+  </script>
+</body>
+</html>

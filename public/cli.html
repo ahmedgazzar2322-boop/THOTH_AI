@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7BLJY0M8QF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-7BLJY0M8QF');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sabeq CLI — Official Command-Line Interface | Egyptian Exchange (EGX)</title>
+  <meta name="description" content="Official command-line interface (CLI) for Sabeq. Zero-install terminal access to real-time EGX quantitative radar, index momentum, and algorithmic swing trade setups.">
+  <meta name="keywords" content="Sabeq, Sabeq CLI, npx sabeq, EGX CLI, quantitative trading CLI, Egyptian Exchange terminal, stock market CLI, agentic tools">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://sabeq.org/cli">
+  
+  <!-- Hreflang Localization -->
+  <link rel="alternate" hreflang="en" href="https://sabeq.org/cli">
+  <link rel="alternate" hreflang="ar" href="https://sabeq.org/ar">
+  <link rel="alternate" hreflang="x-default" href="https://sabeq.org/cli">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sabeq.org/cli">
+  <meta property="og:title" content="Sabeq CLI — Official Command-Line Interface | Egyptian Exchange (EGX)">
+  <meta property="og:description" content="Official command-line interface (CLI) for Sabeq. Zero-install terminal access to real-time EGX quantitative radar, index momentum, and algorithmic swing trade setups.">
+  <meta property="og:image" content="https://sabeq.org/icons/sabeq_logo.jpg">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://sabeq.org/cli">
+  <meta name="twitter:title" content="Sabeq CLI — Official Command-Line Interface | Egyptian Exchange (EGX)">
+  <meta name="twitter:description" content="Official command-line interface (CLI) for Sabeq. Zero-install terminal access to real-time EGX quantitative radar, index momentum, and algorithmic swing trade setups.">
+  <meta name="twitter:image" content="https://sabeq.org/icons/sabeq_logo.jpg">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/icons/sabeq_logo.svg">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Cairo:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Schema.org JSON-LD Structured Data for Sabeq CLI -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Sabeq CLI",
+        "operatingSystem": "Cross-platform (Linux, macOS, Windows)",
+        "applicationCategory": "DeveloperApplication",
+        "description": "Official Command-Line Interface for Sabeq Quantitative EGX Stock Market Intelligence and Confluence Radar.",
+        "url": "https://sabeq.org/cli",
+        "downloadUrl": "https://www.npmjs.com/package/sabeq",
+        "softwareVersion": "1.0.0",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Organization",
+          "name": "Sabeq Quantitative Technologies",
+          "url": "https://sabeq.org"
+        }
+      },
+      {
+        "@type": "TechArticle",
+        "headline": "Sabeq CLI Installation and Command Guide",
+        "description": "Instructions for installing, running, and scripting against the Sabeq CLI tool via npx or global npm.",
+        "url": "https://sabeq.org/cli"
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #07090e;
+      --card-bg: #0f131c;
+      --card-border: rgba(255, 255, 255, 0.08);
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.1);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --code-bg: #030508;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.7;
+      padding: 40px 20px;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 40px;
+    }
+    .header {
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .brand {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #fff;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand span { color: var(--accent); }
+    .back-btn {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+    .back-btn:hover { color: #fff; }
+    h1 { font-size: 28px; font-weight: 800; margin-bottom: 8px; color: #fff; }
+    .subtitle { font-size: 14px; color: var(--text-muted); margin-bottom: 24px; }
+    h2 { font-size: 20px; font-weight: 700; color: #fff; margin: 32px 0 12px; }
+    h3 { font-size: 16px; font-weight: 600; color: var(--accent); margin: 20px 0 8px; }
+    p { margin-bottom: 16px; color: #cbd5e1; font-size: 15px; }
+    ul { margin: 0 0 16px 24px; color: #cbd5e1; font-size: 15px; }
+    li { margin-bottom: 8px; }
+    .badge-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .badge:hover { background: rgba(16, 185, 129, 0.2); }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 16px;
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13.5px;
+      color: #a6c8e0;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13.5px;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--accent);
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+    }
+    .highlight-box {
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: 12px;
+      padding: 18px;
+      margin: 20px 0;
+      font-size: 14px;
+    }
+    .command-box {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <a href="/" class="brand">⚡ sabeq <span>سابق</span></a>
+      <a href="/" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Home</a>
+    </div>
+
+    <h1>Sabeq CLI — Command-Line Interface</h1>
+    <div class="subtitle">Official Terminal Tool for Quantitative EGX Stock Intelligence, Confluence Scoring & Trade Signals</div>
+
+    <div class="badge-bar">
+      <span class="badge"><i class="fa-solid fa-terminal"></i> sabeq v1.0.0</span>
+      <a href="/openapi.json" class="badge"><i class="fa-solid fa-file-code"></i> OpenAPI 3.1</a>
+      <a href="/llms.txt" class="badge"><i class="fa-solid fa-robot"></i> llms.txt</a>
+    </div>
+
+    <div class="highlight-box">
+      <strong>Zero-Install Terminal Access:</strong> You do not need to install anything locally to run the Sabeq CLI. Use <code>npx sabeq &lt;command&gt;</code> directly from any terminal with Node.js installed.
+    </div>
+
+    <h2>1. Quick Start with NPX</h2>
+    <pre><code># Check system status and API gateway latency
+npx sabeq status
+
+# View live EGX indices quantitative radar
+npx sabeq indices --swing 1w
+
+# Fetch top 5 ranked algorithmic swing trade setups
+npx sabeq top5 --swing 2w</code></pre>
+
+    <h2>2. Installation Options</h2>
+
+    <h3>Global NPM Installation (Recommended)</h3>
+    <pre><code>npm install -g sabeq
+
+# Verify installation
+sabeq --help</code></pre>
+
+    <h3>Standalone Curl Script</h3>
+    <pre><code>curl -sS https://sabeq.org/install.sh | bash</code></pre>
+
+    <h2>3. Command Reference</h2>
+
+    <div class="command-box">
+      <h3><code>sabeq status</code></h3>
+      <p>Checks API gateway connectivity, response latency, active API version, and rate limit quotas.</p>
+      <pre><code>sabeq status</code></pre>
+    </div>
+
+    <div class="command-box">
+      <h3><code>sabeq indices [options]</code></h3>
+      <p>Displays real-time quantitative scores, verdict (BUY/HOLD/DEFENSE), and multi-phase timelines across all 10 EGX indices.</p>
+      <p style="font-size:13px; color:var(--text-muted);"><strong>Options:</strong> <code>-s, --swing &lt;1w|2w&gt;</code> (default: <code>2w</code>) | <code>-j, --json</code> (raw JSON)</p>
+      <pre><code>sabeq indices --swing 1w
+sabeq indices --json | jq .</code></pre>
+    </div>
+
+    <div class="command-box">
+      <h3><code>sabeq top5 [options]</code></h3>
+      <p>Returns the top 5 algorithmic stock picks evaluated by mathematical confluence with 1.1% fee friction pre-deducted.</p>
+      <p style="font-size:13px; color:var(--text-muted);"><strong>Options:</strong> <code>-s, --swing &lt;1d|1w|2w|1m&gt;</code> (default: <code>1w</code>) | <code>-j, --json</code></p>
+      <pre><code>sabeq top5 --swing 1w</code></pre>
+    </div>
+
+    <div class="command-box">
+      <h3><code>sabeq quote &lt;symbol&gt;</code></h3>
+      <p>Inspects technical confluence, entry zone, target, and stop floor for any EGX stock symbol.</p>
+      <pre><code>sabeq quote COMI
+sabeq quote TMGH</code></pre>
+    </div>
+
+    <div class="command-box">
+      <h3><code>sabeq auth &lt;token&gt;</code></h3>
+      <p>Saves your API authentication JWT token locally in <code>~/.sabeq/config.json</code>.</p>
+      <pre><code>sabeq auth eyJhbGciOi...</code></pre>
+    </div>
+
+    <h2>4. Scripting & AI Agent Workflows</h2>
+    <p>AI agents and automated bash scripts can pipe structured JSON output by passing the <code>--json</code> flag:</p>
+    <pre><code># Extract highest-ranked pick symbol
+TOP_PICK=$(npx sabeq top5 --swing 1w --json | jq -r '.top5Week[0].symbol')
+echo "Executing systematic allocation for: $TOP_PICK"</code></pre>
+
+    <h2>5. Machine-Readable Documentation</h2>
+    <ul>
+      <li><a href="/llms.txt">/llms.txt</a> — Machine instructions for autonomous agents.</li>
+      <li><a href="/openapi.json">/openapi.json</a> — Full OpenAPI 3.1.0 specification.</li>
+      <li><a href="/indices">/indices</a> — Live EGX Indices Radar.</li>
+    </ul>
+  </div>
+</body>
+</html>
